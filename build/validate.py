@@ -191,6 +191,11 @@ def run(skin: Path, root: Path) -> Report:
     # --- touch-target regression checks for primary navigation dialogs/settings
     select_tree = trees.get(xml_dir / "DialogSelect.xml")
     if select_tree is not None:
+        select_xml = ET.tostring(select_tree, encoding="unicode")
+        if "ListItem.Art(poster)" not in select_xml:
+            rep.err("DialogSelect.xml: poster artwork binding is missing")
+        if "ListItem.Art(fanart)" not in select_xml:
+            rep.err("DialogSelect.xml: focused fanart binding is missing")
         for lst in select_tree.findall(".//control[@type='list']"):
             for layout_name in ("itemlayout", "focusedlayout"):
                 layout = lst.find(layout_name)
