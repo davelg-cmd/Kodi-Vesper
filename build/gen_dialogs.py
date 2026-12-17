@@ -229,6 +229,13 @@ def select_list(lid, detailed):
 \t\t\t\t\t\t\t<right>0</right>
 \t\t\t\t\t\t\t<bottom>2</bottom>
 \t\t\t\t\t\t\t<texture border="20" {ACC}>buttons/btn_focus.png</texture>
+\t\t\t\t\t\t</control>
+\t\t\t\t\t\t<control type="image">
+\t\t\t\t\t\t\t<left>0</left>
+\t\t\t\t\t\t\t<top>12</top>
+\t\t\t\t\t\t\t<width>8</width>
+\t\t\t\t\t\t\t<height>40</height>
+\t\t\t\t\t\t\t<texture {ACC}>focus/focus_line.png</texture>
 \t\t\t\t\t\t</control>{iconblock}
 \t\t\t\t\t\t<control type="label">
 \t\t\t\t\t\t\t<left>{left}</left>
