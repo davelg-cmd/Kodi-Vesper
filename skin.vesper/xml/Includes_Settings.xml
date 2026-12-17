@@ -1221,7 +1221,7 @@
 			</control>
 			<control type="button" id="8210">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1233,7 +1233,7 @@
 			</control>
 			<control type="button" id="8211">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1245,7 +1245,7 @@
 			</control>
 			<control type="button" id="8212">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1257,7 +1257,7 @@
 			</control>
 			<control type="button" id="8213">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1269,7 +1269,7 @@
 			</control>
 			<control type="button" id="8214">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1281,7 +1281,7 @@
 			</control>
 			<control type="button" id="8215">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1293,7 +1293,7 @@
 			</control>
 			<control type="button" id="8216">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1355,7 +1355,7 @@
 			</control>
 			<control type="button" id="8220">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1594,7 +1594,7 @@
 			</control>
 			<control type="button" id="8311">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1606,7 +1606,7 @@
 			</control>
 			<control type="button" id="8312">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1618,7 +1618,7 @@
 			</control>
 			<control type="button" id="8313">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1630,7 +1630,7 @@
 			</control>
 			<control type="button" id="8314">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1642,7 +1642,7 @@
 			</control>
 			<control type="button" id="8315">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1654,7 +1654,7 @@
 			</control>
 			<control type="button" id="8316">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1666,7 +1666,7 @@
 			</control>
 			<control type="button" id="8317">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1678,7 +1678,7 @@
 			</control>
 			<control type="button" id="8318">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -1932,7 +1932,7 @@
 			</control>
 			<control type="button" id="8334">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2009,7 +2009,7 @@
 			</control>
 			<control type="button" id="8403">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2024,7 +2024,7 @@
 			</control>
 			<control type="button" id="8404">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2039,7 +2039,7 @@
 			</control>
 			<control type="button" id="8405">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2054,7 +2054,7 @@
 			</control>
 			<control type="button" id="8406">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2069,7 +2069,7 @@
 			</control>
 			<control type="button" id="8407">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2084,7 +2084,7 @@
 			</control>
 			<control type="button" id="8408">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2099,7 +2099,7 @@
 			</control>
 			<control type="button" id="8409">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2114,7 +2114,7 @@
 			</control>
 			<control type="button" id="8410">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2129,7 +2129,7 @@
 			</control>
 			<control type="button" id="8411">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2285,7 +2285,7 @@
 			</control>
 			<control type="button" id="8508">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2305,7 +2305,7 @@
 			</control>
 			<control type="button" id="8509">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2325,7 +2325,7 @@
 			</control>
 			<control type="button" id="8510">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2343,7 +2343,7 @@
 			</control>
 			<control type="button" id="8511">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2361,7 +2361,7 @@
 			</control>
 			<control type="button" id="8512">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2389,7 +2389,7 @@
 			</control>
 			<control type="button" id="8514">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2412,7 +2412,7 @@
 			</control>
 			<control type="button" id="8515">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2438,7 +2438,7 @@
 			</control>
 			<control type="button" id="8516">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2469,7 +2469,7 @@
 			</control>
 			<control type="button" id="8517">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2488,7 +2488,7 @@
 			</control>
 			<control type="button" id="8518">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2559,7 +2559,7 @@
 			</control>
 			<control type="button" id="8605">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2572,7 +2572,7 @@
 			</control>
 			<control type="button" id="8606">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2585,7 +2585,7 @@
 			</control>
 			<control type="button" id="8607">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2598,7 +2598,7 @@
 			</control>
 			<control type="button" id="8608">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2648,7 +2648,7 @@
 			</control>
 			<control type="button" id="8702">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2660,7 +2660,7 @@
 			</control>
 			<control type="button" id="8703">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2672,7 +2672,7 @@
 			</control>
 			<control type="button" id="8704">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2684,7 +2684,7 @@
 			</control>
 			<control type="button" id="8705">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2696,7 +2696,7 @@
 			</control>
 			<control type="button" id="8706">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2758,7 +2758,7 @@
 			</control>
 			<control type="button" id="8804">
 				<width>1180</width>
-				<height>76</height>
+				<height>72</height>
 				<font>vesper_body_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>FFFFFFFF</focusedcolor>
