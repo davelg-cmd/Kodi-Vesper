@@ -188,6 +188,28 @@ def run(skin: Path, root: Path) -> Report:
         except ET.ParseError as e:
             rep.err(f"{p.name}: XML parse error: {e}")
 
+    # --- touch-target regression checks for primary navigation dialogs/settings
+    select_tree = trees.get(xml_dir / "DialogSelect.xml")
+    if select_tree is not None:
+        for lst in select_tree.findall(".//control[@type='list']"):
+            for layout_name in ("itemlayout", "focusedlayout"):
+                layout = lst.find(layout_name)
+                if layout is None or int(layout.get("height", "0")) < 72:
+                    rep.err(f"DialogSelect.xml: {layout_name} touch row must be at least 72px")
+        for control_id in ("5", "7", "8"):
+            button = select_tree.find(f".//control[@type='button'][@id='{control_id}']")
+            if button is None or int((button.findtext("height") or "0")) < 72:
+                rep.err(f"DialogSelect.xml: footer button {control_id} touch target must be at least 72px")
+
+    settings_tree = trees.get(xml_dir / "Includes_Settings.xml")
+    if settings_tree is not None:
+        settings_list = settings_tree.find(".//control[@type='fixedlist'][@id='8000']")
+        if settings_list is not None:
+            for layout_name in ("itemlayout", "focusedlayout"):
+                layout = settings_list.find(layout_name)
+                if layout is None or int(layout.get("height", "0")) < 72:
+                    rep.err(f"Includes_Settings.xml: category {layout_name} touch row must be at least 72px")
+
     # --- strings
     de = load_po(skin / "language" / "resource.language.de_de" / "strings.po")
     en = load_po(skin / "language" / "resource.language.en_gb" / "strings.po")
