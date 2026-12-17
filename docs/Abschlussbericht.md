@@ -229,5 +229,5 @@ Stand: 2026-12-17 · Add-on-ID `skin.vesper` · Version 1.0.0 · xbmc.gui 5.17.0
 - Schriften: `skin.vesper/fonts/NotoSans-{Regular,Medium,SemiBold,Bold}.ttf`, `OFL.txt`, `OFL-Noto.txt`
 
 ### Git
-- Lokales Repository mit Branch `task/vesper-skin-1`, alle Dateien committet; zusätzlich `dist/vesper-skin.bundle` (Git-Bundle) als transportables Archiv.
-- Ein Push zu einem Remote war nicht möglich: in der Laufzeit ist kein Remote und keine GitHub-Berechtigung eingerichtet (GitHub-Service aus). Der Branch kann nach Einrichtung von `[settings:permissions:github]` zu einem eigenen Repository gepusht werden.
+- Repository: Branch `task/vesper-skin-1` (plus `main`) in das private GitHub-Repository `davelg-cmd/Kodi-Vesper` gepusht (Commits, Quellen, SVG, Doku, Screenshots; Build-Paket `dist/` bleibt außerhalb von Git und liegt als ZIP-Anhang bzw. Git-Bundle vor).
+- Zusätzlich `dist/vesper-skin.bundle` als transportables Archiv.
