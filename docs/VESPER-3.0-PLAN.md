@@ -10,9 +10,20 @@ VESPER 3.0 wird eine eigenständige, futuristische Cinema-Oberfläche. Das bishe
 
 Die Navigation bleibt links vertikal und fährt bei Fokus kontrolliert aus. Der Inhaltsbereich verschiebt sich dabei nicht sprunghaft. Die Bedienlogik orientiert sich an den bewährten Strukturen von Bingie und Arctic Zephyr, ohne deren Gestaltung oder Assets zu kopieren.
 
+## Bedienung auf TV, Tablet und Smartphone
+
+VESPER verwendet eine gemeinsame Kodi-native Bedienoberfläche. Jede Aktion muss sowohl per Fernbedienungsfokus als auch über Maus/Touch erreichbar sein; es gibt keine getrennte, unvollständige Touch-Ersatzoberfläche.
+
+- Android TV: vollständige D-Pad-Navigation (hoch/runter/links/rechts), OK/Select und Zurück; jede interaktive Fläche hat einen sichtbaren Fokuszustand und nachvollziehbare Fokuspfade.
+- Tablet/Smartphone: native Kodi-Maus-/Touch-Aktivierung auf denselben Buttons, Listen, Schaltern und Menüpunkten; keine rein dekorativen Klickflächen.
+- Interaktive Ziele in Dialogen und Einstellungen werden auf mindestens ca. 72 Referenzpixel Höhe gebracht, wo die Kodi-Layoutstruktur es zulässt; Listenabstände verhindern versehentliche Fehleingaben.
+- Poster und Fanart bleiben visuelle Inhalte und dürfen keine Bedienfläche überdecken oder Touch-Eingaben abfangen.
+- Layouts müssen bei schmalen/hochkantigen Ansichten auf Überläufe, abgeschnittene Bedienelemente und erreichbare Zurück-/Schließen-Aktionen geprüft werden.
+- Die Referenzauflösung 1920×1080 wird von Kodi skaliert; Skalierung allein gilt nicht als Nachweis für Smartphone-Kompatibilität. Geräteabnahme ist separat erforderlich.
+
 ## Nicht verhandelbare Produktziele
 
-- Kodi 21 Omega, Add-on-ID `skin.vesper`, Android-TV- und Fernbedienungsbedienung zuerst.
+- Kodi 21 Omega, Add-on-ID `skin.vesper`, Android TV mit Fernbedienung sowie Tablets/Smartphones per Touch.
 - Die Oberfläche muss auch auf älteren/leistungsschwächeren Geräten nutzbar bleiben.
 - Fokus ist jederzeit eindeutig sichtbar: Kontrast, Form und Bewegung – nicht nur Farbe.
 - Keine erzwungenen Autoplay-Vorschauen, keine unnötigen Daueranimationen und keine Hintergrundabfragen beim bloßen Fokuswechsel.
@@ -65,12 +76,14 @@ Die Navigation bleibt links vertikal und fährt bei Fokus kontrolliert aus. Der 
 
 1. ZIP installiert und aktiviert sich in Kodi 21 Omega ohne schwarzen/leeren Bildschirm.
 2. Keine fehlenden Texturen, Includes, Labels oder XML-Fehler im Kodi-Log.
-3. Jede sichtbare Navigation und Aktion ist mit einer Fernbedienung erreichbar.
+3. Jede sichtbare Navigation und Aktion ist sowohl mit einer Fernbedienung als auch per Touch/Maus erreichbar.
 4. Beim Öffnen/Schließen der Rail bleibt der Fokus nachvollziehbar und der Content wird nicht verdeckt.
 5. Alle Einstellungen lassen sich ändern, speichern, nach Neustart wiederherstellen und gezielt zurücksetzen.
 6. Das Leicht-Profil bleibt auf maximal zwei aktive Remote-Reihen begrenzt.
 7. Keine Regression bei TMDb-Helper-, Trakt- und lokalen Bibliotheks-Fallbacks.
 8. CI erzeugt ein installierbares ZIP; Live-Kodi-Tests werden getrennt dokumentiert.
+9. Dialog- und Einstellungsziele sind ausreichend groß für Touch und bleiben per D-Pad präzise fokussierbar.
+10. Hochkant- und schmale Ansichten zeigen keine abgeschnittenen Aktionen; falls Kodi/Device dies nicht unterstützt, wird die Einschränkung dokumentiert.
 
 ## Bekannte offene Risiken aus 2.0.0
 
