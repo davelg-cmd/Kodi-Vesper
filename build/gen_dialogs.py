@@ -255,7 +255,7 @@ def select_list(lid, detailed):
 \t\t\t\t\t\t\t<width>8</width>
 \t\t\t\t\t\t\t<height>40</height>
 \t\t\t\t\t\t\t<texture {ACC}>focus/focus_line.png</texture>
-\t\t\t\t\t\t</control>{iconblock}
+\t\t\t\t\t\t</control>{iconblock}{posterblock}
 \t\t\t\t\t\t<control type="label">
 \t\t\t\t\t\t\t<left>{left}</left>
 \t\t\t\t\t\t\t<top>10</top>
@@ -756,7 +756,7 @@ write("DialogButtonMenu.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<orientation>vertical</orientation>
 \t\t\t\t<onup>9000</onup>
 \t\t\t\t<ondown>9000</ondown>
-\t\t\t\t<itemlayout width="592" height="62">
+\t\t\t\t<itemlayout width="592" height="72">
 \t\t\t\t\t<control type="label">
 \t\t\t\t\t\t<left>24</left>
 \t\t\t\t\t\t<top>0</top>
@@ -768,7 +768,7 @@ write("DialogButtonMenu.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t\t\t<label>$INFO[ListItem.Label]</label>
 \t\t\t\t\t</control>
 \t\t\t\t</itemlayout>
-\t\t\t\t<focusedlayout width="592" height="62">
+\t\t\t\t<focusedlayout width="592" height="72">
 \t\t\t\t\t<control type="image">
 \t\t\t\t\t\t<left>0</left>
 \t\t\t\t\t\t<top>2</top>
