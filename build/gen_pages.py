@@ -326,12 +326,12 @@ MYLIST_TABS = '''\t\t<control type="grouplist" id="7800">
 \t\t\t<left>360</left>
 \t\t\t<top>126</top>
 \t\t\t<width>1484</width>
-\t\t\t<height>80</height>
+\t\t\t<height>52</height>
 \t\t\t<orientation>horizontal</orientation>
 \t\t\t<itemgap>12</itemgap>
 \t\t\t<control type="button" id="7801">
 \t\t\t\t<width>220</width>
-\t\t\t\t<height>72</height>
+\t\t\t\t<height>46</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
@@ -343,7 +343,7 @@ MYLIST_TABS = '''\t\t<control type="grouplist" id="7800">
 \t\t\t</control>
 \t\t\t<control type="button" id="7802">
 \t\t\t\t<width>220</width>
-\t\t\t\t<height>72</height>
+\t\t\t\t<height>46</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
@@ -355,7 +355,7 @@ MYLIST_TABS = '''\t\t<control type="grouplist" id="7800">
 \t\t\t</control>
 \t\t\t<control type="button" id="7803">
 \t\t\t\t<width>220</width>
-\t\t\t\t<height>72</height>
+\t\t\t\t<height>46</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
@@ -370,7 +370,7 @@ MYLIST_TABS = '''\t\t<control type="grouplist" id="7800">
 
 TRAKT_HINT = '''\t\t<control type="group" id="7810">
 \t\t\t<left>360</left>
-\t\t\t<top>220</top>
+\t\t\t<top>196</top>
 \t\t\t<width>1200</width>
 \t\t\t<height>150</height>
 \t\t\t<visible>$EXP[vesper_nottrakt] + System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
@@ -385,7 +385,7 @@ TRAKT_HINT = '''\t\t<control type="group" id="7810">
 \t\t\t\t<left>30</left>
 \t\t\t\t<top>22</top>
 \t\t\t\t<width>760</width>
-\t\t\t\t<height>72</height>
+\t\t\t\t<height>46</height>
 \t\t\t\t<font>vesper_h2</font>
 \t\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
 \t\t\t\t<label>$LOCALIZE[31170]</label>
@@ -404,7 +404,7 @@ TRAKT_HINT = '''\t\t<control type="group" id="7810">
 \t\t\t\t<left>860</left>
 \t\t\t\t<top>44</top>
 \t\t\t\t<width>300</width>
-\t\t\t\t<height>72</height>
+\t\t\t\t<height>62</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
