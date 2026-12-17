@@ -1129,3 +1129,12 @@ msgstr "Aktualisieren"
 msgctxt "#31426"
 msgid "Details"
 msgstr "Einzelheiten"
+
+
+msgctxt "#31427"
+msgid "Nach Updates suchen"
+msgstr "Nach Updates suchen"
+
+msgctxt "#31428"
+msgid "Prüft die installierten Kodi-Erweiterungsquellen und öffnet anschließend die verfügbaren Add-on-Updates."
+msgstr "Prüft die installierten Kodi-Erweiterungsquellen und öffnet anschließend die verfügbaren Add-on-Updates."
