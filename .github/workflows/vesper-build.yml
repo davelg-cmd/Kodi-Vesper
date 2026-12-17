@@ -1,0 +1,55 @@
+name: VESPER build
+
+on:
+  push:
+    branches:
+      - main
+      - task/vesper-3.0
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Validate and package Kodi skin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install SVG renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes librsvg2-bin
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip Pillow
+
+      - name: Build, validate and package
+        run: python build/build.py
+
+      - name: Upload installable skin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: VESPER-Kodi-Skin
+          path: dist/skin.vesper-*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: VESPER-validation-report
+          path: docs/validation-report.json
+          if-no-files-found: warn
+          retention-days: 14
