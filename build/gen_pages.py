@@ -291,7 +291,7 @@ HOME_ONLOAD = (
     '\t<onload condition="String.IsEmpty(Skin.String(vesper_bgintensity))">Skin.SetString(vesper_bgintensity,medium)</onload>\n'
     '\t<onload condition="String.IsEmpty(Skin.String(vesper_cardformat))">Skin.SetString(vesper_cardformat,landscape)</onload>\n'
     '\t<onload condition="String.IsEmpty(Skin.String(vesper_mylist_page))">Skin.SetString(vesper_mylist_page,1)</onload>\n'
-    '\t<onload condition="!Skin.HasSetting(vesper_trakt_dismissed)">ActivateWindow(1106)</onload>\n'
+    '\t<onload condition="!Skin.HasSetting(vesper_trakt_dismissed)"><!-- Trakt setup is optional and is opened from Settings > Accounts, never as a blocking startup dialog. -->\n'
 )
 
 
