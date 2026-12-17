@@ -72,11 +72,19 @@
 			</control>
 			<control type="image">
 				<left>24</left>
+				<top>44</top>
+				<width>60</width>
+				<height>60</height>
+				<texture>branding/mark.png</texture>
+			</control>
+			<control type="image">
+				<left>92</left>
 				<top>48</top>
-				<width>272</width>
+				<width>204</width>
 				<height>58</height>
 				<aspectratio>keep</aspectratio>
 				<texture>branding/wordmark.png</texture>
+				<visible>ControlGroup(9000).HasFocus</visible>
 			</control>
 			<control type="label">
 				<left>30</left>
