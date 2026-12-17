@@ -19,10 +19,10 @@
 		<value>FFC7F36B</value>
 	</variable>
 
-	<!-- Colour style: Futuristic Neon (default) vs. Graphite Classic -->
+	<!-- Colour style: Lumen (default) vs. Graphite Classic -->
 	<variable name="ColorPrimary">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFF2ECE2</value>
-		<value>FFEAF4FF</value>
+		<value>FFF1F4EC</value>
 	</variable>
 	<variable name="ColorDim">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFA29C92</value>
@@ -34,23 +34,23 @@
 	</variable>
 	<variable name="ColorBody">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFD9D3C8</value>
-		<value>FFC7DAEA</value>
+		<value>FFC9D4D0</value>
 	</variable>
 	<variable name="ColorSurface">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF181A1E</value>
-		<value>FF0E1522</value>
+		<value>FF111726</value>
 	</variable>
 	<variable name="ColorSurfaceAlt">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF22252B</value>
-		<value>FF142033</value>
+		<value>FF1A2234</value>
 	</variable>
 	<variable name="ColorSurfaceHigh">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF2C3037</value>
-		<value>FF1B2A40</value>
+		<value>FF242E43</value>
 	</variable>
 	<variable name="ColorLine">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF3A3F47</value>
-		<value>FF22344A</value>
+		<value>FF303B52</value>
 	</variable>
 	<variable name="ColorDanger">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFD96A55</value>
