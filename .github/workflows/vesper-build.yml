@@ -1,4 +1,5 @@
 name: VESPER build
+# Re-run the complete generator, asset renderer, validator and ZIP packager for every UI revision.
 # Package the installable skin and keep the validation report attached to each run.
 
 on:
