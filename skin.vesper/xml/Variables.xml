@@ -6,7 +6,7 @@
 	<!--  Accents stay freely selectable in both styles.                -->
 	<!-- ============================================================ -->
 
-	<!-- Accent palette: cool neon accents (Cyan default) plus the classic warm accents -->
+	<!-- Accent palette: Lumen default plus selectable spectral and classic accents -->
 	<variable name="AccentColor">
 		<value condition="String.IsEqual(Skin.String(vesper_accent),violet)">FF9C8DFF</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),magenta)">FFFF5FB7</value>
