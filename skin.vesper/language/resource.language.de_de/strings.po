@@ -49,7 +49,7 @@ msgstr "Zuletzt gesehen"
 
 msgctxt "#31113"
 msgid "Meine Watchlist"
-msgstr "Meine Watchlist"
+msgstr "Meine Merkliste"
 
 msgctxt "#31114"
 msgid "Favoriten"
@@ -77,7 +77,7 @@ msgstr "Beliebt"
 
 msgctxt "#31120"
 msgid "Highlights"
-msgstr "Highlights"
+msgstr "Höhepunkte"
 
 msgctxt "#31121"
 msgid "Aktuelle Titel bei"
@@ -125,11 +125,11 @@ msgstr "Blende Reihen ein oder wähle eine andere Quelle in den Einstellungen."
 
 msgctxt "#31132"
 msgid "TMDb Helper ist nicht installiert oder deaktiviert."
-msgstr "TMDb Helper ist nicht installiert oder deaktiviert."
+msgstr "Die Erweiterung TMDb Helper ist nicht installiert oder ausgeschaltet."
 
 msgctxt "#31133"
 msgid "Ohne TMDb Helper bleiben Bibliothek, Suche und Einstellungen nutzbar."
-msgstr "Ohne TMDb Helper bleiben Bibliothek, Suche und Einstellungen nutzbar."
+msgstr "Ohne TMDb Helper bleiben die lokale Bibliothek, die Suche und die Einstellungen nutzbar."
 
 msgctxt "#31134"
 msgid "Zu Einstellungen"
@@ -137,7 +137,7 @@ msgstr "Zu Einstellungen"
 
 msgctxt "#31135"
 msgid "Add-on installieren"
-msgstr "Add-on installieren"
+msgstr "Erweiterung installieren"
 
 msgctxt "#31136"
 msgid "VESPER"
@@ -165,7 +165,7 @@ msgstr "Deine persönlichen Reihen"
 
 msgctxt "#31145"
 msgid "Darstellung, Reihen und Verhalten"
-msgstr "Darstellung, Reihen und Verhalten"
+msgstr "Darstellung, Bereiche und Verhalten"
 
 msgctxt "#31150"
 msgid "Filme durchsuchen"
@@ -205,7 +205,7 @@ msgstr "Später"
 
 msgctxt "#31172"
 msgid "Verbinde Trakt, um Weiterschauen, Watchlist und Empfehlungen zu sehen. Die Anmeldung läuft über TMDb Helper; VESPER speichert keine Zugangsdaten."
-msgstr "Verbinde Trakt, um Weiterschauen, Watchlist und Empfehlungen zu sehen. Die Anmeldung läuft über TMDb Helper; VESPER speichert keine Zugangsdaten."
+msgstr "Verbinde Trakt, um die Wiedergabe fortzusetzen, deine Merkliste und Empfehlungen zu sehen. Die Anmeldung erfolgt über TMDb Helper; VESPER speichert keine Zugangsdaten."
 
 msgctxt "#31173"
 msgid "Verbindungsstatus"
@@ -361,19 +361,19 @@ msgstr "Darstellung"
 
 msgctxt "#31213"
 msgid "Layout-Presets"
-msgstr "Layout-Presets"
+msgstr "Anordnungsvorlagen"
 
 msgctxt "#31214"
 msgid "Preset Kino"
-msgstr "Preset Kino"
+msgstr "Vorlage „Kino“"
 
 msgctxt "#31215"
 msgid "Preset Kompakt"
-msgstr "Preset Kompakt"
+msgstr "Vorlage „Kompakt“"
 
 msgctxt "#31216"
 msgid "Preset Nur Poster"
-msgstr "Preset Nur Poster"
+msgstr "Vorlage „Nur Filmplakate“"
 
 msgctxt "#31217"
 msgid "Zurücksetzen"
@@ -409,7 +409,7 @@ msgstr "Kodi-Einstellungen öffnen"
 
 msgctxt "#31225"
 msgid "Add-ons"
-msgstr "Add-ons"
+msgstr "Erweiterungen"
 
 msgctxt "#31226"
 msgid "Konten"
@@ -421,15 +421,15 @@ msgstr "Quellen"
 
 msgctxt "#31228"
 msgid "Reihenanzahl"
-msgstr "Reihenanzahl"
+msgstr "Anzahl der Bereiche"
 
 msgctxt "#31229"
 msgid "Kartenformat"
-msgstr "Kartenformat"
+msgstr "Kachelformat"
 
 msgctxt "#31230"
 msgid "Poster"
-msgstr "Poster"
+msgstr "Filmplakate"
 
 msgctxt "#31231"
 msgid "Querformat"
@@ -437,11 +437,11 @@ msgstr "Querformat"
 
 msgctxt "#31232"
 msgid "Quelle pro Reihe"
-msgstr "Quelle pro Reihe"
+msgstr "Quelle je Bereich"
 
 msgctxt "#31233"
 msgid "Sichtbare Reihen"
-msgstr "Sichtbare Reihen"
+msgstr "Sichtbare Bereiche"
 
 msgctxt "#31234"
 msgid "Anzeigen"
@@ -501,7 +501,7 @@ msgstr "Zurück zu Einfach"
 
 msgctxt "#31248"
 msgid "Alle Einstellungen auf Standard"
-msgstr "Alle Einstellungen auf Standard"
+msgstr "Alle Einstellungen auf Standardwerte zurücksetzen"
 
 msgctxt "#31249"
 msgid "Bestätigen"
@@ -545,11 +545,11 @@ msgstr "Wiedergabe nicht verfügbar"
 
 msgctxt "#31266"
 msgid "Für diese Wiedergabe ist keine lokale Quelle und kein zulässiger Player konfiguriert. Richte einen Player in TMDb Helper ein oder öffne die Bibliothek."
-msgstr "Für diese Wiedergabe ist keine lokale Quelle und kein zulässiger Player konfiguriert. Richte einen Player in TMDb Helper ein oder öffne die Bibliothek."
+msgstr "Für diese Wiedergabe ist keine lokale Quelle und kein geeignetes Wiedergabeprogramm eingerichtet. Richte ein Wiedergabeprogramm in TMDb Helper ein oder öffne die lokale Bibliothek."
 
 msgctxt "#31267"
 msgid "Player einrichten"
-msgstr "Player einrichten"
+msgstr "Wiedergabeprogramm einrichten"
 
 msgctxt "#31268"
 msgid "Trailer"
@@ -581,7 +581,7 @@ msgstr "Fortsetzen"
 
 msgctxt "#31275"
 msgid "Abo"
-msgstr "Abo"
+msgstr "Abonnement"
 
 msgctxt "#31276"
 msgid "Leihe"
@@ -613,7 +613,7 @@ msgstr "Sortieren"
 
 msgctxt "#31283"
 msgid "Filter"
-msgstr "Filter"
+msgstr "Eingrenzen"
 
 msgctxt "#31285"
 msgid "Keine Reihen aktiv"
@@ -677,7 +677,7 @@ msgstr "Untertitel"
 
 msgctxt "#31301"
 msgid "Audio"
-msgstr "Audio"
+msgstr "Ton"
 
 msgctxt "#31302"
 msgid "Wiedergabe"
@@ -789,7 +789,7 @@ msgstr "Standard"
 
 msgctxt "#31332"
 msgid "Trakt-Dialog erneut zeigen"
-msgstr "Trakt-Dialog erneut zeigen"
+msgstr "Trakt-Einrichtungsdialog erneut anzeigen"
 
 msgctxt "#31333"
 msgid "Anzeige der persönlichen Reihen folgt dem Verbindungsstatus von TMDb Helper."
@@ -805,7 +805,7 @@ msgstr "Reihenanzahl pro Seite"
 
 msgctxt "#31336"
 msgid "Nur Poster"
-msgstr "Nur Poster"
+msgstr "Nur Filmplakate"
 
 msgctxt "#31337"
 msgid "Kein Hintergrundbild"
@@ -849,7 +849,7 @@ msgstr "Einstellungen übernehmen"
 
 msgctxt "#31347"
 msgid "Akzent"
-msgstr "Akzent"
+msgstr "Akzentfarbe"
 
 msgctxt "#31348"
 msgid "Profil wechseln"
@@ -901,7 +901,7 @@ msgstr "Ergebnisse"
 
 msgctxt "#31360"
 msgid "Streaming"
-msgstr "Streaming"
+msgstr "Streamingdienste"
 
 msgctxt "#31361"
 msgid "Kino"
@@ -925,11 +925,11 @@ msgstr "Bildquelle fehlt – Platzhalter wird angezeigt."
 
 msgctxt "#31370"
 msgid "Über dieses Add-on"
-msgstr "Über dieses Add-on"
+msgstr "Über diese Erweiterung"
 
 msgctxt "#31371"
 msgid "Konfigurieren"
-msgstr "Konfigurieren"
+msgstr "Einrichten"
 
 msgctxt "#31372"
 msgid "Deaktivieren"
@@ -976,7 +976,7 @@ msgstr "Wiedergabe im Detail"
 
 msgctxt "#31386"
 msgid "Lumen (Futuristisch)"
-msgstr "Lumen (Futuristisch)"
+msgstr "Lumen (Zukunftsdesign)"
 
 msgctxt "#31387"
 msgid "Graphit (Klassisch)"
@@ -1004,11 +1004,11 @@ msgstr "Farbstil"
 
 msgctxt "#31393"
 msgid "Preset Netflix"
-msgstr "Preset Netflix"
+msgstr "Netflix-Vorlage"
 
 msgctxt "#31394"
 msgid "Preset Hero + Poster"
-msgstr "Preset Hero + Poster"
+msgstr "Vorlage „Titelbild und Filmplakate“"
 
 msgctxt "#31395"
 msgid "Automatisch"
@@ -1016,7 +1016,7 @@ msgstr "Automatisch"
 
 msgctxt "#31396"
 msgid "Hero-Bereich"
-msgstr "Hero-Bereich"
+msgstr "Titelbildbereich"
 
 msgctxt "#31397"
 msgid "Ein"
@@ -1092,31 +1092,31 @@ msgstr "4 Reihen"
 
 msgctxt "#31415"
 msgid "Layoutmodus"
-msgstr "Layoutmodus"
+msgstr "Anordnungsmodus"
 
 msgctxt "#31416"
 msgid "Hero + Reihen"
-msgstr "Hero + Reihen"
+msgstr "Titelbild und Bereiche"
 
 msgctxt "#31417"
 msgid "Nur Reihen"
-msgstr "Nur Reihen"
+msgstr "Nur Bereiche"
 
 msgctxt "#31418"
 msgid "Standardlayout (Netflix)"
-msgstr "Standardlayout (Netflix)"
+msgstr "Standardanordnung (Netflix)"
 
 msgctxt "#31419"
 msgid "Menüname"
-msgstr "Menüname"
+msgstr "Menütitel"
 
 msgctxt "#31420"
 msgid "Reihenname"
-msgstr "Reihenname"
+msgstr "Bereichsname"
 
 msgctxt "#31422"
 msgid "Tippen wechselt die Quelle der Reihe. Wählbar sind nur geprüfte TMDb-Helper-Routen; im Profil Leicht bleiben 2 aktive Reihen."
-msgstr "Tippen wechselt die Quelle der Reihe. Wählbar sind nur geprüfte TMDb-Helper-Routen; im Profil Leicht bleiben 2 aktive Reihen."
+msgstr "Durch Antippen wechselst du die Quelle des Bereichs. Zur Auswahl stehen nur geprüfte TMDb-Helper-Routen. Im Profil „Leicht“ bleiben zwei Bereiche aktiv."
 
 msgctxt "#31423"
 msgid "Bewerten"
@@ -1128,4 +1128,4 @@ msgstr "Aktualisieren"
 
 msgctxt "#31426"
 msgid "Details"
-msgstr "Details"
+msgstr "Einzelheiten"
