@@ -9,135 +9,135 @@ msgstr ""
 
 msgctxt "#31100"
 msgid "Home"
-msgstr "Home"
+msgstr "Start"
 
 msgctxt "#31101"
 msgid "Movies"
-msgstr "Movies"
+msgstr "Filme"
 
 msgctxt "#31102"
 msgid "Series"
-msgstr "Series"
+msgstr "Serien"
 
 msgctxt "#31103"
 msgid "Providers"
-msgstr "Providers"
+msgstr "Anbieter"
 
 msgctxt "#31104"
 msgid "Search"
-msgstr "Search"
+msgstr "Suche"
 
 msgctxt "#31105"
 msgid "My List"
-msgstr "My List"
+msgstr "Meine Liste"
 
 msgctxt "#31106"
 msgid "Settings"
-msgstr "Settings"
+msgstr "Einstellungen"
 
 msgctxt "#31110"
 msgid "In focus"
-msgstr "In focus"
+msgstr "Jetzt im Fokus"
 
 msgctxt "#31111"
 msgid "Continue watching"
-msgstr "Continue watching"
+msgstr "Weiter ansehen"
 
 msgctxt "#31112"
 msgid "Recently watched"
-msgstr "Recently watched"
+msgstr "Zuletzt gesehen"
 
 msgctxt "#31113"
 msgid "My watchlist"
-msgstr "My watchlist"
+msgstr "Meine Merkliste"
 
 msgctxt "#31114"
 msgid "Favorites"
-msgstr "Favorites"
+msgstr "Favoriten"
 
 msgctxt "#31115"
 msgid "Recommended for you"
-msgstr "Recommended for you"
+msgstr "Empfehlungen für dich"
 
 msgctxt "#31116"
 msgid "Next episodes"
-msgstr "Next episodes"
+msgstr "Nächste Episoden"
 
 msgctxt "#31117"
 msgid "Trending"
-msgstr "Trending"
+msgstr "Im Trend"
 
 msgctxt "#31118"
 msgid "In cinemas now"
-msgstr "In cinemas now"
+msgstr "Aktuell im Kino"
 
 msgctxt "#31119"
 msgid "Popular"
-msgstr "Popular"
+msgstr "Beliebt"
 
 msgctxt "#31120"
 msgid "Highlights"
-msgstr "Highlights"
+msgstr "Höhepunkte"
 
 msgctxt "#31121"
 msgid "Current titles on"
-msgstr "Current titles on"
+msgstr "Aktuelle Titel bei"
 
 msgctxt "#31122"
 msgid "Currently airing series"
-msgstr "Currently airing series"
+msgstr "Laufende Serien"
 
 msgctxt "#31123"
 msgid "Recently started series"
-msgstr "Recently started series"
+msgstr "Neu gestartete Serien"
 
 msgctxt "#31124"
 msgid "Show all"
-msgstr "Show all"
+msgstr "Alle anzeigen"
 
 msgctxt "#31125"
 msgid "Loading catalogue"
-msgstr "Loading catalogue"
+msgstr "Katalog wird geladen"
 
 msgctxt "#31126"
 msgid "No titles found"
-msgstr "No titles found"
+msgstr "Keine Titel gefunden"
 
 msgctxt "#31127"
 msgid "No connection"
-msgstr "No connection"
+msgstr "Keine Verbindung"
 
 msgctxt "#31128"
 msgid "This area needs an internet connection."
-msgstr "This area needs an internet connection."
+msgstr "Dieser Bereich braucht eine Verbindung zum Internet."
 
 msgctxt "#31129"
 msgid "Try again"
-msgstr "Try again"
+msgstr "Erneut versuchen"
 
 msgctxt "#31130"
 msgid "No content in this view"
-msgstr "No content in this view"
+msgstr "Keine Inhalte in dieser Ansicht"
 
 msgctxt "#31131"
 msgid "Enable rows or choose a different source in the settings."
-msgstr "Enable rows or choose a different source in the settings."
+msgstr "Blende Reihen ein oder wähle eine andere Quelle in den Einstellungen."
 
 msgctxt "#31132"
 msgid "TMDb Helper is not installed or disabled."
-msgstr "TMDb Helper is not installed or disabled."
+msgstr "Die Erweiterung TMDb Helper ist nicht installiert oder ausgeschaltet."
 
 msgctxt "#31133"
 msgid "Without TMDb Helper the library, search and settings remain usable."
-msgstr "Without TMDb Helper the library, search and settings remain usable."
+msgstr "Ohne TMDb Helper bleiben die lokale Bibliothek, die Suche und die Einstellungen nutzbar."
 
 msgctxt "#31134"
 msgid "Go to settings"
-msgstr "Go to settings"
+msgstr "Zu Einstellungen"
 
 msgctxt "#31135"
 msgid "Install add-on"
-msgstr "Install add-on"
+msgstr "Erweiterung installieren"
 
 msgctxt "#31136"
 msgid "VESPER"
@@ -145,143 +145,143 @@ msgstr "VESPER"
 
 msgctxt "#31140"
 msgid "Movies from cinemas, trends and collections"
-msgstr "Movies from cinemas, trends and collections"
+msgstr "Filme aus Kino, Trend und Sammlungen"
 
 msgctxt "#31141"
 msgid "Airing, new and popular series"
-msgstr "Airing, new and popular series"
+msgstr "Laufende, neue und beliebte Serien"
 
 msgctxt "#31142"
 msgid "Titles by streaming service"
-msgstr "Titles by streaming service"
+msgstr "Titel nach Streamingdienst"
 
 msgctxt "#31143"
 msgid "Search movies and series separately"
-msgstr "Search movies and series separately"
+msgstr "Filme und Serien getrennt durchsuchen"
 
 msgctxt "#31144"
 msgid "Your personal rows"
-msgstr "Your personal rows"
+msgstr "Deine persönlichen Reihen"
 
 msgctxt "#31145"
 msgid "Appearance, rows and behaviour"
-msgstr "Appearance, rows and behaviour"
+msgstr "Darstellung, Bereiche und Verhalten"
 
 msgctxt "#31150"
 msgid "Search movies"
-msgstr "Search movies"
+msgstr "Filme durchsuchen"
 
 msgctxt "#31151"
 msgid "Search series"
-msgstr "Search series"
+msgstr "Serien durchsuchen"
 
 msgctxt "#31152"
 msgid "Search movies and series"
-msgstr "Search movies and series"
+msgstr "Filme und Serien durchsuchen"
 
 msgctxt "#31153"
 msgid "Enter a search term – results appear separated into movies and series."
-msgstr "Enter a search term – results appear separated into movies and series."
+msgstr "Suchbegriff eingeben – Ergebnisse erscheinen getrennt nach Filmen und Serien."
 
 msgctxt "#31160"
 msgid "Choose provider"
-msgstr "Choose provider"
+msgstr "Anbieter auswählen"
 
 msgctxt "#31164"
 msgid "All providers"
-msgstr "All providers"
+msgstr "Alle Anbieter"
 
 msgctxt "#31165"
 msgid "Titles on this provider"
-msgstr "Titles on this provider"
+msgstr "Titel bei diesem Anbieter"
 
 msgctxt "#31170"
 msgid "Connect Trakt"
-msgstr "Connect Trakt"
+msgstr "Trakt verbinden"
 
 msgctxt "#31171"
 msgid "Later"
-msgstr "Later"
+msgstr "Später"
 
 msgctxt "#31172"
 msgid "Connect Trakt to see continue watching, your watchlist and recommendations. Sign-in runs through TMDb Helper; VESPER stores no credentials."
-msgstr "Connect Trakt to see continue watching, your watchlist and recommendations. Sign-in runs through TMDb Helper; VESPER stores no credentials."
+msgstr "Verbinde Trakt, um die Wiedergabe fortzusetzen, deine Merkliste und Empfehlungen zu sehen. Die Anmeldung erfolgt über TMDb Helper; VESPER speichert keine Zugangsdaten."
 
 msgctxt "#31173"
 msgid "Connection status"
-msgstr "Connection status"
+msgstr "Verbindungsstatus"
 
 msgctxt "#31174"
 msgid "Connected"
-msgstr "Connected"
+msgstr "Verbunden"
 
 msgctxt "#31175"
 msgid "Not connected"
-msgstr "Not connected"
+msgstr "Nicht verbunden"
 
 msgctxt "#31176"
 msgid "Manage account"
-msgstr "Manage account"
+msgstr "Konto verwalten"
 
 msgctxt "#31177"
 msgid "Set up Trakt in TMDb Helper"
-msgstr "Set up Trakt in TMDb Helper"
+msgstr "Trakt in TMDb Helper einrichten"
 
 msgctxt "#31180"
 msgid "Simple"
-msgstr "Simple"
+msgstr "Einfach"
 
 msgctxt "#31181"
 msgid "Advanced"
-msgstr "Advanced"
+msgstr "Erweitert"
 
 msgctxt "#31182"
 msgid "Graphics profile"
-msgstr "Graphics profile"
+msgstr "Grafikprofil"
 
 msgctxt "#31183"
 msgid "Light"
-msgstr "Light"
+msgstr "Leicht"
 
 msgctxt "#31184"
 msgid "Balanced"
-msgstr "Balanced"
+msgstr "Ausgewogen"
 
 msgctxt "#31185"
 msgid "Cinema"
-msgstr "Cinema"
+msgstr "Kino"
 
 msgctxt "#31186"
 msgid "Accent colour"
-msgstr "Accent colour"
+msgstr "Akzentfarbe"
 
 msgctxt "#31187"
 msgid "Amber"
-msgstr "Amber"
+msgstr "Bernstein"
 
 msgctxt "#31188"
 msgid "Copper"
-msgstr "Copper"
+msgstr "Kupfer"
 
 msgctxt "#31189"
 msgid "Sage"
-msgstr "Sage"
+msgstr "Salbei"
 
 msgctxt "#31190"
 msgid "Ice blue"
-msgstr "Ice blue"
+msgstr "Eisblau"
 
 msgctxt "#31191"
 msgid "Lavender"
-msgstr "Lavender"
+msgstr "Lavendel"
 
 msgctxt "#31192"
 msgid "Density"
-msgstr "Density"
+msgstr "Dichte"
 
 msgctxt "#31193"
 msgid "Compact"
-msgstr "Compact"
+msgstr "Kompakt"
 
 msgctxt "#31194"
 msgid "Normal"
@@ -289,15 +289,15 @@ msgstr "Normal"
 
 msgctxt "#31195"
 msgid "Wide"
-msgstr "Wide"
+msgstr "Weit"
 
 msgctxt "#31196"
 msgid "Preferred providers"
-msgstr "Preferred providers"
+msgstr "Bevorzugte Anbieter"
 
 msgctxt "#31197"
 msgid "No provider"
-msgstr "No provider"
+msgstr "Kein Anbieter"
 
 msgctxt "#31198"
 msgid "Region"
@@ -305,95 +305,95 @@ msgstr "Region"
 
 msgctxt "#31199"
 msgid "Germany"
-msgstr "Germany"
+msgstr "Deutschland"
 
 msgctxt "#31200"
 msgid "Austria"
-msgstr "Austria"
+msgstr "Österreich"
 
 msgctxt "#31201"
 msgid "Switzerland"
-msgstr "Switzerland"
+msgstr "Schweiz"
 
 msgctxt "#31202"
 msgid "Animations"
-msgstr "Animations"
+msgstr "Animationen"
 
 msgctxt "#31203"
 msgid "Background intensity"
-msgstr "Background intensity"
+msgstr "Hintergrundintensität"
 
 msgctxt "#31204"
 msgid "Subtle"
-msgstr "Subtle"
+msgstr "Dezent"
 
 msgctxt "#31205"
 msgid "Medium"
-msgstr "Medium"
+msgstr "Mittel"
 
 msgctxt "#31206"
 msgid "Strong"
-msgstr "Strong"
+msgstr "Stark"
 
 msgctxt "#31207"
 msgid "Rows on Home"
-msgstr "Rows on Home"
+msgstr "Reihen auf Start"
 
 msgctxt "#31208"
 msgid "Rows on Movies"
-msgstr "Rows on Movies"
+msgstr "Reihen auf Filme"
 
 msgctxt "#31209"
 msgid "Rows on Series"
-msgstr "Rows on Series"
+msgstr "Reihen auf Serien"
 
 msgctxt "#31210"
 msgid "Menu"
-msgstr "Menu"
+msgstr "Menü"
 
 msgctxt "#31211"
 msgid "Rows"
-msgstr "Rows"
+msgstr "Reihen"
 
 msgctxt "#31212"
 msgid "Appearance"
-msgstr "Appearance"
+msgstr "Darstellung"
 
 msgctxt "#31213"
 msgid "Layout presets"
-msgstr "Layout presets"
+msgstr "Anordnungsvorlagen"
 
 msgctxt "#31214"
 msgid "Cinema preset"
-msgstr "Cinema preset"
+msgstr "Vorlage „Kino“"
 
 msgctxt "#31215"
 msgid "Compact preset"
-msgstr "Compact preset"
+msgstr "Vorlage „Kompakt“"
 
 msgctxt "#31216"
 msgid "Posters only preset"
-msgstr "Posters only preset"
+msgstr "Vorlage „Nur Filmplakate“"
 
 msgctxt "#31217"
 msgid "Reset"
-msgstr "Reset"
+msgstr "Zurücksetzen"
 
 msgctxt "#31218"
 msgid "Reset menu"
-msgstr "Reset menu"
+msgstr "Menü zurücksetzen"
 
 msgctxt "#31219"
 msgid "Reset rows"
-msgstr "Reset rows"
+msgstr "Reihen zurücksetzen"
 
 msgctxt "#31220"
 msgid "Reset appearance"
-msgstr "Reset appearance"
+msgstr "Darstellung zurücksetzen"
 
 msgctxt "#31221"
 msgid "About VESPER"
-msgstr "About VESPER"
+msgstr "Über VESPER"
 
 msgctxt "#31222"
 msgid "Version"
@@ -401,87 +401,87 @@ msgstr "Version"
 
 msgctxt "#31223"
 msgid "Kodi system"
-msgstr "Kodi system"
+msgstr "Kodi-System"
 
 msgctxt "#31224"
 msgid "Open Kodi settings"
-msgstr "Open Kodi settings"
+msgstr "Kodi-Einstellungen öffnen"
 
 msgctxt "#31225"
 msgid "Add-ons"
-msgstr "Add-ons"
+msgstr "Erweiterungen"
 
 msgctxt "#31226"
 msgid "Accounts"
-msgstr "Accounts"
+msgstr "Konten"
 
 msgctxt "#31227"
 msgid "Sources"
-msgstr "Sources"
+msgstr "Quellen"
 
 msgctxt "#31228"
 msgid "Row count"
-msgstr "Row count"
+msgstr "Anzahl der Bereiche"
 
 msgctxt "#31229"
 msgid "Card format"
-msgstr "Card format"
+msgstr "Kachelformat"
 
 msgctxt "#31230"
 msgid "Poster"
-msgstr "Poster"
+msgstr "Filmplakate"
 
 msgctxt "#31231"
 msgid "Landscape"
-msgstr "Landscape"
+msgstr "Querformat"
 
 msgctxt "#31232"
 msgid "Source per row"
-msgstr "Source per row"
+msgstr "Quelle je Bereich"
 
 msgctxt "#31233"
 msgid "Visible rows"
-msgstr "Visible rows"
+msgstr "Sichtbare Bereiche"
 
 msgctxt "#31234"
 msgid "Show"
-msgstr "Show"
+msgstr "Anzeigen"
 
 msgctxt "#31235"
 msgid "Hide"
-msgstr "Hide"
+msgstr "Ausblenden"
 
 msgctxt "#31236"
 msgid "Move up"
-msgstr "Move up"
+msgstr "Nach oben"
 
 msgctxt "#31237"
 msgid "Move down"
-msgstr "Move down"
+msgstr "Nach unten"
 
 msgctxt "#31238"
 msgid "Order"
-msgstr "Order"
+msgstr "Reihenfolge"
 
 msgctxt "#31239"
 msgid "Menu entries"
-msgstr "Menu entries"
+msgstr "Menüpunkte"
 
 msgctxt "#31240"
 msgid "Home page"
-msgstr "Home page"
+msgstr "Startseite"
 
 msgctxt "#31241"
 msgid "Movies page"
-msgstr "Movies page"
+msgstr "Filme-Seite"
 
 msgctxt "#31242"
 msgid "Series page"
-msgstr "Series page"
+msgstr "Serien-Seite"
 
 msgctxt "#31243"
 msgid "Profile"
-msgstr "Profile"
+msgstr "Profil"
 
 msgctxt "#31244"
 msgid "Layout"
@@ -489,31 +489,31 @@ msgstr "Layout"
 
 msgctxt "#31245"
 msgid "Customisation"
-msgstr "Customisation"
+msgstr "Anpassung"
 
 msgctxt "#31246"
 msgid "Advanced settings"
-msgstr "Advanced settings"
+msgstr "Erweiterte Einstellungen"
 
 msgctxt "#31247"
 msgid "Back to Simple"
-msgstr "Back to Simple"
+msgstr "Zurück zu Einfach"
 
 msgctxt "#31248"
 msgid "Reset all settings"
-msgstr "Reset all settings"
+msgstr "Alle Einstellungen auf Standardwerte zurücksetzen"
 
 msgctxt "#31249"
 msgid "Confirm"
-msgstr "Confirm"
+msgstr "Bestätigen"
 
 msgctxt "#31250"
 msgid "Cancel"
-msgstr "Cancel"
+msgstr "Abbrechen"
 
 msgctxt "#31251"
 msgid "Apply"
-msgstr "Apply"
+msgstr "Anwenden"
 
 msgctxt "#31252"
 msgid "OK"
@@ -525,31 +525,31 @@ msgstr "Offline"
 
 msgctxt "#31261"
 msgid "No network"
-msgstr "No network"
+msgstr "Kein Netzwerk"
 
 msgctxt "#31262"
 msgid "Loading …"
-msgstr "Loading …"
+msgstr "Wird geladen …"
 
 msgctxt "#31263"
 msgid "Please wait …"
-msgstr "Please wait …"
+msgstr "Bitte warten …"
 
 msgctxt "#31264"
 msgid "Error"
-msgstr "Error"
+msgstr "Fehler"
 
 msgctxt "#31265"
 msgid "Playback not available"
-msgstr "Playback not available"
+msgstr "Wiedergabe nicht verfügbar"
 
 msgctxt "#31266"
 msgid "No local source and no permitted player is configured for this playback. Set up a player in TMDb Helper or open the library."
-msgstr "No local source and no permitted player is configured for this playback. Set up a player in TMDb Helper or open the library."
+msgstr "Für diese Wiedergabe ist keine lokale Quelle und kein geeignetes Wiedergabeprogramm eingerichtet. Richte ein Wiedergabeprogramm in TMDb Helper ein oder öffne die lokale Bibliothek."
 
 msgctxt "#31267"
 msgid "Set up player"
-msgstr "Set up player"
+msgstr "Wiedergabeprogramm einrichten"
 
 msgctxt "#31268"
 msgid "Trailer"
@@ -557,47 +557,47 @@ msgstr "Trailer"
 
 msgctxt "#31269"
 msgid "Seasons and episodes"
-msgstr "Seasons and episodes"
+msgstr "Staffeln und Episoden"
 
 msgctxt "#31270"
 msgid "Similar titles"
-msgstr "Similar titles"
+msgstr "Ähnliche Titel"
 
 msgctxt "#31271"
 msgid "Available providers"
-msgstr "Available providers"
+msgstr "Verfügbare Anbieter"
 
 msgctxt "#31272"
 msgid "Add to list"
-msgstr "Add to list"
+msgstr "Merken"
 
 msgctxt "#31273"
 msgid "Play"
-msgstr "Play"
+msgstr "Abspielen"
 
 msgctxt "#31274"
 msgid "Resume"
-msgstr "Resume"
+msgstr "Fortsetzen"
 
 msgctxt "#31275"
 msgid "Subscription"
-msgstr "Subscription"
+msgstr "Abonnement"
 
 msgctxt "#31276"
 msgid "Rental"
-msgstr "Rental"
+msgstr "Leihe"
 
 msgctxt "#31277"
 msgid "Purchase"
-msgstr "Purchase"
+msgstr "Kauf"
 
 msgctxt "#31278"
 msgid "View"
-msgstr "View"
+msgstr "Ansicht"
 
 msgctxt "#31279"
 msgid "List"
-msgstr "List"
+msgstr "Liste"
 
 msgctxt "#31280"
 msgid "Poster"
@@ -605,35 +605,35 @@ msgstr "Poster"
 
 msgctxt "#31281"
 msgid "Landscape"
-msgstr "Landscape"
+msgstr "Querformat"
 
 msgctxt "#31282"
 msgid "Sort"
-msgstr "Sort"
+msgstr "Sortieren"
 
 msgctxt "#31283"
 msgid "Filter"
-msgstr "Filter"
+msgstr "Eingrenzen"
 
 msgctxt "#31285"
 msgid "No rows active"
-msgstr "No rows active"
+msgstr "Keine Reihen aktiv"
 
 msgctxt "#31286"
 msgid "Enable rows in the settings."
-msgstr "Enable rows in the settings."
+msgstr "Aktiviere Reihen in den Einstellungen."
 
 msgctxt "#31287"
 msgid "Go to settings"
-msgstr "Go to settings"
+msgstr "Zu Einstellungen"
 
 msgctxt "#31288"
 msgid "Manage sources"
-msgstr "Manage sources"
+msgstr "Quellen verwalten"
 
 msgctxt "#31289"
 msgid "Source"
-msgstr "Source"
+msgstr "Quelle"
 
 msgctxt "#31290"
 msgid "TMDb"
@@ -645,63 +645,63 @@ msgstr "Trakt"
 
 msgctxt "#31292"
 msgid "Local library"
-msgstr "Local library"
+msgstr "Lokale Bibliothek"
 
 msgctxt "#31293"
 msgid "All"
-msgstr "All"
+msgstr "Alle"
 
 msgctxt "#31294"
 msgid "None"
-msgstr "None"
+msgstr "Keine"
 
 msgctxt "#31295"
 msgid "Show"
-msgstr "Show"
+msgstr "Zeige"
 
 msgctxt "#31296"
 msgid "Hide"
-msgstr "Hide"
+msgstr "Ausblenden"
 
 msgctxt "#31297"
 msgid "Move"
-msgstr "Move"
+msgstr "Verschieben"
 
 msgctxt "#31298"
 msgid "Restore defaults"
-msgstr "Restore defaults"
+msgstr "Standard wiederherstellen"
 
 msgctxt "#31300"
 msgid "Subtitles"
-msgstr "Subtitles"
+msgstr "Untertitel"
 
 msgctxt "#31301"
 msgid "Audio"
-msgstr "Audio"
+msgstr "Ton"
 
 msgctxt "#31302"
 msgid "Playback"
-msgstr "Playback"
+msgstr "Wiedergabe"
 
 msgctxt "#31303"
 msgid "Volume"
-msgstr "Volume"
+msgstr "Lautstärke"
 
 msgctxt "#31304"
 msgid "Chapters"
-msgstr "Chapters"
+msgstr "Kapitel"
 
 msgctxt "#31305"
 msgid "Information"
-msgstr "Information"
+msgstr "Informationen"
 
 msgctxt "#31306"
 msgid "Settings"
-msgstr "Settings"
+msgstr "Einstellungen"
 
 msgctxt "#31307"
 msgid "Stop"
-msgstr "Stop"
+msgstr "Stopp"
 
 msgctxt "#31308"
 msgid "Pause"
@@ -709,207 +709,207 @@ msgstr "Pause"
 
 msgctxt "#31310"
 msgid "Not available"
-msgstr "Not available"
+msgstr "Nicht verfügbar"
 
 msgctxt "#31312"
 msgid "Back"
-msgstr "Back"
+msgstr "Zurück"
 
 msgctxt "#31313"
 msgid "Close"
-msgstr "Close"
+msgstr "Schließen"
 
 msgctxt "#31314"
 msgid "Select"
-msgstr "Select"
+msgstr "Auswählen"
 
 msgctxt "#31315"
 msgid "No entries"
-msgstr "No entries"
+msgstr "Keine Einträge"
 
 msgctxt "#31316"
 msgid "Clear search history"
-msgstr "Clear search history"
+msgstr "Suchverlauf leeren"
 
 msgctxt "#31317"
 msgid "Enter search"
-msgstr "Enter search"
+msgstr "Suche eingeben"
 
 msgctxt "#31318"
 msgid "Ready"
-msgstr "Ready"
+msgstr "Bereit"
 
 msgctxt "#31319"
 msgid "Updating"
-msgstr "Updating"
+msgstr "Wird aktualisiert"
 
 msgctxt "#31320"
 msgid "No image"
-msgstr "No image"
+msgstr "Kein Bild"
 
 msgctxt "#31321"
 msgid "Preview"
-msgstr "Preview"
+msgstr "Vorschau"
 
 msgctxt "#31322"
 msgid "Now"
-msgstr "Now"
+msgstr "Jetzt"
 
 msgctxt "#31323"
 msgid "Since"
-msgstr "Since"
+msgstr "Seit"
 
 msgctxt "#31324"
 msgid "loading"
-msgstr "loading"
+msgstr "wird geladen"
 
 msgctxt "#31326"
 msgid "Set up connection in TMDb Helper"
-msgstr "Set up connection in TMDb Helper"
+msgstr "Verbindung in TMDb Helper einrichten"
 
 msgctxt "#31327"
 msgid "Account"
-msgstr "Account"
+msgstr "Konto"
 
 msgctxt "#31328"
 msgid "Skip"
-msgstr "Skip"
+msgstr "Überspringen"
 
 msgctxt "#31329"
 msgid "Close dialog"
-msgstr "Close dialog"
+msgstr "Dialog schließen"
 
 msgctxt "#31330"
 msgid "Settings reset"
-msgstr "Settings reset"
+msgstr "Einstellungen zurückgesetzt"
 
 msgctxt "#31331"
 msgid "Default"
-msgstr "Default"
+msgstr "Standard"
 
 msgctxt "#31332"
 msgid "Show Trakt dialog again"
-msgstr "Show Trakt dialog again"
+msgstr "Trakt-Einrichtungsdialog erneut anzeigen"
 
 msgctxt "#31333"
 msgid "Personal rows follow the connection status reported by TMDb Helper."
-msgstr "Personal rows follow the connection status reported by TMDb Helper."
+msgstr "Anzeige der persönlichen Reihen folgt dem Verbindungsstatus von TMDb Helper."
 
 msgctxt "#31334"
 msgid "Row"
-msgstr "Row"
+msgstr "Reihe"
 
 msgctxt "#31335"
 msgid "Rows per page"
-msgstr "Rows per page"
+msgstr "Reihenanzahl pro Seite"
 
 msgctxt "#31336"
 msgid "Posters only"
-msgstr "Posters only"
+msgstr "Nur Filmplakate"
 
 msgctxt "#31337"
 msgid "No background image"
-msgstr "No background image"
+msgstr "Kein Hintergrundbild"
 
 msgctxt "#31338"
 msgid "In progress"
-msgstr "In progress"
+msgstr "Wird fortgesetzt"
 
 msgctxt "#31339"
 msgid "No playback position yet"
-msgstr "No playback position yet"
+msgstr "Noch keine Wiedergabeposition"
 
 msgctxt "#31340"
 msgid "Cards open the detail view."
-msgstr "Cards open the detail view."
+msgstr "Karten öffnen die Detailansicht."
 
 msgctxt "#31341"
 msgid "Cancel and go back"
-msgstr "Cancel and go back"
+msgstr "Abbrechen und zurück"
 
 msgctxt "#31342"
 msgid "No source"
-msgstr "No source"
+msgstr "Keine Quelle"
 
 msgctxt "#31343"
 msgid "Disabled"
-msgstr "Disabled"
+msgstr "Deaktiviert"
 
 msgctxt "#31344"
 msgid "Available"
-msgstr "Available"
+msgstr "Verfügbar"
 
 msgctxt "#31345"
 msgid "This row is not included in the selected graphics profile."
-msgstr "This row is not included in the selected graphics profile."
+msgstr "Diese Reihe ist im gewählten Grafikprofil nicht enthalten."
 
 msgctxt "#31346"
 msgid "Apply settings"
-msgstr "Apply settings"
+msgstr "Einstellungen übernehmen"
 
 msgctxt "#31347"
 msgid "Accent"
-msgstr "Accent"
+msgstr "Akzentfarbe"
 
 msgctxt "#31348"
 msgid "Change profile"
-msgstr "Change profile"
+msgstr "Profil wechseln"
 
 msgctxt "#31349"
 msgid "Animation off"
-msgstr "Animation off"
+msgstr "Animation aus"
 
 msgctxt "#31350"
 msgid "Animation on"
-msgstr "Animation on"
+msgstr "Animation an"
 
 msgctxt "#31351"
 msgid "Change source"
-msgstr "Change source"
+msgstr "Quelle wechseln"
 
 msgctxt "#31352"
 msgid "Layout preset applied"
-msgstr "Layout preset applied"
+msgstr "Layout-Preset angewendet"
 
 msgctxt "#31353"
 msgid "Menu and rows updated"
-msgstr "Menu and rows updated"
+msgstr "Menü und Reihen angepasst"
 
 msgctxt "#31354"
 msgid "Change view"
-msgstr "Change view"
+msgstr "Ansicht wechseln"
 
 msgctxt "#31355"
 msgid "Search term"
-msgstr "Search term"
+msgstr "Suchbegriff"
 
 msgctxt "#31356"
 msgid "Movies"
-msgstr "Movies"
+msgstr "Filme"
 
 msgctxt "#31357"
 msgid "Series"
-msgstr "Series"
+msgstr "Serien"
 
 msgctxt "#31358"
 msgid "Both"
-msgstr "Both"
+msgstr "Beides"
 
 msgctxt "#31359"
 msgid "Results"
-msgstr "Results"
+msgstr "Ergebnisse"
 
 msgctxt "#31360"
 msgid "Streaming"
-msgstr "Streaming"
+msgstr "Streamingdienste"
 
 msgctxt "#31361"
 msgid "Cinema"
-msgstr "Cinema"
+msgstr "Kino"
 
 msgctxt "#31362"
 msgid "Series"
-msgstr "Series"
+msgstr "Serien"
 
 msgctxt "#31363"
 msgid "Genres"
@@ -917,70 +917,70 @@ msgstr "Genres"
 
 msgctxt "#31368"
 msgid "No internet. Content appears as soon as the connection returns."
-msgstr "No internet. Content appears as soon as the connection returns."
+msgstr "Kein Internet. Inhalte erscheinen, sobald die Verbindung zurück ist."
 
 msgctxt "#31369"
 msgid "Image source missing – placeholder shown."
-msgstr "Image source missing – placeholder shown."
+msgstr "Bildquelle fehlt – Platzhalter wird angezeigt."
 
 msgctxt "#31370"
 msgid "About this add-on"
-msgstr "About this add-on"
+msgstr "Über diese Erweiterung"
 
 msgctxt "#31371"
 msgid "Configure"
-msgstr "Configure"
+msgstr "Einrichten"
 
 msgctxt "#31372"
 msgid "Disable"
-msgstr "Disable"
+msgstr "Deaktivieren"
 
 msgctxt "#31373"
 msgid "Enable"
-msgstr "Enable"
+msgstr "Aktivieren"
 msgctxt "#31375"
 msgid "Recently added"
-msgstr "Recently added"
+msgstr "Zuletzt hinzugefügt"
 
 msgctxt "#31376"
 msgid "Local library – recently added"
-msgstr "Local library – recently added"
+msgstr "Lokale Bibliothek – Zuletzt hinzugefügt"
 
 msgctxt "#31377"
 msgid "New episodes"
-msgstr "New episodes"
+msgstr "Neue Episoden"
 
 msgctxt "#31380"
 msgid "Event log"
-msgstr "Event log"
+msgstr "Ereignisprotokoll"
 
 msgctxt "#31381"
 msgid "Trakt is connected. Personal rows appear automatically."
-msgstr "Trakt is connected. Personal rows appear automatically."
+msgstr "Trakt ist verbunden. Persönliche Reihen erscheinen automatisch."
 
 msgctxt "#31382"
 msgid "VESPER stores no credentials – sign-in runs through TMDb Helper."
-msgstr "VESPER stores no credentials – sign-in runs through TMDb Helper."
+msgstr "VESPER speichert keine Zugangsdaten – die Anmeldung läuft über TMDb Helper."
 
 msgctxt "#31383"
 msgid "Rent & buy on"
-msgstr "Rent & buy on"
+msgstr "Leihe & Kauf bei"
 
 msgctxt "#31384"
 msgid "Open details"
-msgstr "Open details"
+msgstr "Details öffnen"
 
 msgctxt "#31385"
 msgid "Playback in details"
-msgstr "Playback in details"
+msgstr "Wiedergabe im Detail"
 
 msgctxt "#31386"
 msgid "Lumen (Futuristic)"
-msgstr "Lumen (Futuristic)"
+msgstr "Lumen (Zukunftsdesign)"
 
 msgctxt "#31387"
 msgid "Graphite (Classic)"
-msgstr "Graphite (Classic)"
+msgstr "Graphit (Klassisch)"
 
 msgctxt "#31388"
 msgid "Lumen"
@@ -988,7 +988,7 @@ msgstr "Lumen"
 
 msgctxt "#31389"
 msgid "Violet"
-msgstr "Violet"
+msgstr "Violett"
 
 msgctxt "#31390"
 msgid "Magenta"
@@ -996,136 +996,136 @@ msgstr "Magenta"
 
 msgctxt "#31391"
 msgid "Azure"
-msgstr "Azure"
+msgstr "Azurblau"
 
 msgctxt "#31392"
 msgid "Colour style"
-msgstr "Colour style"
+msgstr "Farbstil"
 
 msgctxt "#31393"
 msgid "Netflix preset"
-msgstr "Netflix preset"
+msgstr "Netflix-Vorlage"
 
 msgctxt "#31394"
 msgid "Hero + poster preset"
-msgstr "Hero + poster preset"
+msgstr "Vorlage „Titelbild und Filmplakate“"
 
 msgctxt "#31395"
 msgid "Automatic"
-msgstr "Automatic"
+msgstr "Automatisch"
 
 msgctxt "#31396"
 msgid "Hero area"
-msgstr "Hero area"
+msgstr "Titelbildbereich"
 
 msgctxt "#31397"
 msgid "On"
-msgstr "On"
+msgstr "Ein"
 
 msgctxt "#31398"
 msgid "Off"
-msgstr "Off"
+msgstr "Aus"
 
 msgctxt "#31399"
 msgid "Row order Home"
-msgstr "Row order Home"
+msgstr "Reihenfolge Start"
 
 msgctxt "#31400"
 msgid "Row order Movies"
-msgstr "Row order Movies"
+msgstr "Reihenfolge Filme"
 
 msgctxt "#31401"
 msgid "Row order Series"
-msgstr "Row order Series"
+msgstr "Reihenfolge Serien"
 
 msgctxt "#31402"
 msgid "Row order Providers"
-msgstr "Row order Providers"
+msgstr "Reihenfolge Anbieter"
 
 msgctxt "#31403"
 msgid "Cinema first"
-msgstr "Cinema first"
+msgstr "Kino zuerst"
 
 msgctxt "#31404"
 msgid "Trending first"
-msgstr "Trending first"
+msgstr "Trend zuerst"
 
 msgctxt "#31405"
 msgid "Popular first"
-msgstr "Popular first"
+msgstr "Beliebt zuerst"
 
 msgctxt "#31406"
 msgid "Airing first"
-msgstr "Airing first"
+msgstr "Laufende zuerst"
 
 msgctxt "#31407"
 msgid "New first"
-msgstr "New first"
+msgstr "Neu zuerst"
 
 msgctxt "#31408"
 msgid "My providers first"
-msgstr "My providers first"
+msgstr "Eigene Anbieter zuerst"
 
 msgctxt "#31409"
 msgid "Rename menu"
-msgstr "Rename menu"
+msgstr "Menü umbenennen"
 
 msgctxt "#31410"
 msgid "Source:"
-msgstr "Source:"
+msgstr "Quelle:"
 
 msgctxt "#31411"
 msgid "Reset sources"
-msgstr "Reset sources"
+msgstr "Quellen zurücksetzen"
 
 msgctxt "#31412"
 msgid "2 rows"
-msgstr "2 rows"
+msgstr "2 Reihen"
 
 msgctxt "#31413"
 msgid "3 rows"
-msgstr "3 rows"
+msgstr "3 Reihen"
 
 msgctxt "#31414"
 msgid "4 rows"
-msgstr "4 rows"
+msgstr "4 Reihen"
 
 msgctxt "#31415"
 msgid "Layout mode"
-msgstr "Layout mode"
+msgstr "Anordnungsmodus"
 
 msgctxt "#31416"
 msgid "Hero + rows"
-msgstr "Hero + rows"
+msgstr "Titelbild und Bereiche"
 
 msgctxt "#31417"
 msgid "Rows only"
-msgstr "Rows only"
+msgstr "Nur Bereiche"
 
 msgctxt "#31418"
 msgid "Default layout (Netflix)"
-msgstr "Default layout (Netflix)"
+msgstr "Standardanordnung (Netflix)"
 
 msgctxt "#31419"
 msgid "Menu name"
-msgstr "Menu name"
+msgstr "Menütitel"
 
 msgctxt "#31420"
 msgid "Row name"
-msgstr "Row name"
+msgstr "Bereichsname"
 
 msgctxt "#31422"
 msgid "Select cycles the row's source. Only verified TMDb Helper routes are available; the Light profile keeps 2 active rows."
-msgstr "Select cycles the row's source. Only verified TMDb Helper routes are available; the Light profile keeps 2 active rows."
+msgstr "Durch Antippen wechselst du die Quelle des Bereichs. Zur Auswahl stehen nur geprüfte TMDb-Helper-Routen. Im Profil „Leicht“ bleiben zwei Bereiche aktiv."
 
 msgctxt "#31423"
 msgid "Rate"
-msgstr "Rate"
+msgstr "Bewerten"
 
 msgctxt "#31424"
 msgid "Refresh"
-msgstr "Refresh"
+msgstr "Aktualisieren"
 
 msgctxt "#31426"
 msgid "Details"
-msgstr "Details"
+msgstr "Einzelheiten"
