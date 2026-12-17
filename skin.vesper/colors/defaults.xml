@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <colors>
-	<!-- VESPER 2.0 base palette (Futuristic Neon). Companion tones for the
-	     selectable Graphite style live in Variables.xml as $VAR[...] colours. -->
+	<!-- VESPER 3.0 Lumen palette. Companion tones for the selectable Graphite style live in Variables.xml. -->
 	<color name="background">FF070A12</color>
 	<color name="surface">FF111726</color>
 	<color name="surface_alt">FF1A2234</color>
@@ -15,8 +14,8 @@
 	<color name="cyan">FFC7F36B</color>
 	<color name="violet">FF9C8DFF</color>
 	<color name="amber">FFE4D78A</color>
-	<color name="button_focus">FF35E0F2</color>
-	<color name="selected">FF35E0F2</color>
+	<color name="button_focus">FFC7F36B</color>
+	<color name="selected">FFC7F36B</color>
 	<color name="disabled">66FFFFFF</color>
 	<color name="invalid">FFFF6B7A</color>
 	<color name="shadow">66000000</color>
