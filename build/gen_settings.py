@@ -242,7 +242,7 @@ def cat_list():
 \t\t\t\t\t<left>24</left>
 \t\t\t\t\t<top>0</top>
 \t\t\t\t\t<width>276</width>
-\t\t\t\t\t<height>66</height>
+\t\t\t\t\t<height>76</height>
 \t\t\t\t\t<font>vesper_body</font>
 \t\t\t\t\t<textcolor>{DIM}</textcolor>
 \t\t\t\t\t<aligny>center</aligny>
