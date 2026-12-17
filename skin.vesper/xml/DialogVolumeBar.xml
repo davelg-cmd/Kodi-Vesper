@@ -21,7 +21,7 @@
 				<top>22</top>
 				<width>40</width>
 				<height>40</height>
-				<texture colordiffuse="FFF2ECE2">icons/audio.png</texture>
+				<texture colordiffuse="$VAR[ColorPrimary]">icons/audio.png</texture>
 			</control>
 			<control type="progress" id="29999">
 				<left>84</left>
@@ -48,7 +48,7 @@
 				<width>70</width>
 				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<align>right</align>
 				<label>$INFO[Player.Volume]</label>
 			</control>

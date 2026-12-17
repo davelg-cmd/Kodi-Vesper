@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="300" viewBox="0 0 1400 300">
-<text x="70" y="180" font-family="Noto Sans" font-weight="600" font-size="150" letter-spacing="34" fill="#F2ECE2">VESPER</text>
-<rect x="74" y="232" width="260" height="7" rx="3.5" fill="#E0A43A"/>
+<defs>
+<linearGradient id="wm" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#EAF4FF"/><stop offset="0.75" stop-color="#EAF4FF"/><stop offset="1" stop-color="#9B7BFF"/>
+</linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#35E0F2"/><stop offset="1" stop-color="#9B7BFF"/>
+</linearGradient>
+</defs>
+<path d="M64 52 h44 M64 52 v44" fill="none" stroke="#35E0F2" stroke-width="4" opacity="0.85"/>
+<text x="70" y="182" font-family="Noto Sans" font-weight="600" font-size="150" letter-spacing="34" fill="url(#wm)">VESPER</text>
+<rect x="72" y="232" width="300" height="5" fill="url(#bar)"/>
+<rect x="386" y="228" width="56" height="13" fill="none" stroke="#EAF4FF" stroke-width="3" opacity="0.8"/>
+<path d="M1308 248 h44 v-44" fill="none" stroke="#9B7BFF" stroke-width="4" opacity="0.75"/>
 </svg>

@@ -23,7 +23,7 @@
 				<width>560</width>
 				<height>44</height>
 				<font>vesper_h2</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$LOCALIZE[13000]</label>
 			</control>
 			<control type="panel" id="9000">
@@ -41,7 +41,7 @@
 						<width>544</width>
 						<height>62</height>
 						<font>vesper_body</font>
-						<textcolor>FFF2ECE2</textcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
 					</control>
@@ -60,7 +60,7 @@
 						<width>544</width>
 						<height>62</height>
 						<font>vesper_body_medium</font>
-						<textcolor>FFF2ECE2</textcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
 					</control>

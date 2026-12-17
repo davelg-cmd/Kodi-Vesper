@@ -22,7 +22,7 @@
 				<width>1040</width>
 				<height>44</height>
 				<font>vesper_h2</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[Player.Title]</label>
 			</control>
 			<control type="grouplist" id="201">
@@ -67,7 +67,7 @@
 				<width>420</width>
 				<height>40</height>
 				<font>vesper_small</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<align>right</align>
 				<label>$INFO[Player.Time]$INFO[Player.Duration, / ]</label>
 			</control>

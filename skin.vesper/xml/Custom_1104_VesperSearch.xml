@@ -20,8 +20,8 @@
 				<width>1180</width>
 				<height>130</height>
 				<font>vesper_h1</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 				<align>left</align>
 				<textoffsetx>110</textoffsetx>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
@@ -33,8 +33,8 @@
 				<width>1180</width>
 				<height>130</height>
 				<font>vesper_h1</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 				<align>left</align>
 				<textoffsetx>110</textoffsetx>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
@@ -46,8 +46,8 @@
 				<width>1180</width>
 				<height>130</height>
 				<font>vesper_h1</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 				<align>left</align>
 				<textoffsetx>110</textoffsetx>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
@@ -62,7 +62,7 @@
 			<width>1180</width>
 			<height>40</height>
 			<font>vesper_small</font>
-			<textcolor>FFA29C92</textcolor>
+			<textcolor>$VAR[ColorDim]</textcolor>
 			<label>$LOCALIZE[31153]</label>
 			<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
 		</control>

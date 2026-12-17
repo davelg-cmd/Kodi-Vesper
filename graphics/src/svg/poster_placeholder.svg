@@ -1,14 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
-<rect width="500" height="750" fill="#15171B"/>
-<g stroke="#262A31" stroke-width="2">
-<path d="M0 60 H500 M0 690 H500"/>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0E1A2D"/><stop offset="1" stop-color="#060A13"/>
+</linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#35E0F2"/><stop offset="1" stop-color="#9B7BFF"/>
+</linearGradient>
+</defs>
+<rect width="500" height="750" fill="url(#g)"/>
+<g stroke="#172A42" stroke-width="2" opacity="0.65">
+<path d="M0 68 H500 M0 682 H500 M64 0 V750 M436 0 V750"/>
 </g>
-<g fill="#22262D">
-<rect x="40" y="90" width="8" height="26" rx="2"/><rect x="452" y="90" width="8" height="26" rx="2"/>
-<rect x="40" y="634" width="8" height="26" rx="2"/><rect x="452" y="634" width="8" height="26" rx="2"/>
-</g>
-<rect x="160" y="290" width="180" height="130" rx="12" fill="none" stroke="#3C424C" stroke-width="6"/>
-<path d="M200 320 L296 355 L200 390 Z" fill="#3C424C"/>
-<rect x="40" y="700" width="90" height="6" rx="3" fill="#E0A43A" fill-opacity="0.7"/>
-<text x="40" y="678" font-family="Noto Sans" font-size="22" fill="#4A505A">VESPER</text>
+<path d="M40 40 h28 M40 40 v28" fill="none" stroke="#35E0F2" stroke-width="4" opacity="0.85"/>
+<path d="M460 710 h-28 v-28" fill="none" stroke="#9B7BFF" stroke-width="4" opacity="0.8"/>
+<path d="M150 300 L200 280 L200 450 L150 430 Z" fill="none" stroke="#9CC9E8" stroke-opacity="0.55" stroke-width="5"/>
+<path d="M216 262 L360 365 L216 468 Z" fill="none" stroke="#EAF4FF" stroke-opacity="0.65" stroke-width="7" stroke-linejoin="miter"/>
+<rect x="40" y="702" width="120" height="5" fill="url(#l)"/>
+<text x="40" y="674" font-family="Noto Sans" font-size="22" letter-spacing="6" fill="#94A9BF">VESPER</text>
 </svg>

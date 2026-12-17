@@ -20,7 +20,7 @@
 				<width>900</width>
 				<height>44</height>
 				<font>vesper_h2</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label></label>
 			</control>
 			<control type="textbox" id="9">
@@ -29,7 +29,7 @@
 				<width>1240</width>
 				<height>240</height>
 				<font>vesper_body</font>
-				<textcolor>FFD9D3C8</textcolor>
+				<textcolor>$VAR[ColorBody]</textcolor>
 			</control>
 		</control>
 	</controls>

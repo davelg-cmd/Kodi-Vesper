@@ -1,3 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
-<rect x="1.5" y="1.5" width="117" height="117" rx="10" fill="#FFFFFF" fill-opacity="0.20" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="2" y="2" width="116" height="116" rx="4" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.5"/>
+<g fill="none" stroke="#FFFFFF" stroke-width="4">
+<path d="M2 14 V2 H14"/><path d="M106 2 H118 V14"/><path d="M118 106 V118 H106"/><path d="M14 118 H2 V106"/>
+</g>
 </svg>

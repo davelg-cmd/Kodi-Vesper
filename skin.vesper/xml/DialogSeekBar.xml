@@ -21,7 +21,7 @@
 				<width>1200</width>
 				<height>56</height>
 				<font>vesper_title</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[VideoPlayer.TVShowTitle]$INFO[Player.Title, – ]$INFO[VideoPlayer.Year]</label>
 			</control>
 			<control type="label">
@@ -30,7 +30,7 @@
 				<width>1200</width>
 				<height>40</height>
 				<font>vesper_small</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$INFO[VideoPlayer.Season]$INFO[VideoPlayer.Episode, · ]$INFO[VideoPlayer.Genre, · ]</label>
 			</control>
 			<control type="label">
@@ -39,7 +39,7 @@
 				<width>420</width>
 				<height>50</height>
 				<font>vesper_h2</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<align>right</align>
 				<label>$INFO[Player.Time]$INFO[Player.Duration, / ]</label>
 			</control>
@@ -64,7 +64,7 @@
 					<height>26</height>
 					<texturesliderbar colordiffuse="00FFFFFF">progress/bar_fill.png</texturesliderbar>
 					<textureslidernib colordiffuse="$VAR[AccentColor]">focus/focus_line.png</textureslidernib>
-					<textureslidernibfocus colordiffuse="FFF2ECE2">focus/focus_line.png</textureslidernibfocus>
+					<textureslidernibfocus colordiffuse="$VAR[ColorPrimary]">focus/focus_line.png</textureslidernibfocus>
 					<visible>Player.SeekEnabled</visible>
 				</control>
 			</control>
@@ -75,7 +75,7 @@
 				<height>26</height>
 				<texturesliderbar colordiffuse="00FFFFFF">progress/bar_fill.png</texturesliderbar>
 				<textureslidernib colordiffuse="$VAR[AccentColor]">focus/focus_line.png</textureslidernib>
-				<textureslidernibfocus colordiffuse="FFF2ECE2">focus/focus_line.png</textureslidernibfocus>
+				<textureslidernibfocus colordiffuse="$VAR[ColorPrimary]">focus/focus_line.png</textureslidernibfocus>
 				<visible>Player.SeekEnabled + Player.ChannelPreviewActive</visible>
 			</control>
 		</control>

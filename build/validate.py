@@ -212,12 +212,56 @@ def run(skin: Path, root: Path) -> Report:
     rep.count("include_defs", len(inc.defs))
     used_includes = set()
 
-    # --- variables
+    # --- variables and expressions
     vars_: set[str] = set()
+    var_values: dict[str, list[str]] = {}
     var_root = ET.parse(xml_dir / "Variables.xml").getroot()
     for v in var_root.iter("variable"):
-        vars_.add(v.get("name"))
+        name = v.get("name")
+        vars_.add(name)
+        var_values[name] = [(val.text or "").strip() for val in v.findall("value")]
+    exprs: set[str] = set()
+    inc_root = ET.parse(xml_dir / "Includes.xml").getroot()
+    for e in inc_root.iter("expression"):
+        if e.get("name"):
+            exprs.add(e.get("name"))
+    rep.count("expressions", len(exprs))
 
+
+    # every $EXP[...] must name a defined expression
+    for xf in sorted(xml_dir.glob("*.xml")):
+        raw = xf.read_text(encoding="utf-8")
+        for m in re.finditer(r"\$EXP\[([^\]]+)\]", raw):
+            if m.group(1) not in exprs:
+                rep.err(f"{xf.name}: unknown $EXP[{m.group(1)}]")
+
+    # row content variables may only use verified TMDb Helper routes / local library nodes
+    VERIFIED_ROUTES = {
+        "trending_week", "now_playing", "popular", "discover", "on_the_air",
+        "watch_providers", "search", "dir_multisearch", "sync_inprogress", "sync_nextepisodes",
+        "sync_watchlist", "sync_history", "trakt_favorites", "trakt_recommendations",
+    }
+    LIBRARY_NODES = {
+        "library://video/tvshows/inprogressshows.xml",
+        "library://video/movies/recentlyaddedmovies.xml",
+        "library://video/tvshows/recentlyaddedepisodes.xml",
+    }
+    for name, values in var_values.items():
+        if not name.startswith("RowContent_"):
+            continue
+        for val in values:
+            if not val:
+                continue
+            if val.startswith("plugin://plugin.video.themoviedb.helper/?info="):
+                route = val.split("?info=", 1)[1].split("&", 1)[0]
+                if route not in VERIFIED_ROUTES:
+                    rep.err(f"Variables.xml: {name} uses unverified route '{route}'")
+            elif val.startswith("library://"):
+                if val not in LIBRARY_NODES:
+                    rep.err(f"Variables.xml: {name} uses unverified library node '{val}'")
+            else:
+                rep.err(f"Variables.xml: {name} has unexpected source '{val[:40]}'")
+        rep.count("row_source_routes", len(values))
 
     # raw check: skin include references must be a bare name (Kodi reads FirstChild only)
     import re as _re
@@ -229,6 +273,26 @@ def run(skin: Path, root: Path) -> Report:
                 continue
             if "<!--" in inner or inner != inner.strip() or " " in inner or "\n" in inner:
                 rep.err(f"{xf.name}: include content must be a bare include name: {inner[:40]!r}")
+
+    # --- Light profile: at most 2 active remote rows per deck (rows without the
+    #     !$EXP[vesper_leicht] guard). Rows in one slot are mutually exclusive
+    #     (e.g. Trakt/not-Trakt), so count guarded slot groups per deck.
+    rows_file = xml_dir / "Includes_Rows.xml"
+    if rows_file.exists():
+        rows_root = ET.parse(rows_file).getroot()
+        for deck_el in rows_root.findall("include"):
+            deck_name = deck_el.get("name") or ""
+            active_slots = set()
+            for sub in deck_el.iter("include"):
+                params = {p.get("name"): p.get("value", "") for p in sub.findall("param")}
+                if "content" not in sub.attrib:
+                    continue
+                cond = sub.get("condition", "")
+                if "vesper_leicht" not in cond:
+                    active_slots.add(params.get("id", "?"))
+            if len(active_slots) > 2:
+                rep.err(f"Includes_Rows.xml: deck '{deck_name}' keeps {len(active_slots)} active remote rows in the Light profile (max 2)")
+        rep.count("row_decks", len(rows_root.findall("include")))
 
     # --- manifest
     addon = ET.parse(skin / "addon.xml").getroot()

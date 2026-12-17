@@ -29,7 +29,7 @@
 				<width>1000</width>
 				<height>56</height>
 				<font>vesper_title</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 			</control>
 			<control type="textbox" id="6">
 				<left>350</left>
@@ -37,7 +37,7 @@
 				<width>1000</width>
 				<height>360</height>
 				<font>vesper_body</font>
-				<textcolor>FFD9D3C8</textcolor>
+				<textcolor>$VAR[ColorBody]</textcolor>
 				<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
 			</control>
 			<control type="grouplist" id="100">
@@ -51,8 +51,8 @@
 					<width>420</width>
 					<height>64</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
 				</control>

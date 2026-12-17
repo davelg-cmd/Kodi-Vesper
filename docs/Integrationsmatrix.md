@@ -1,6 +1,6 @@
-# Integrationsmatrix VESPER 1.0.0
+# Integrationsmatrix VESPER 2.0.0
 
-Verifikationsstand: 2026-12-17. Geprüfte Quellen:
+Verifikationsstand: 2026-12-17 (Wege unverändert aus 1.0.0 übernommen, in 2.0.0 um Quellenumschaltung pro Reihe und Layout-Presets ergänzt). Geprüfte Quellen:
 - Kodi 21.0-Omega-Quellcode (Tag `21.0-Omega`, xbmc/xbmc): `xbmc/guilib/GUIWindowManager.cpp`, `xbmc/addons/Skin.cpp`,
   `xbmc/guilib/GUIInfoColor.cpp`, `xbmc/guilib/GUIControlFactory.cpp`, `xbmc/settings/SkinSettings.cpp`,
   `xbmc/windows/GUIWindowStartup.cpp`, `xbmc/application/ApplicationSkinHandling.cpp`.
@@ -89,3 +89,29 @@ sichtbar, weil der Skin keinen eigenen Cache besitzt.
 - Keine Wiedergabe-URLs, keine Stream-Quellen, kein DRM-Umgehen.
 - Keine Paketnamen/Parameter, die nicht in obigen Quellen belegt sind; nicht unterstützte
   Kombinationen (z. B. „Neu im Streaming“ mit Aufnahmedatum) erscheinen nicht als Reihe.
+
+## 5. Quellen pro Reihe und Presets (2.0.0)
+
+Die Katalogreihen in `skin.vesper/xml/Variables.xml` (`RowContent_<reihe>`) wählen ihre Route aus
+den in Abschnitt 1 verifizierten TMDb-Helper-Pfaden. Die Einstellung *Quellen* (Skin-String
+`vesper_src_<reihe>`) speichert nur einen Schlüssel; es werden keine neuen Routen, Parameter,
+Settings-IDs oder Sortierungen erfunden:
+
+| Reihe (Schlüssel) | Wählbare Quellen (Schlüssel → Route `info=`) | Standard |
+|---|---|---|
+| `trend_movies` | `trend` → `trending_week&tmdb_type=movie`; `cinema` → `now_playing&tmdb_type=movie`; `popular` → `popular&tmdb_type=movie`; `highlights` → `discover&tmdb_type=movie&sort_by=vote_average.desc&vote_count.gte=200&primary_release_date.gte=t-120&primary_release_date.lte=t-1&region=<vesper_region>` | `trend` (Im Trend) |
+| `cinema` | dieselben vier Filmrouten | `cinema` (Aktuell im Kino) |
+| `popular_movies` | dieselben vier Filmrouten | `popular` (Beliebt) |
+| `highlights_movies` | dieselben vier Filmrouten | `highlights` (Highlights) |
+| `trend_shows` | `trend` → `trending_week&tmdb_type=tv`; `airing` → `on_the_air&tmdb_type=tv`; `highlights` → `discover&tmdb_type=tv&sort_by=vote_average.desc&vote_count.gte=80&first_air_date.gte=t-120&first_air_date.lte=t-1`; `new` → `discover&tmdb_type=tv&sort_by=popularity.desc&first_air_date.gte=t-60&first_air_date.lte=t-1` | `trend` (Im Trend) |
+| `airing_shows` | dieselben vier Serienrouten | `airing` (Laufende Serien) |
+| `highlights_shows` | dieselben vier Serienrouten | `highlights` (Highlights) |
+| `new_shows` | dieselben vier Serienrouten | `new` (Neu gestartete Serien) |
+
+Unveränderte Bereiche aus 1.0.0: TMDb-Helper-Pfade und -Parameter (Abschnitt 1), Trakt-Sync-Wege
+(Abschnitt 2), lokale Bibliotheks-Fallback-Reihen (Abschnitt 3), Provider-IDs DE 8/9/337/350,
+Region DE/AT/CH, Suche (Filme/Serien/Beides) und der Trakt-Erststart-Dialog (Fenster 1106). Die
+Layout-Presets (Netflix, Kino, Kompakt, Nur Poster, Hero + Poster) setzen ausschließlich die
+dokumentierten Skin-Einstellungen (`vesper_profile`, `vesper_layoutmode`, `vesper_density`,
+`vesper_cardformat`, `vesper_rowcount`, `vesper_bgintensity`, `vesper_accent`,
+`vesper_colorstyle`, `vesper_noanim`) und ändern keine Katalogwege.

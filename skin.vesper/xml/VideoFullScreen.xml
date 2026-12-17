@@ -51,7 +51,7 @@
 				<height>36</height>
 				<font>vesper_small</font>
 				<align>center</align>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[Player.CacheLevel]</label>
 			</control>
 		</control>

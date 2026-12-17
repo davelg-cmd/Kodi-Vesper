@@ -53,7 +53,7 @@
 				<width>900</width>
 				<height>30</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$INFO[Container.FolderName]</label>
 			</control>
 			<control type="label">
@@ -62,7 +62,7 @@
 				<width>420</width>
 				<height>30</height>
 				<font>vesper_clock</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<align>right</align>
 				<label>$INFO[Container.ViewMode]</label>
 			</control>
@@ -72,7 +72,7 @@
 				<width>1200</width>
 				<height>56</height>
 				<font>vesper_title</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[ListItem.Title]</label>
 			</control>
 		</control>
@@ -87,7 +87,7 @@
 			<width>1100</width>
 			<height>60</height>
 			<font>vesper_h2</font>
-			<textcolor>FF6F6A61</textcolor>
+			<textcolor>$VAR[ColorMute]</textcolor>
 			<label>$LOCALIZE[31130]</label>
 			<visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
 		</control>
@@ -127,8 +127,8 @@
 					<width>600</width>
 					<height>68</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 					<label>$LOCALIZE[31278]: $LOCALIZE[31279]</label>
@@ -139,8 +139,8 @@
 					<width>600</width>
 					<height>68</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 					<label>$LOCALIZE[31278]: $LOCALIZE[31280]</label>
@@ -151,8 +151,8 @@
 					<width>600</width>
 					<height>68</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 					<label>$LOCALIZE[31278]: $LOCALIZE[31281]</label>
@@ -163,8 +163,8 @@
 					<width>600</width>
 					<height>68</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 					<label>$LOCALIZE[31282]</label>
@@ -175,8 +175,8 @@
 					<width>600</width>
 					<height>68</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 					<label>$LOCALIZE[31319]</label>
@@ -187,8 +187,8 @@
 					<width>600</width>
 					<height>68</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 					<label>$LOCALIZE[31289]: TMDb Helper</label>
@@ -199,8 +199,8 @@
 					<width>600</width>
 					<height>68</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 					<label>$LOCALIZE[31212]</label>

@@ -1,6 +1,6 @@
-# Lizenzhinweise VESPER (skin.vesper) 1.0.0
+# Lizenzhinweise VESPER (skin.vesper) 2.0.0
 
-Stand: 2026-12-17
+Stand: 2026-12-17 (Version 2.0.0; Lizenzen unverändert gegenüber 1.0.0)
 
 ## 1. Skin-Quellcode (XML, Build-Skripte, Validator)
 
@@ -17,7 +17,10 @@ Lizenz: **Creative Commons Namensnennung – Weitergabe unter gleichen Bedingung
 International (CC BY-SA 4.0)**, https://creativecommons.org/licenses/by-sa/4.0/legalcode
 Urheber: VESPER-Projekt.
 
-Eigenständig gezeichnete SVG-Quellen und daraus per `build/build.py` gerenderte Texturen:
+Eigenständig gezeichnete SVG-Quellen und daraus per `build/build.py` gerenderte Texturen (in 2.0.0
+im futuristischen Neon-Stil überarbeitet; Wortzeichen, App-Icon, Splash/Startgrafik, Hero-/Fanart-
+Hintergrund, Fokusrahmen mit Eckklammern, Platzhalter, Rahmen, Buttons, Dialog-/Panel-Flächen,
+Scrims, Fortschritts- und Scroll-Leisten, Badges):
 - Wortzeichen (`wordmark.svg`), App-/Add-on-Icon (`icon.svg`), Start-/Hintergrundgrafik
   (`hero_default.svg`, `splash.svg`, `fanart_default.svg`), Scrims (`scrim_left.svg`, `scrim_bottom.svg`),
   Panel-/Dialoghintergründe (`dialog_bg.svg`, `panel_bg.svg`, `btn_focus.svg`, `btn_nofocus.svg`,

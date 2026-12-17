@@ -14,23 +14,29 @@
 	<expression name="vesper_helper_off">!System.AddonIsEnabled(plugin.video.themoviedb.helper)</expression>
 	<expression name="vesper_leicht">String.IsEqual(Skin.String(vesper_profile),leicht) | String.IsEmpty(Skin.String(vesper_profile))</expression>
 	<expression name="vesper_offline">!System.InternetState</expression>
+	<expression name="vesper_hero">!String.IsEqual(Skin.String(vesper_layoutmode),rows)</expression>
+	<expression name="vesper_rows_layout">String.IsEqual(Skin.String(vesper_layoutmode),rows)</expression>
+	<expression name="vesper_landscape">!String.IsEqual(Skin.String(vesper_cardformat),poster)</expression>
+	<expression name="vesper_poster">String.IsEqual(Skin.String(vesper_cardformat),poster)</expression>
 
 	<!-- Focus frame used on cards and buttons: outer contour + inner accent line -->
 	<include name="FocusFrameOverlay">
 		<param name="border">24</param>
+		<param name="w">100</param>
+		<param name="h">100</param>
 		<definition>
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
-				<texture border="$PARAM[border]" colordiffuse="FFF2ECE2">focus/focus_frame.png</texture>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<texture border="$PARAM[border]" colordiffuse="$VAR[ColorPrimary]">focus/focus_frame.png</texture>
 			</control>
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
-				<right>0</right>
-				<bottom>0</bottom>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
 				<texture border="$PARAM[border]" colordiffuse="$VAR[AccentColor]">focus/focus_inner.png</texture>
 			</control>
 		</definition>
@@ -73,7 +79,7 @@
 						<top>26</top>
 						<width>48</width>
 						<height>48</height>
-						<texture colordiffuse="FFA29C92">$INFO[ListItem.Icon]</texture>
+						<texture colordiffuse="$VAR[ColorDim]">$INFO[ListItem.Icon]</texture>
 					</control>
 					<control type="label">
 						<left>104</left>
@@ -81,7 +87,7 @@
 						<width>204</width>
 						<height>50</height>
 						<font>vesper_nav</font>
-						<textcolor>FFF2ECE2</textcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
 						<visible>ControlGroup(9000).HasFocus</visible>
@@ -89,11 +95,20 @@
 				</itemlayout>
 				<focusedlayout width="320" height="100">
 					<control type="image">
+						<left>4</left>
+						<top>8</top>
+						<width>312</width>
+						<height>84</height>
+						<texture border="24">focus/focus_frame.png</texture>
+						<visible>ControlGroup(9000).HasFocus</visible>
+					</control>
+					<control type="image">
 						<left>0</left>
 						<top>18</top>
 						<width>12</width>
 						<height>64</height>
 						<texture colordiffuse="$VAR[AccentColor]">focus/focus_line.png</texture>
+						<visible>ControlGroup(9000).HasFocus</visible>
 					</control>
 					<control type="image">
 						<left>28</left>
@@ -101,6 +116,15 @@
 						<width>48</width>
 						<height>48</height>
 						<texture colordiffuse="$VAR[AccentColor]">$INFO[ListItem.Icon]</texture>
+						<visible>ControlGroup(9000).HasFocus</visible>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>26</top>
+						<width>48</width>
+						<height>48</height>
+						<texture colordiffuse="$VAR[ColorDim]">$INFO[ListItem.Icon]</texture>
+						<visible>!ControlGroup(9000).HasFocus</visible>
 					</control>
 					<control type="label">
 						<left>104</left>
@@ -108,9 +132,10 @@
 						<width>204</width>
 						<height>50</height>
 						<font>vesper_nav</font>
-						<textcolor>FFF2ECE2</textcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label]</label>
+						<visible>ControlGroup(9000).HasFocus</visible>
 					</control>
 				</focusedlayout>
 				<include condition="!Skin.HasSetting(vesper_menu_personal)">VesperRailStandardContent</include>
@@ -124,43 +149,43 @@
 			<content>
 				<item>
 					<icon>icons/nav-home.png</icon>
-					<label>$LOCALIZE[31100]</label>
+					<label>$VAR[MenuLabel_start]</label>
 					<onclick>ActivateWindow(home)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_start)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-movies.png</icon>
-					<label>$LOCALIZE[31101]</label>
+					<label>$VAR[MenuLabel_filme]</label>
 					<onclick>ActivateWindow(1100)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_filme)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-shows.png</icon>
-					<label>$LOCALIZE[31102]</label>
+					<label>$VAR[MenuLabel_serien]</label>
 					<onclick>ActivateWindow(1101)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_serien)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-providers.png</icon>
-					<label>$LOCALIZE[31103]</label>
+					<label>$VAR[MenuLabel_anbieter]</label>
 					<onclick>ActivateWindow(1102)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_anbieter)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-search.png</icon>
-					<label>$LOCALIZE[31104]</label>
+					<label>$VAR[MenuLabel_suche]</label>
 					<onclick>ActivateWindow(1104)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_suche)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-mylist.png</icon>
-					<label>$LOCALIZE[31105]</label>
+					<label>$VAR[MenuLabel_mylist]</label>
 					<onclick>ActivateWindow(1103)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_mylist)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-settings.png</icon>
-					<label>$LOCALIZE[31106]</label>
+					<label>$VAR[MenuLabel_settings]</label>
 					<onclick>ActivateWindow(1105)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_settings)</visible>
 				</item>
@@ -173,43 +198,43 @@
 			<content>
 				<item>
 					<icon>icons/nav-mylist.png</icon>
-					<label>$LOCALIZE[31105]</label>
+					<label>$VAR[MenuLabel_mylist]</label>
 					<onclick>ActivateWindow(1103)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_mylist)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-search.png</icon>
-					<label>$LOCALIZE[31104]</label>
+					<label>$VAR[MenuLabel_suche]</label>
 					<onclick>ActivateWindow(1104)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_suche)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-home.png</icon>
-					<label>$LOCALIZE[31100]</label>
+					<label>$VAR[MenuLabel_start]</label>
 					<onclick>ActivateWindow(home)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_start)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-movies.png</icon>
-					<label>$LOCALIZE[31101]</label>
+					<label>$VAR[MenuLabel_filme]</label>
 					<onclick>ActivateWindow(1100)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_filme)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-shows.png</icon>
-					<label>$LOCALIZE[31102]</label>
+					<label>$VAR[MenuLabel_serien]</label>
 					<onclick>ActivateWindow(1101)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_serien)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-providers.png</icon>
-					<label>$LOCALIZE[31103]</label>
+					<label>$VAR[MenuLabel_anbieter]</label>
 					<onclick>ActivateWindow(1102)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_anbieter)</visible>
 				</item>
 				<item>
 					<icon>icons/nav-settings.png</icon>
-					<label>$LOCALIZE[31106]</label>
+					<label>$VAR[MenuLabel_settings]</label>
 					<onclick>ActivateWindow(1105)</onclick>
 					<visible>!Skin.HasSetting(vesper_menu_hide_settings)</visible>
 				</item>
@@ -236,7 +261,7 @@
 					<width>1920</width>
 					<height>1080</height>
 					<texture background="true" fallback="backgrounds/fanart_default.png">$INFO[ListItem.Art(fanart)]</texture>
-					<visible>!$EXP[vesper_leicht] + !String.IsEmpty(ListItem.Art(fanart))</visible>
+					<visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -258,7 +283,7 @@
 					<width>1920</width>
 					<height>1080</height>
 					<texture colordiffuse="$VAR[BgOverlayColor]">colors/white.png</texture>
-					<visible>!String.IsEmpty(Skin.String(vesper_bgintensity))</visible>
+					<visible>true</visible>
 				</control>
 			</control>
 		</definition>
@@ -287,7 +312,7 @@
 					<width>700</width>
 					<height>30</height>
 					<font>vesper_small_medium</font>
-					<textcolor>FFA29C92</textcolor>
+					<textcolor>$VAR[ColorDim]</textcolor>
 					<label>$VAR[PageTitle]</label>
 				</control>
 				<control type="label">
@@ -296,7 +321,7 @@
 					<width>320</width>
 					<height>30</height>
 					<font>vesper_clock</font>
-					<textcolor>FFA29C92</textcolor>
+					<textcolor>$VAR[ColorDim]</textcolor>
 					<align>right</align>
 					<label>$INFO[System.Time]</label>
 				</control>
@@ -306,10 +331,10 @@
 					<width>1080</width>
 					<height>56</height>
 					<font>vesper_title</font>
-					<textcolor>FFF2ECE2</textcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
 					<label>$VAR[FocusTitle]</label>
 					<scroll>false</scroll>
-					<visible>!ControlGroup(9000).HasFocus</visible>
+					<visible>!ControlGroup(9000).HasFocus + $EXP[vesper_rows_layout]</visible>
 				</control>
 				<control type="label">
 					<left>0</left>
@@ -317,7 +342,7 @@
 					<width>1100</width>
 					<height>50</height>
 					<font>vesper_h1</font>
-					<textcolor>FFF2ECE2</textcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
 					<label>$VAR[PageSubtitle]</label>
 					<visible>ControlGroup(9000).HasFocus</visible>
 				</control>
@@ -327,10 +352,10 @@
 					<width>380</width>
 					<height>36</height>
 					<font>vesper_small</font>
-					<textcolor>FFA29C92</textcolor>
+					<textcolor>$VAR[ColorDim]</textcolor>
 					<align>right</align>
-					<label>$INFO[ListItem.Year][COLOR FFA29C92] · [/COLOR]$INFO[ListItem.Genre][COLOR FFA29C92] · ★ [/COLOR]$INFO[ListItem.Rating]</label>
-					<visible>!ControlGroup(9000).HasFocus + !String.IsEmpty(ListItem.Year)</visible>
+					<label>$INFO[ListItem.Year] · $INFO[ListItem.Genre] · $INFO[ListItem.Rating]</label>
+					<visible>!ControlGroup(9000).HasFocus + !String.IsEmpty(ListItem.Year) + $EXP[vesper_rows_layout]</visible>
 				</control>
 				<!-- Offline chip -->
 				<control type="group">
@@ -344,7 +369,7 @@
 						<top>2</top>
 						<width>26</width>
 						<height>26</height>
-						<texture colordiffuse="FFD96A55">icons/offline.png</texture>
+						<texture colordiffuse="$VAR[ColorDanger]">icons/offline.png</texture>
 					</control>
 					<control type="label">
 						<right>34</right>
@@ -352,10 +377,137 @@
 						<width>260</width>
 						<height>30</height>
 						<font>vesper_small_medium</font>
-						<textcolor>FFD96A55</textcolor>
+						<textcolor>$VAR[ColorDanger]</textcolor>
 						<align>right</align>
 						<label>$LOCALIZE[31260]</label>
 					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Hero: large backdrop, title, meta, plot and action chips      -->
+	<!--  Mirrors the focused card (no own catalogue request) so the    -->
+	<!--  Light profile stays at its two active remote rows.            -->
+	<!-- ============================================================ -->
+	<include name="VesperHero">
+		<definition>
+			<control type="group" id="7100">
+				<left>360</left>
+				<top>104</top>
+				<width>1460</width>
+				<height>340</height>
+				<visible>!ControlGroup(9000).HasFocus + !String.IsEmpty(ListItem.Title) + System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+				<control type="image">
+					<left>0</left>
+					<top>12</top>
+					<width>32</width>
+					<height>6</height>
+					<texture colordiffuse="$VAR[AccentColor]">focus/tick.png</texture>
+				</control>
+				<control type="label">
+					<left>44</left>
+					<top>-4</top>
+					<width>600</width>
+					<height>30</height>
+					<font>vesper_small_medium</font>
+					<textcolor>$VAR[ColorDim]</textcolor>
+					<label>$LOCALIZE[31110]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>36</top>
+					<width>1280</width>
+					<height>78</height>
+					<font>vesper_hero</font>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<scroll>false</scroll>
+					<label>$INFO[ListItem.Title]</label>
+				</control>
+				<control type="label">
+					<left>2</left>
+					<top>116</top>
+					<width>1280</width>
+					<height>34</height>
+					<font>vesper_small_medium</font>
+					<textcolor>$VAR[ColorDim]</textcolor>
+					<label>$INFO[ListItem.Year,,  ·  ]$INFO[ListItem.Genre,,  ·  ]$INFO[ListItem.Rating,,  ·  ]$INFO[ListItem.Duration]</label>
+				</control>
+				<control type="label">
+					<left>2</left>
+					<top>154</top>
+					<width>1060</width>
+					<height>84</height>
+					<font>vesper_body</font>
+					<textcolor>$VAR[ColorBody]</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$INFO[ListItem.Plot]</label>
+					<visible>!String.IsEmpty(ListItem.Plot)</visible>
+				</control>
+				<control type="group" id="7110">
+					<left>0</left>
+					<top>250</top>
+					<width>900</width>
+					<height>62</height>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>360</width>
+						<height>58</height>
+						<texture border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<top>12</top>
+						<width>60</width>
+						<height>34</height>
+						<font>vesper_small_medium</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>OK</label>
+					</control>
+					<control type="label">
+						<left>84</left>
+						<top>12</top>
+						<width>260</width>
+						<height>34</height>
+						<font>vesper_body_medium</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$LOCALIZE[31384]</label>
+					</control>
+					<control type="image">
+						<left>384</left>
+						<top>0</top>
+						<width>420</width>
+						<height>58</height>
+						<texture border="20">buttons/btn_nofocus.png</texture>
+					</control>
+					<control type="image">
+						<left>404</left>
+						<top>13</top>
+						<width>32</width>
+						<height>32</height>
+						<texture colordiffuse="$VAR[AccentColor]">icons/play.png</texture>
+					</control>
+					<control type="label">
+						<left>450</left>
+						<top>12</top>
+						<width>340</width>
+						<height>34</height>
+						<font>vesper_body_medium</font>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<label>$LOCALIZE[31385]</label>
+					</control>
+				</control>
+				<control type="progress">
+					<left>2</left>
+					<top>322</top>
+					<width>360</width>
+					<height>6</height>
+					<texturebg border="2">progress/bar_bg.png</texturebg>
+					<midtexture border="2" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+					<info>ListItem.PercentPlayed</info>
+					<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
 				</control>
 			</control>
 		</definition>
@@ -395,7 +547,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$PARAM[label]</label>
 				<visible>String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
@@ -406,7 +558,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[Skin.String(vesper_name_$PARAM[key])]</label>
 				<visible>!String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
@@ -417,7 +569,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31262]</label>
 				<visible>Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
 			</control>
@@ -427,7 +579,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FF6F6A61</textcolor>
+				<textcolor>$VAR[ColorMute]</textcolor>
 				<label>$LOCALIZE[31126]</label>
 				<visible>!Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
 			</control>
@@ -468,7 +620,7 @@
 							<width>$PARAM[card_w]</width>
 							<height>$PARAM[title_h]</height>
 							<font>$PARAM[title_font]</font>
-							<textcolor>FFA29C92</textcolor>
+							<textcolor>$VAR[ColorDim]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Title]</label>
 						</control>
@@ -488,6 +640,8 @@
 						</control>
 						<include content="FocusFrameOverlay">
 							<param name="border" value="24"/>
+							<param name="w" value="$PARAM[card_w]"/>
+							<param name="h" value="$PARAM[card_h]"/>
 						</include>
 						<control type="label">
 							<left>0</left>
@@ -495,7 +649,7 @@
 							<width>$PARAM[card_w]</width>
 							<height>$PARAM[title_h]</height>
 							<font>$PARAM[title_font]</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Title]</label>
 						</control>
@@ -540,7 +694,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$PARAM[label]</label>
 				<visible>String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
@@ -551,7 +705,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[Skin.String(vesper_name_$PARAM[key])]</label>
 				<visible>!String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
@@ -562,7 +716,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31262]</label>
 				<visible>Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
 			</control>
@@ -572,7 +726,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FF6F6A61</textcolor>
+				<textcolor>$VAR[ColorMute]</textcolor>
 				<label>$LOCALIZE[31126]</label>
 				<visible>!Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
 			</control>
@@ -623,7 +777,7 @@
 							<width>$PARAM[card_w]</width>
 							<height>$PARAM[title_h]</height>
 							<font>$PARAM[title_font]</font>
-							<textcolor>FFA29C92</textcolor>
+							<textcolor>$VAR[ColorDim]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Title]</label>
 						</control>
@@ -643,6 +797,8 @@
 						</control>
 						<include content="FocusFrameOverlay">
 							<param name="border" value="24"/>
+							<param name="w" value="$PARAM[card_w]"/>
+							<param name="h" value="$PARAM[card_h]"/>
 						</include>
 						<control type="progress">
 							<left>8</left>
@@ -660,7 +816,7 @@
 							<width>$PARAM[card_w]</width>
 							<height>$PARAM[title_h]</height>
 							<font>$PARAM[title_font]</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Title]</label>
 						</control>
@@ -694,7 +850,7 @@
 					<top>48</top>
 					<width>64</width>
 					<height>64</height>
-					<texture colordiffuse="FFA29C92">icons/info.png</texture>
+					<texture colordiffuse="$VAR[ColorDim]">icons/info.png</texture>
 				</control>
 				<control type="label">
 					<left>128</left>
@@ -702,7 +858,7 @@
 					<width>1020</width>
 					<height>50</height>
 					<font>vesper_h1</font>
-					<textcolor>FFF2ECE2</textcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
 					<label>$LOCALIZE[31132]</label>
 				</control>
 				<control type="label">
@@ -711,7 +867,7 @@
 					<width>1020</width>
 					<height>80</height>
 					<font>vesper_body</font>
-					<textcolor>FFA29C92</textcolor>
+					<textcolor>$VAR[ColorDim]</textcolor>
 					<wrapmultiline>true</wrapmultiline>
 					<label>$LOCALIZE[31133]</label>
 				</control>
@@ -726,8 +882,8 @@
 						<width>280</width>
 						<height>68</height>
 						<font>vesper_body_medium</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
@@ -738,8 +894,8 @@
 						<width>280</width>
 						<height>68</height>
 						<font>vesper_body_medium</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
@@ -853,7 +1009,7 @@
 							<width>1160</width>
 							<height>40</height>
 							<font>vesper_body_medium</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
@@ -862,7 +1018,7 @@
 							<width>1160</width>
 							<height>32</height>
 							<font>vesper_small</font>
-							<textcolor>FFA29C92</textcolor>
+							<textcolor>$VAR[ColorDim]</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="progress">
@@ -893,7 +1049,7 @@
 							<width>1160</width>
 							<height>40</height>
 							<font>vesper_body</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
@@ -902,7 +1058,7 @@
 							<width>1160</width>
 							<height>32</height>
 							<font>vesper_small</font>
-							<textcolor>FFA29C92</textcolor>
+							<textcolor>$VAR[ColorDim]</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="progress">
@@ -972,7 +1128,7 @@
 							<width>170</width>
 							<height>60</height>
 							<font>vesper_small</font>
-							<textcolor>FFA29C92</textcolor>
+							<textcolor>$VAR[ColorDim]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
@@ -992,6 +1148,8 @@
 						</control>
 						<include content="FocusFrameOverlay">
 							<param name="border" value="24"/>
+							<param name="w" value="170"/>
+							<param name="h" value="255"/>
 						</include>
 						<control type="label">
 							<left>0</left>
@@ -999,7 +1157,7 @@
 							<width>170</width>
 							<height>60</height>
 							<font>vesper_small</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
@@ -1059,7 +1217,7 @@
 							<width>416</width>
 							<height>44</height>
 							<font>vesper_body_medium</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
@@ -1068,8 +1226,8 @@
 							<width>416</width>
 							<height>34</height>
 							<font>vesper_small</font>
-							<textcolor>FFA29C92</textcolor>
-							<label>$INFO[ListItem.Year][COLOR FFA29C92] · [/COLOR]$INFO[ListItem.Genre]</label>
+							<textcolor>$VAR[ColorDim]</textcolor>
+							<label>$INFO[ListItem.Year] · $INFO[ListItem.Genre]</label>
 						</control>
 					</control>
 				</itemlayout>
@@ -1087,6 +1245,8 @@
 						</control>
 						<include content="FocusFrameOverlay">
 							<param name="border" value="24"/>
+							<param name="w" value="416"/>
+							<param name="h" value="260"/>
 						</include>
 						<control type="label">
 							<left>0</left>
@@ -1094,7 +1254,7 @@
 							<width>416</width>
 							<height>44</height>
 							<font>vesper_body_medium</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
@@ -1103,8 +1263,8 @@
 							<width>416</width>
 							<height>34</height>
 							<font>vesper_small</font>
-							<textcolor>FFA29C92</textcolor>
-							<label>$INFO[ListItem.Year][COLOR FFA29C92] · [/COLOR]$INFO[ListItem.Genre]</label>
+							<textcolor>$VAR[ColorDim]</textcolor>
+							<label>$INFO[ListItem.Year] · $INFO[ListItem.Genre]</label>
 						</control>
 					</control>
 				</focusedlayout>
@@ -1144,7 +1304,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$PARAM[label]</label>
 				<visible>String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
 			</control>
@@ -1154,7 +1314,7 @@
 				<width>1100</width>
 				<height>32</height>
 				<font>$PARAM[header_font]</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[Skin.String(vesper_name_$PARAM[key])]</label>
 				<visible>!String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
 			</control>
@@ -1195,7 +1355,7 @@
 							<width>$PARAM[card_w]</width>
 							<height>$PARAM[title_h]</height>
 							<font>$PARAM[title_font]</font>
-							<textcolor>FFA29C92</textcolor>
+							<textcolor>$VAR[ColorDim]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
@@ -1212,6 +1372,8 @@
 						</control>
 						<include content="FocusFrameOverlay">
 							<param name="border" value="24"/>
+							<param name="w" value="$PARAM[card_w]"/>
+							<param name="h" value="$PARAM[card_h]"/>
 						</include>
 						<control type="image">
 							<left>$PARAM[card_w]/2-40</left>
@@ -1227,7 +1389,7 @@
 							<width>$PARAM[card_w]</width>
 							<height>$PARAM[title_h]</height>
 							<font>$PARAM[title_font]</font>
-							<textcolor>FFF2ECE2</textcolor>
+							<textcolor>$VAR[ColorPrimary]</textcolor>
 							<wrapmultiline>true</wrapmultiline>
 							<label>$INFO[ListItem.Label]</label>
 						</control>

@@ -23,7 +23,7 @@
 			<width>1200</width>
 			<height>56</height>
 			<font>vesper_h1</font>
-			<textcolor>FFF2ECE2</textcolor>
+			<textcolor>$VAR[ColorPrimary]</textcolor>
 			<label>$LOCALIZE[13000]</label>
 		</control>
 		<control type="textbox">
@@ -32,7 +32,7 @@
 			<width>1400</width>
 			<height>800</height>
 			<font>vesper_body</font>
-			<textcolor>FFF2ECE2</textcolor>
+			<textcolor>$VAR[ColorPrimary]</textcolor>
 			<label>$INFO[System.BuildVersion]$INFO[System.BuildDate,[CR]]$INFO[System.FriendlyName,[CR]]$INFO[System.ScreenResolution,[CR]]$INFO[System.TotalUptime,[CR]]$INFO[System.FreeMemory,[CR]]$INFO[System.Memory(used.percent),[CR]]</label>
 		</control>
 	</controls>

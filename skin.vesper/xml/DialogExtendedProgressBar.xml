@@ -28,7 +28,7 @@
 				<width>420</width>
 				<height>40</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 			</control>
 			<control type="progress" id="32">
 				<left>76</left>
@@ -44,7 +44,7 @@
 				<width>180</width>
 				<height>30</height>
 				<font>vesper_small</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<align>right</align>
 			</control>
 		</control>

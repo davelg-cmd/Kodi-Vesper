@@ -29,7 +29,7 @@
 				<width>1200</width>
 				<height>54</height>
 				<font>vesper_title</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[VideoPlayer.TVShowTitle]$INFO[Player.Title, – ]$INFO[VideoPlayer.Year]</label>
 			</control>
 			<control type="label">
@@ -38,7 +38,7 @@
 				<width>1200</width>
 				<height>38</height>
 				<font>vesper_small</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$INFO[VideoPlayer.Season]$INFO[VideoPlayer.Episode, · ]$INFO[Player.Time, · ]</label>
 			</control>
 			<control type="grouplist" id="201">
@@ -116,7 +116,7 @@
 				<width>900</width>
 				<height>40</height>
 				<font>vesper_small</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31300]: $INFO[Player.SubtitlesLanguage]  $LOCALIZE[31301]: $INFO[Player.AudioLanguage]</label>
 				<visible>false</visible>
 			</control>

@@ -31,7 +31,7 @@
 			<width>1100</width>
 			<height>44</height>
 			<font>vesper_h1</font>
-			<textcolor>FFF2ECE2</textcolor>
+			<textcolor>$VAR[ColorPrimary]</textcolor>
 			<label>$INFO[Container.FolderName]</label>
 		</control>
 		<control type="label">
@@ -40,7 +40,7 @@
 			<width>1100</width>
 			<height>44</height>
 			<font>vesper_body</font>
-			<textcolor>FFA29C92</textcolor>
+			<textcolor>$VAR[ColorDim]</textcolor>
 			<label>$INFO[ListItem.Title]</label>
 		</control>
 		<include>VesperViewList</include>
@@ -52,7 +52,7 @@
 			<width>1100</width>
 			<height>60</height>
 			<font>vesper_h2</font>
-			<textcolor>FF6F6A61</textcolor>
+			<textcolor>$VAR[ColorMute]</textcolor>
 			<label>$LOCALIZE[31130]</label>
 			<visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
 		</control>

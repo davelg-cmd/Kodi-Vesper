@@ -27,8 +27,8 @@
 				<width>480</width>
 				<height>62</height>
 				<font>vesper_body</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 				<textoffsetx>24</textoffsetx>
 				<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>

@@ -1,11 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <defs>
-<radialGradient id="r" cx="0.5" cy="0.5" r="0.7">
-<stop offset="0" stop-color="#1A1D22"/><stop offset="1" stop-color="#0B0C0E"/>
+<radialGradient id="r" cx="0.5" cy="0.48" r="0.78">
+<stop offset="0" stop-color="#0E1D33"/><stop offset="0.55" stop-color="#070D18"/><stop offset="1" stop-color="#03050A"/>
 </radialGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#35E0F2" stop-opacity="0.20"/><stop offset="0.55" stop-color="#9B7BFF" stop-opacity="0.10"/><stop offset="1" stop-color="#9B7BFF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#35E0F2"/><stop offset="1" stop-color="#9B7BFF"/>
+</linearGradient>
 </defs>
 <rect width="1920" height="1080" fill="url(#r)"/>
-<rect x="940" y="360" width="4" height="360" fill="#E0A43A" fill-opacity="0.0"/>
-<text x="960" y="560" text-anchor="middle" font-family="Noto Sans" font-weight="600" font-size="160" letter-spacing="44" fill="#F2ECE2">VESPER</text>
-<rect x="880" y="612" width="160" height="6" rx="3" fill="#E0A43A"/>
+<g stroke="#1A2E47" stroke-width="2" opacity="0.55">
+<path d="M0 180 H1920 M0 900 H1920 M240 0 V1080 M1680 0 V1080"/>
+</g>
+<polygon points="120,1080 1480,0 1760,0 420,1080" fill="url(#beam)" opacity="0.7"/>
+<polygon points="1800,1080 1260,0 1400,0 1900,1080" fill="url(#beam)" opacity="0.35"/>
+<path d="M744 268 h64 M744 268 v64" fill="none" stroke="#35E0F2" stroke-width="6"/>
+<path d="M1176 812 h-64 v-64" fill="none" stroke="#9B7BFF" stroke-width="6"/>
+<text x="960" y="560" text-anchor="middle" font-family="Noto Sans" font-weight="600" font-size="160" letter-spacing="44" fill="#EAF4FF">VESPER</text>
+<rect x="820" y="612" width="280" height="5" fill="url(#bar)"/>
+<text x="960" y="668" text-anchor="middle" font-family="Noto Sans" font-size="26" letter-spacing="12" fill="#94A9BF">KINO · SERIEN · STREAMING</text>
 </svg>

@@ -5,8 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 XML = ROOT / "skin.vesper" / "xml"
 
-W = "FFF2ECE2"
-DIM = "FFA29C92"
+W = "$VAR[ColorPrimary]"
+DIM = "$VAR[ColorDim]"
+BODY = "$VAR[ColorBody]"
 ACC = 'colordiffuse="$VAR[AccentColor]"'
 
 
@@ -62,7 +63,7 @@ write("DialogConfirm.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<width>880</width>
 \t\t\t\t<height>180</height>
 \t\t\t\t<font>vesper_body</font>
-\t\t\t\t<textcolor>FFD9D3C8</textcolor>
+\t\t\t\t<textcolor>$VAR[ColorBody]</textcolor>
 \t\t\t\t<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
 \t\t\t</control>
 \t\t\t<control type="progress" id="20">
@@ -903,8 +904,8 @@ def setting_templates():
 \t\t\t\t<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
 \t\t\t\t<textureradioonfocus {ACC}>icons/radio_on.png</textureradioonfocus>
 \t\t\t\t<textureradioonnofocus {ACC}>icons/radio_on.png</textureradioonnofocus>
-\t\t\t\t<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-\t\t\t\t<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+\t\t\t\t<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+\t\t\t\t<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 \t\t\t</control>
 \t\t\t<control type="edit" id="12">
 \t\t\t\t<left>429</left>
@@ -946,7 +947,7 @@ def setting_templates():
 \t\t\t\t<left>429</left>
 \t\t\t\t<width>1060</width>
 \t\t\t\t<height>2</height>
-\t\t\t\t<texture colordiffuse="FF3A3F47">colors/white.png</texture>
+\t\t\t\t<texture colordiffuse="$VAR[ColorLine]">colors/white.png</texture>
 \t\t\t</control>
 \t\t\t<control type="label" id="14">
 \t\t\t\t<left>429</left>
@@ -1061,106 +1062,151 @@ write("DialogSettings.xml", addon_settings.replace("<window>\n\t<defaultcontrol>
 # ---------------------------------------------------------------- DialogVideoInfo
 write("DialogVideoInfo.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 <window>
-\t<defaultcontrol>8</defaultcontrol>
-\t<include>DialogScrim</include>
-\t<controls>
-\t\t<control type="group">
-\t\t\t<left>120</left>
-\t\t\t<top>80</top>
-\t\t\t<width>1680</width>
-\t\t\t<height>920</height>
-\t\t\t<control type="image">
-\t\t\t\t<left>0</left>
-\t\t\t\t<top>0</top>
-\t\t\t\t<width>1680</width>
-\t\t\t\t<height>920</height>
-\t\t\t\t<texture border="40">dialogs/dialog_bg.png</texture>
-\t\t\t</control>
-\t\t\t<control type="image" id="3">
-\t\t\t\t<left>50</left>
-\t\t\t\t<top>90</top>
-\t\t\t\t<width>360</width>
-\t\t\t\t<height>540</height>
-\t\t\t\t<aspectratio>keep</aspectratio>
-\t\t\t\t<texture background="true" fallback="placeholder/poster.png">$INFO[ListItem.Art(poster)]</texture>
-\t\t\t</control>
-\t\t\t<control type="label">
-\t\t\t\t<left>460</left>
-\t\t\t\t<top>40</top>
-\t\t\t\t<width>1160</width>
-\t\t\t\t<height>60</height>
-\t\t\t\t<font>vesper_title</font>
-\t\t\t\t<textcolor>{W}</textcolor>
-\t\t\t\t<label>$INFO[ListItem.Title]</label>
-\t\t\t</control>
-\t\t\t<control type="label">
-\t\t\t\t<left>460</left>
-\t\t\t\t<top>104</top>
-\t\t\t\t<width>1160</width>
-\t\t\t\t<height>36</height>
-\t\t\t\t<font>vesper_small</font>
-\t\t\t\t<textcolor>{DIM}</textcolor>
-\t\t\t\t<label>$INFO[ListItem.Year] · $INFO[ListItem.Genre] · $INFO[ListItem.Duration]</label>
-\t\t\t</control>
-\t\t\t<control type="textbox" id="4">
-\t\t\t\t<left>460</left>
-\t\t\t\t<top>160</top>
-\t\t\t\t<width>1160</width>
-\t\t\t\t<height>360</height>
-\t\t\t\t<font>vesper_body</font>
-\t\t\t\t<textcolor>FFD9D3C8</textcolor>
-\t\t\t\t<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
-\t\t\t</control>
-\t\t\t<control type="grouplist" id="5000">
-\t\t\t\t<left>460</left>
-\t\t\t\t<top>560</top>
-\t\t\t\t<width>1160</width>
-\t\t\t\t<height>300</height>
-\t\t\t\t<orientation>vertical</orientation>
-\t\t\t\t<itemgap>10</itemgap>
-\t\t\t\t<control type="grouplist">
-\t\t\t\t\t<orientation>horizontal</orientation>
-\t\t\t\t\t<itemgap>10</itemgap>
-\t\t\t\t\t<height>70</height>
-{btn(8, "$LOCALIZE[31273]", 250, 66)}{btn(9, "$LOCALIZE[31274]", 250, 66)}{btn(11, "$LOCALIZE[31268]", 250, 66)}
-\t\t\t\t</control>
-\t\t\t\t<control type="grouplist">
-\t\t\t\t\t<orientation>horizontal</orientation>
-\t\t\t\t\t<itemgap>10</itemgap>
-\t\t\t\t\t<height>70</height>
-{btn(5, "$LOCALIZE[31269]", 250, 66)}{btn(7, "", 250, 66)}{btn(6, "", 250, 66)}
-\t\t\t\t</control>
-\t\t\t</control>
-\t\t\t<control type="hidelist" id="50">
-\t\t\t\t<left>50</left>
-\t\t\t\t<top>650</top>
-\t\t\t\t<width>360</width>
-\t\t\t\t<height>240</height>
-\t\t\t\t<visible>false</visible>
-\t\t\t</control>
-\t\t\t<control type="button" id="10">
-\t\t\t\t<left>0</left>
-\t\t\t\t<top>0</top>
-\t\t\t\t<width>1</width>
-\t\t\t\t<height>1</height>
-\t\t\t\t<visible>false</visible>
-\t\t\t</control>
-\t\t\t<control type="button" id="12">
-\t\t\t\t<left>0</left>
-\t\t\t\t<top>0</top>
-\t\t\t\t<width>1</width>
-\t\t\t\t<height>1</height>
-\t\t\t\t<visible>false</visible>
-\t\t\t</control>
-\t\t\t<control type="button" id="13">
-\t\t\t\t<left>0</left>
-\t\t\t\t<top>0</top>
-\t\t\t\t<width>1</width>
-\t\t\t\t<height>1</height>
-\t\t\t\t<visible>false</visible>
-\t\t\t</control>
-\t\t</control>
-\t</controls>
+	<defaultcontrol always="true">8</defaultcontrol>
+	<include>DialogScrim</include>
+	<controls>
+		<control type="group">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture>backgrounds/hero_default.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture background="true" fallback="backgrounds/fanart_default.png">$INFO[ListItem.Art(fanart)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture>backgrounds/scrim_left.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture>backgrounds/scrim_bottom.png</texture>
+			</control>
+			<control type="image" id="3">
+				<left>110</left>
+				<top>214</top>
+				<width>300</width>
+				<height>450</height>
+				<aspectratio>keep</aspectratio>
+				<texture background="true" fallback="placeholder/poster.png">$INFO[ListItem.Art(poster)]</texture>
+			</control>
+			<control type="image">
+				<left>110</left>
+				<top>690</top>
+				<width>300</width>
+				<height>450</height>
+				<texture border="24">frames/poster_frame.png</texture>
+			</control>
+			<control type="image">
+				<left>460</left>
+				<top>150</top>
+				<width>36</width>
+				<height>6</height>
+				<texture colordiffuse="$VAR[AccentColor]">focus/tick.png</texture>
+			</control>
+			<control type="label">
+				<left>504</left>
+				<top>134</top>
+				<width>900</width>
+				<height>34</height>
+				<font>vesper_small_medium</font>
+				<textcolor>{DIM}</textcolor>
+				<label>$LOCALIZE[31426]</label>
+			</control>
+			<control type="label">
+				<left>460</left>
+				<top>176</top>
+				<width>1300</width>
+				<height>96</height>
+				<font>vesper_title</font>
+				<textcolor>{W}</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$INFO[ListItem.Title]</label>
+			</control>
+			<control type="label">
+				<left>462</left>
+				<top>280</top>
+				<width>1300</width>
+				<height>36</height>
+				<font>vesper_small_medium</font>
+				<textcolor>{DIM}</textcolor>
+				<label>$INFO[ListItem.Year,,  ·  ]$INFO[ListItem.Genre,,  ·  ]$INFO[ListItem.Duration,,  ·  ]$INFO[ListItem.Rating]</label>
+			</control>
+			<control type="grouplist" id="5000">
+				<left>460</left>
+				<top>340</top>
+				<width>1300</width>
+				<height>160</height>
+				<orientation>vertical</orientation>
+				<itemgap>10</itemgap>
+				<control type="grouplist">
+					<orientation>horizontal</orientation>
+					<itemgap>10</itemgap>
+					<height>64</height>
+{btn(8, "$LOCALIZE[31273]", 230, 58)}{btn(9, "$LOCALIZE[31274]", 230, 58)}{btn(11, "$LOCALIZE[31268]", 230, 58)}
+				</control>
+				<control type="grouplist">
+					<orientation>horizontal</orientation>
+					<itemgap>10</itemgap>
+					<height>64</height>
+{btn(5, "$LOCALIZE[31269]", 230, 58)}{btn(7, "$LOCALIZE[31423]", 230, 58)}{btn(6, "$LOCALIZE[31424]", 230, 58)}
+				</control>
+			</control>
+			<control type="textbox" id="4">
+				<left>460</left>
+				<top>530</top>
+				<width>1300</width>
+				<height>300</height>
+				<font>vesper_body</font>
+				<textcolor>{BODY}</textcolor>
+				<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
+			</control>
+			<control type="hidelist" id="50">
+				<left>110</left>
+				<top>700</top>
+				<width>300</width>
+				<height>240</height>
+				<visible>false</visible>
+			</control>
+			<control type="button" id="10">
+				<left>0</left>
+				<top>0</top>
+				<width>1</width>
+				<height>1</height>
+				<visible>false</visible>
+			</control>
+			<control type="button" id="12">
+				<left>0</left>
+				<top>0</top>
+				<width>1</width>
+				<height>1</height>
+				<visible>false</visible>
+			</control>
+			<control type="button" id="13">
+				<left>0</left>
+				<top>0</top>
+				<width>1</width>
+				<height>1</height>
+				<visible>false</visible>
+			</control>
+		</control>
+	</controls>
 </window>
 ''')
 
@@ -1276,7 +1322,7 @@ write("DialogAddonInfo.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<width>1000</width>
 \t\t\t\t<height>360</height>
 \t\t\t\t<font>vesper_body</font>
-\t\t\t\t<textcolor>FFD9D3C8</textcolor>
+\t\t\t\t<textcolor>$VAR[ColorBody]</textcolor>
 \t\t\t\t<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
 \t\t\t</control>
 \t\t\t<control type="grouplist" id="100">
@@ -1334,7 +1380,7 @@ def simple_dialog(name, title_label, list_id=50, extra=""):
 \t\t\t\t<width>1240</width>
 \t\t\t\t<height>240</height>
 \t\t\t\t<font>vesper_body</font>
-\t\t\t\t<textcolor>FFD9D3C8</textcolor>
+\t\t\t\t<textcolor>$VAR[ColorBody]</textcolor>
 \t\t\t</control>
 {extra}\t\t</control>
 \t</controls>

@@ -4,8 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 XML = ROOT / "skin.vesper" / "xml"
-W = "FFF2ECE2"
-DIM = "FFA29C92"
+W = "$VAR[ColorPrimary]"
+DIM = "$VAR[ColorDim]"
 ACC = 'colordiffuse="$VAR[AccentColor]"'
 
 
@@ -77,7 +77,7 @@ def media_window(views="50,51,55", header_label="$INFO[Container.FolderName]", e
 \t\t\t<width>1100</width>
 \t\t\t<height>60</height>
 \t\t\t<font>vesper_h2</font>
-\t\t\t<textcolor>FF6F6A61</textcolor>
+\t\t\t<textcolor>$VAR[ColorMute]</textcolor>
 \t\t\t<label>$LOCALIZE[31130]</label>
 \t\t\t<visible>Integer.IsEqual(Container.NumItems,0) + !Container.IsUpdating</visible>
 \t\t</control>
@@ -643,8 +643,8 @@ write("Settings.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<width>1484</width>
 \t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
-\t\t\t\t<textcolor>FFE0A43A</textcolor>
-\t\t\t\t<focusedcolor>FFE0A43A</focusedcolor>
+\t\t\t\t<textcolor>$VAR[AccentColor]</textcolor>
+\t\t\t\t<focusedcolor>$VAR[AccentColor]</focusedcolor>
 \t\t\t\t<textoffsetx>24</textoffsetx>
 \t\t\t\t<texturefocus border="20" {ACC}>buttons/btn_focus.png</texturefocus>
 \t\t\t\t<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -676,8 +676,8 @@ CATS = '''\t\t\t<control type="grouplist" id="3">
 \t\t\t\t<textoffsetx>20</textoffsetx>
 \t\t\t\t<aligny>center</aligny>
 \t\t\t\t<font>vesper_body</font>
-\t\t\t\t<textcolor>FFF2ECE2</textcolor>
-\t\t\t\t<focusedcolor>FFF2ECE2</focusedcolor>
+\t\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
+\t\t\t\t<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 \t\t\t\t<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 \t\t\t\t<texturenofocus />
 \t\t\t</control>
@@ -689,7 +689,7 @@ def setting_template(i, kind, extra=""):
 \t\t\t\t<width>1300</width>
 \t\t\t\t<height>52</height>
 \t\t\t\t<font>vesper_small_medium</font>
-\t\t\t\t<textcolor>FFA29C92</textcolor>
+\t\t\t\t<textcolor>$VAR[ColorDim]</textcolor>
 \t\t\t\t<aligny>center</aligny>
 \t\t\t</control>
 '''
@@ -703,16 +703,16 @@ def setting_template(i, kind, extra=""):
 \t\t\t\t<textoffsetx>60</textoffsetx>
 \t\t\t\t<textureradioonfocus {ACC}>icons/radio_on.png</textureradioonfocus>
 \t\t\t\t<textureradioonnofocus {ACC}>icons/radio_on.png</textureradioonnofocus>
-\t\t\t\t<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-\t\t\t\t<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>'''
+\t\t\t\t<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+\t\t\t\t<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>'''
     return f'''\t\t\t<control type="{tag}" id="{i}">
 \t\t\t\t<left>480</left>
 \t\t\t\t<top>140</top>
 \t\t\t\t<width>1300</width>
 \t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body</font>
-\t\t\t\t<textcolor>FFF2ECE2</textcolor>
-\t\t\t\t<focusedcolor>FFF2ECE2</focusedcolor>
+\t\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
+\t\t\t\t<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 \t\t\t\t<textoffsetx>20</textoffsetx>
 \t\t\t\t<texturefocus border="20" {ACC}>buttons/btn_focus.png</texturefocus>
 \t\t\t\t<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>{radio_extra}
@@ -746,7 +746,7 @@ write("SettingsCategory.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t<width>1000</width>
 \t\t\t<height>56</height>
 \t\t\t<font>vesper_h1</font>
-\t\t\t<textcolor>FFF2ECE2</textcolor>
+\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
 \t\t\t<label>$LOCALIZE[5]$INFO[Control.GetLabel(2), / ]</label>
 \t\t</control>
 {CATS}
@@ -778,7 +778,7 @@ write("SettingsCategory.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t<width>1300</width>
 \t\t\t<height>96</height>
 \t\t\t<font>vesper_small</font>
-\t\t\t<textcolor>FFA29C92</textcolor>
+\t\t\t<textcolor>$VAR[ColorDim]</textcolor>
 \t\t\t<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
 \t\t</control>
 \t\t<control type="radiobutton" id="20">
@@ -787,8 +787,8 @@ write("SettingsCategory.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t<width>380</width>
 \t\t\t<height>64</height>
 \t\t\t<font>vesper_small_medium</font>
-\t\t\t<textcolor>FFF2ECE2</textcolor>
-\t\t\t<focusedcolor>FFF2ECE2</focusedcolor>
+\t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
+\t\t\t<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 \t\t\t<textoffsetx>60</textoffsetx>
 \t\t\t<onclick>SettingsLevelChange</onclick>
 \t\t\t<texturefocus border="20" {ACC}>buttons/btn_focus.png</texturefocus>
@@ -798,15 +798,15 @@ write("SettingsCategory.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t<radioheight>30</radioheight>
 \t\t\t<textureradioonfocus {ACC}>icons/radio_on.png</textureradioonfocus>
 \t\t\t<textureradioonnofocus {ACC}>icons/radio_on.png</textureradioonnofocus>
-\t\t\t<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-\t\t\t<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+\t\t\t<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+\t\t\t<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 \t\t</control>
 {setting_template(7, "button")}{setting_template(8, "radio")}{setting_template(9, "spin")}{setting_template(12, "edit")}{setting_template(13, "slider")}{setting_template(15, "color")}
 \t\t<control type="image" id="11">
 \t\t\t<left>480</left>
 \t\t\t<width>1300</width>
 \t\t\t<height>2</height>
-\t\t\t<texture colordiffuse="FF3A3F47">colors/white.png</texture>
+\t\t\t<texture colordiffuse="$VAR[ColorLine]">colors/white.png</texture>
 \t\t</control>
 {setting_template(14, "label")}
 \t</controls>

@@ -1,7 +1,7 @@
 # VESPER skin strings
 msgid ""
 msgstr ""
-"Project-Id-Version: skin.vesper 1.0.0\n"
+"Project-Id-Version: skin.vesper 2.0.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -966,3 +966,166 @@ msgctxt "#31383"
 msgid "Leihe & Kauf bei"
 msgstr "Leihe & Kauf bei"
 
+msgctxt "#31384"
+msgid "Details öffnen"
+msgstr "Details öffnen"
+
+msgctxt "#31385"
+msgid "Wiedergabe im Detail"
+msgstr "Wiedergabe im Detail"
+
+msgctxt "#31386"
+msgid "Futuristisch (Neon)"
+msgstr "Futuristisch (Neon)"
+
+msgctxt "#31387"
+msgid "Graphit (Klassisch)"
+msgstr "Graphit (Klassisch)"
+
+msgctxt "#31388"
+msgid "Cyan"
+msgstr "Cyan"
+
+msgctxt "#31389"
+msgid "Violett"
+msgstr "Violett"
+
+msgctxt "#31390"
+msgid "Magenta"
+msgstr "Magenta"
+
+msgctxt "#31391"
+msgid "Azurblau"
+msgstr "Azurblau"
+
+msgctxt "#31392"
+msgid "Farbstil"
+msgstr "Farbstil"
+
+msgctxt "#31393"
+msgid "Preset Netflix"
+msgstr "Preset Netflix"
+
+msgctxt "#31394"
+msgid "Preset Hero + Poster"
+msgstr "Preset Hero + Poster"
+
+msgctxt "#31395"
+msgid "Automatisch"
+msgstr "Automatisch"
+
+msgctxt "#31396"
+msgid "Hero-Bereich"
+msgstr "Hero-Bereich"
+
+msgctxt "#31397"
+msgid "Ein"
+msgstr "Ein"
+
+msgctxt "#31398"
+msgid "Aus"
+msgstr "Aus"
+
+msgctxt "#31399"
+msgid "Reihenfolge Start"
+msgstr "Reihenfolge Start"
+
+msgctxt "#31400"
+msgid "Reihenfolge Filme"
+msgstr "Reihenfolge Filme"
+
+msgctxt "#31401"
+msgid "Reihenfolge Serien"
+msgstr "Reihenfolge Serien"
+
+msgctxt "#31402"
+msgid "Reihenfolge Anbieter"
+msgstr "Reihenfolge Anbieter"
+
+msgctxt "#31403"
+msgid "Kino zuerst"
+msgstr "Kino zuerst"
+
+msgctxt "#31404"
+msgid "Trend zuerst"
+msgstr "Trend zuerst"
+
+msgctxt "#31405"
+msgid "Beliebt zuerst"
+msgstr "Beliebt zuerst"
+
+msgctxt "#31406"
+msgid "Laufende zuerst"
+msgstr "Laufende zuerst"
+
+msgctxt "#31407"
+msgid "Neu zuerst"
+msgstr "Neu zuerst"
+
+msgctxt "#31408"
+msgid "Eigene Anbieter zuerst"
+msgstr "Eigene Anbieter zuerst"
+
+msgctxt "#31409"
+msgid "Menü umbenennen"
+msgstr "Menü umbenennen"
+
+msgctxt "#31410"
+msgid "Quelle:"
+msgstr "Quelle:"
+
+msgctxt "#31411"
+msgid "Quellen zurücksetzen"
+msgstr "Quellen zurücksetzen"
+
+msgctxt "#31412"
+msgid "2 Reihen"
+msgstr "2 Reihen"
+
+msgctxt "#31413"
+msgid "3 Reihen"
+msgstr "3 Reihen"
+
+msgctxt "#31414"
+msgid "4 Reihen"
+msgstr "4 Reihen"
+
+msgctxt "#31415"
+msgid "Layoutmodus"
+msgstr "Layoutmodus"
+
+msgctxt "#31416"
+msgid "Hero + Reihen"
+msgstr "Hero + Reihen"
+
+msgctxt "#31417"
+msgid "Nur Reihen"
+msgstr "Nur Reihen"
+
+msgctxt "#31418"
+msgid "Standardlayout (Netflix)"
+msgstr "Standardlayout (Netflix)"
+
+msgctxt "#31419"
+msgid "Menüname"
+msgstr "Menüname"
+
+msgctxt "#31420"
+msgid "Reihenname"
+msgstr "Reihenname"
+
+msgctxt "#31422"
+msgid "Tippen wechselt die Quelle der Reihe. Wählbar sind nur geprüfte TMDb-Helper-Routen; im Profil Leicht bleiben 2 aktive Reihen."
+msgstr "Tippen wechselt die Quelle der Reihe. Wählbar sind nur geprüfte TMDb-Helper-Routen; im Profil Leicht bleiben 2 aktive Reihen."
+
+msgctxt "#31423"
+msgid "Bewerten"
+msgstr "Bewerten"
+
+msgctxt "#31424"
+msgid "Aktualisieren"
+msgstr "Aktualisieren"
+
+msgctxt "#31426"
+msgid "Details"
+msgstr "Details"

@@ -23,7 +23,7 @@
 				<width>960</width>
 				<height>80</height>
 				<font>vesper_h2</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 			</control>
@@ -33,7 +33,7 @@
 				<width>960</width>
 				<height>80</height>
 				<font>vesper_hero</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<align>center</align>
 				<aligny>center</aligny>
 			</control>
@@ -52,8 +52,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -63,8 +63,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -74,8 +74,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -90,8 +90,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -101,8 +101,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -112,8 +112,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -128,8 +128,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -139,8 +139,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -150,8 +150,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -170,8 +170,8 @@
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
 						<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/chevron-left.png</textureradioonfocus>
 						<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/chevron-left.png</textureradioonnofocus>
-						<textureradioofffocus colordiffuse="FFA29C92">icons/chevron-left.png</textureradioofffocus>
-						<textureradiooffnofocus colordiffuse="FFA29C92">icons/chevron-left.png</textureradiooffnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ColorDim]">icons/chevron-left.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ColorDim]">icons/chevron-left.png</textureradiooffnofocus>
 						<radioposx>44</radioposx>
 						<radiowidth>52</radiowidth>
 						<radioheight>52</radioheight>
@@ -180,8 +180,8 @@
 						<width>140</width>
 						<height>110</height>
 						<font>vesper_h1</font>
-						<textcolor>FFF2ECE2</textcolor>
-						<focusedcolor>FFF2ECE2</focusedcolor>
+						<textcolor>$VAR[ColorPrimary]</textcolor>
+						<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 						<align>center</align>
 						<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -195,8 +195,8 @@
 						<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
 						<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/chevron-right.png</textureradioonfocus>
 						<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/chevron-right.png</textureradioonnofocus>
-						<textureradioofffocus colordiffuse="FFA29C92">icons/chevron-right.png</textureradioofffocus>
-						<textureradiooffnofocus colordiffuse="FFA29C92">icons/chevron-right.png</textureradiooffnofocus>
+						<textureradioofffocus colordiffuse="$VAR[ColorDim]">icons/chevron-right.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="$VAR[ColorDim]">icons/chevron-right.png</textureradiooffnofocus>
 						<radioposx>44</radioposx>
 						<radiowidth>52</radiowidth>
 						<radioheight>52</radioheight>
@@ -214,8 +214,8 @@
 					<width>400</width>
 					<height>88</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<align>center</align>
 					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -226,8 +226,8 @@
 					<width>400</width>
 					<height>88</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
-					<focusedcolor>FFF2ECE2</focusedcolor>
+					<textcolor>$VAR[ColorPrimary]</textcolor>
+					<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 					<align>center</align>
 					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
@@ -242,8 +242,8 @@
 				<width>400</width>
 				<height>88</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
 				<align>center</align>
 				<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>

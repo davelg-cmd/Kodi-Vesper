@@ -1,9 +1,9 @@
-v1.0.0 (2026-12-17)
-- Erste Veröffentlichung: eigenständiger Skin für Kodi 21 Omega (xbmc.gui 5.17.0)
-- Design "digitales Programmkino": Graphit, warmes Weiß, Bernstein-Akzent, schmale Fokuslinie + Kontur
-- Navigationsleiste links (schmal, bei Fokus ausklappend), Startseite, Filme, Serien, Anbieter, Suche, Meine Liste, Einstellungen
-- Katalogreihen über TheMovieDb Helper 6.22.9 (Kino, Trend, Beliebt, Highlights, Laufende/Neu gestartete Serien, Anbieter, Suche)
-- Trakt-Onboarding (überspringbar, Später wird gemerkt) und persönliche Reihen über TMDb Helper Sync-Provider
-- Ebenen Einfach/Erweitert: Grafikprofile Leicht/Ausgewogen/Kino, Akzent, Dichte, Region, Anbieter, Animation, Hintergrundintensität, Presets, getrennte Resets, Menü/Reihen aus-/einblenden und umbenennen
-- Eigene SVG-Grafikquellen und reproduzierbarer Build (Texturen, Validierung, ZIP-Paket)
-- Übersetzungen: Deutsch (Standard) und Englisch
+v2.0.0 (2026-12-17)
+- Netflix-nahes Standardlayout: grosszuegiger Hero-Bereich (Titelbild/Hintergrund, Titel, Metazeile, Plot, klare Aktions-Chips), darunter horizontale Reihen mit Querformat-Karten (16:9) als Standard; ruhige Reihenfuehrung, Fokuswiederherstellung und Menuepunkte bleiben erhalten
+- Detailseite mit grossflaechigem Hintergrundbild, Titel, Metazeile, Aktionen (Abspielen/Fortsetzen/Trailer/Staffeln/Bewerten/Aktualisieren) und Plot
+- Futuristisches Design mit eigener Formensprache: tiefe dunkle Flaechen, Neon-/Leucht-Akzente, scharfe Linien, dezente Leuchtkanten; Fokus ohne Farbwahrnehmung erkennbar (helle Kontur, Eckklammern, Kontrast, nicht nur Farbe)
+- Neue Originalgrafiken aus SVG-Quellen per Build (Wortzeichen, App-Icon, Startgrafik, Fokusrahmen, Platzhalter, Rahmen, Dialoge, Scrims)
+- Mehr Anpassung: Farbstile Futuristisch (Neon) und Graphit (Klassisch); 9 Akzentfarben (Cyan, Violett, Magenta, Azurblau, Bernstein, Kupfer, Salbei, Eisblau, Lavendel); Layout-Presets Netflix, Kino, Kompakt, Nur Poster, Hero + Poster; Kartenformat, Dichte, Reihenanzahl (Automatisch/2/3/4), Hero-Bereich an/aus, Menue und Reihen ein-/ausblenden, umbenennen und sortieren, Quelle pro Katalogreihe (nur geprueftes TMDb-Helper-Routen), Hintergrundintensitaet, Animation
+- Grafikprofile Leicht/Ausgewogen/Kino unveraendert: Leicht max. 2 aktive Remote-Reihen, keine Katalogabfragen bei Fokuswechsel, kein Autoplay, keine Daueranimation
+- Einstellungen bleiben beim Update erhalten (alle Schluessel additiv); Build reproduzierbar mit python3 build/build.py (Generatoren, Texturen, Validator, ZIP)
+- Deutsch Standard, Englisch mitgepflegt; alle neuen Strings lokalisiert

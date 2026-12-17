@@ -1,18 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#171A1F"/><stop offset="1" stop-color="#0B0C0E"/>
+<stop offset="0" stop-color="#0C1728"/><stop offset="0.55" stop-color="#070C16"/><stop offset="1" stop-color="#03050A"/>
 </linearGradient>
 <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
-<stop offset="0" stop-color="#E0A43A" stop-opacity="0.22"/><stop offset="1" stop-color="#E0A43A" stop-opacity="0"/>
+<stop offset="0" stop-color="#35E0F2" stop-opacity="0.26"/><stop offset="0.6" stop-color="#9B7BFF" stop-opacity="0.10"/><stop offset="1" stop-color="#9B7BFF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#35E0F2"/><stop offset="1" stop-color="#9B7BFF"/>
 </linearGradient>
 </defs>
 <rect width="1920" height="1080" fill="url(#g)"/>
-<polygon points="140,1080 1500,0 1760,0 520,1080" fill="url(#beam)" opacity="0.55"/>
-<g stroke="#2A2E36" stroke-width="2" opacity="0.8">
-<path d="M0 120 H1920 M0 960 H1920"/>
+<g stroke="#172A42" stroke-width="2" opacity="0.65">
+<path d="M0 140 H1920 M0 940 H1920 M320 0 V1080 M1600 0 V1080"/>
 </g>
-<text x="140" y="560" font-family="Noto Sans" font-weight="600" font-size="150" letter-spacing="34" fill="#F2ECE2">VESPER</text>
-<rect x="146" y="612" width="300" height="7" rx="3.5" fill="#E0A43A"/>
-<text x="146" y="682" font-family="Noto Sans" font-size="40" letter-spacing="12" fill="#A29C92">DIGITALES PROGRAMMKINO</text>
+<polygon points="140,1080 1500,0 1760,0 520,1080" fill="url(#beam)" opacity="0.65"/>
+<polygon points="1820,1080 1300,0 1440,0 1910,1080" fill="url(#beam)" opacity="0.3"/>
+<path d="M120 120 h48 M120 120 v48" fill="none" stroke="#35E0F2" stroke-width="5" opacity="0.8"/>
+<text x="146" y="560" font-family="Noto Sans" font-weight="600" font-size="150" letter-spacing="34" fill="#EAF4FF">VESPER</text>
+<rect x="150" y="612" width="300" height="5" fill="url(#bar)"/>
+<text x="150" y="682" font-family="Noto Sans" font-size="36" letter-spacing="12" fill="#94A9BF">DIGITALES PROGRAMMKINO</text>
 </svg>

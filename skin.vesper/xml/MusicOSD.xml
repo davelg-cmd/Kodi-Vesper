@@ -29,7 +29,7 @@
 				<width>1200</width>
 				<height>50</height>
 				<font>vesper_title</font>
-				<textcolor>FFF2ECE2</textcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<label>$INFO[MusicPlayer.Title]$INFO[MusicPlayer.Artist, – ]</label>
 			</control>
 			<control type="grouplist" id="201">

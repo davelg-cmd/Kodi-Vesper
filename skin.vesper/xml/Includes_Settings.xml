@@ -15,24 +15,24 @@
 			<width>300</width>
 			<height>840</height>
 			<orientation>vertical</orientation>
-			<focusposition>3</focusposition>
 			<onleft>9000</onleft>
 			<onright>8100</onright>
 				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),einfach) | String.IsEmpty(Skin.String(vesper_settings_cat))">8100</onright>
 				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),menu)">8200</onright>
 				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),rows)">8300</onright>
-				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),layout)">8400</onright>
-				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),accounts)">8500</onright>
-				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),system)">8600</onright>
-				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),about)">8700</onright>
+				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),sources)">8400</onright>
+				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),layout)">8500</onright>
+				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),accounts)">8600</onright>
+				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),system)">8700</onright>
+				<onright condition="String.IsEqual(Skin.String(vesper_settings_cat),about)">8800</onright>
 			<onup>8000</onup>
 			<ondown>8000</ondown>
-			<itemlayout width="300" height="72">
+			<itemlayout width="300" height="66">
 				<control type="icon">
 					<left>0</left>
-					<top>14</top>
+					<top>12</top>
 					<width>8</width>
-					<height>44</height>
+					<height>42</height>
 					<texture colordiffuse="$VAR[AccentColor]">focus/focus_line.png</texture>
 					<visible>String.IsEqual(ListItem.Label,$INFO[Control.GetLabel(8100)])</visible>
 				</control>
@@ -40,30 +40,51 @@
 					<left>24</left>
 					<top>0</top>
 					<width>276</width>
-					<height>72</height>
+					<height>66</height>
 					<font>vesper_body</font>
-					<textcolor>FFA29C92</textcolor>
+					<textcolor>$VAR[ColorDim]</textcolor>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Label]</label>
 				</control>
 			</itemlayout>
-			<focusedlayout width="300" height="72">
+			<focusedlayout width="300" height="66">
 				<control type="image">
 					<left>0</left>
-					<top>6</top>
+					<top>4</top>
 					<width>300</width>
-					<height>60</height>
+					<height>58</height>
+					<texture border="24">focus/focus_frame.png</texture>
+					<visible>ControlGroup(8000).HasFocus</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>10</top>
+					<width>300</width>
+					<height>46</height>
 					<texture border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
+					<visible>ControlGroup(8000).HasFocus</visible>
 				</control>
 				<control type="label">
 					<left>24</left>
 					<top>0</top>
 					<width>276</width>
-					<height>72</height>
+					<height>66</height>
 					<font>vesper_body_medium</font>
-					<textcolor>FFF2ECE2</textcolor>
+					<textcolor>FFFFFFFF</textcolor>
 					<aligny>center</aligny>
 					<label>$INFO[ListItem.Label]</label>
+					<visible>ControlGroup(8000).HasFocus</visible>
+				</control>
+				<control type="label">
+					<left>24</left>
+					<top>0</top>
+					<width>276</width>
+					<height>66</height>
+					<font>vesper_body</font>
+					<textcolor>$VAR[ColorDim]</textcolor>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Label]</label>
+					<visible>!ControlGroup(8000).HasFocus</visible>
 				</control>
 			</focusedlayout>
 			<content>
@@ -78,6 +99,10 @@
 				<item>
 					<label>$LOCALIZE[31211]</label>
 					<onclick>Skin.SetString(vesper_settings_cat,rows)</onclick>
+				</item>
+				<item>
+					<label>$LOCALIZE[31227]</label>
+					<onclick>Skin.SetString(vesper_settings_cat,sources)</onclick>
 				</item>
 				<item>
 					<label>$LOCALIZE[31244]</label>
@@ -103,27 +128,28 @@
 			<width>1188</width>
 			<height>840</height>
 			<orientation>vertical</orientation>
-			<itemgap>6</itemgap>
+			<itemgap>4</itemgap>
 			<onleft>8000</onleft>
 			<onright>noop</onright>
 			<onup>8100</onup>
 			<ondown>8100</ondown>
+			<onleft>8000</onleft>
 			<visible>String.IsEqual(Skin.String(vesper_settings_cat),einfach) | String.IsEmpty(Skin.String(vesper_settings_cat))</visible>
 			<pagecontrol>810060</pagecontrol>
-			<control type="label" id="8150">
+			<control type="label" id="8101">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31182]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8101">
+			<control type="radiobutton" id="8102">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -132,19 +158,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31183]</label>
 				<selected>String.IsEqual(Skin.String(vesper_profile),leicht) | String.IsEmpty(Skin.String(vesper_profile))</selected>
 				<onclick>Skin.SetString(vesper_profile,leicht)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8102">
+			<control type="radiobutton" id="8103">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -153,19 +179,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31184]</label>
 				<selected>String.IsEqual(Skin.String(vesper_profile),ausgewogen)</selected>
 				<onclick>Skin.SetString(vesper_profile,ausgewogen)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8103">
+			<control type="radiobutton" id="8104">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -174,48 +200,27 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31185]</label>
 				<selected>String.IsEqual(Skin.String(vesper_profile),kino)</selected>
 				<onclick>Skin.SetString(vesper_profile,kino)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8104">
+			<control type="label" id="8105">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31186]</label>
-				<visible>true</visible>
-			</control>
-			<control type="radiobutton" id="8105">
-				<width>1180</width>
-				<height>66</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<radioposx>14</radioposx>
-				<radiowidth>30</radiowidth>
-				<radioheight>30</radioheight>
-				<textoffsetx>66</textoffsetx>
-				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
-				<label>$LOCALIZE[31187]</label>
-				<selected>String.IsEqual(Skin.String(vesper_accent),amber) | String.IsEmpty(Skin.String(vesper_accent))</selected>
-				<onclick>Skin.SetString(vesper_accent,amber)</onclick>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31392] / $LOCALIZE[31186]</label>
 				<visible>true</visible>
 			</control>
 			<control type="radiobutton" id="8106">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -224,19 +229,166 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31386]</label>
+				<selected>String.IsEqual(Skin.String(vesper_colorstyle),neon) | String.IsEmpty(Skin.String(vesper_colorstyle))</selected>
+				<onclick>Skin.SetString(vesper_colorstyle,neon)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8107">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31387]</label>
+				<selected>String.IsEqual(Skin.String(vesper_colorstyle),graphite)</selected>
+				<onclick>Skin.SetString(vesper_colorstyle,graphite)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8108">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31388]</label>
+				<selected>String.IsEqual(Skin.String(vesper_accent),cyan) | String.IsEmpty(Skin.String(vesper_accent))</selected>
+				<onclick>Skin.SetString(vesper_accent,cyan)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8109">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31389]</label>
+				<selected>String.IsEqual(Skin.String(vesper_accent),violet)</selected>
+				<onclick>Skin.SetString(vesper_accent,violet)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8110">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31390]</label>
+				<selected>String.IsEqual(Skin.String(vesper_accent),magenta)</selected>
+				<onclick>Skin.SetString(vesper_accent,magenta)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8111">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31391]</label>
+				<selected>String.IsEqual(Skin.String(vesper_accent),azure)</selected>
+				<onclick>Skin.SetString(vesper_accent,azure)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8112">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31187]</label>
+				<selected>String.IsEqual(Skin.String(vesper_accent),amber)</selected>
+				<onclick>Skin.SetString(vesper_accent,amber)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8113">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31188]</label>
 				<selected>String.IsEqual(Skin.String(vesper_accent),copper)</selected>
 				<onclick>Skin.SetString(vesper_accent,copper)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8107">
+			<control type="radiobutton" id="8114">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -245,19 +397,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31189]</label>
 				<selected>String.IsEqual(Skin.String(vesper_accent),sage)</selected>
 				<onclick>Skin.SetString(vesper_accent,sage)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8108">
+			<control type="radiobutton" id="8115">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -266,19 +418,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31190]</label>
 				<selected>String.IsEqual(Skin.String(vesper_accent),ice)</selected>
 				<onclick>Skin.SetString(vesper_accent,ice)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8109">
+			<control type="radiobutton" id="8116">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -287,27 +439,27 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31191]</label>
 				<selected>String.IsEqual(Skin.String(vesper_accent),lavender)</selected>
 				<onclick>Skin.SetString(vesper_accent,lavender)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8110">
+			<control type="label" id="8117">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31192]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8111">
+			<control type="radiobutton" id="8118">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -316,19 +468,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31193]</label>
 				<selected>String.IsEqual(Skin.String(vesper_density),compact)</selected>
 				<onclick>Skin.SetString(vesper_density,compact)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8112">
+			<control type="radiobutton" id="8119">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -337,19 +489,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31194]</label>
 				<selected>String.IsEqual(Skin.String(vesper_density),normal) | String.IsEmpty(Skin.String(vesper_density))</selected>
 				<onclick>Skin.SetString(vesper_density,normal)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8113">
+			<control type="radiobutton" id="8120">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -358,27 +510,27 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31195]</label>
 				<selected>String.IsEqual(Skin.String(vesper_density),wide)</selected>
 				<onclick>Skin.SetString(vesper_density,wide)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8114">
+			<control type="label" id="8121">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31198]</label>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31335]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8115">
+			<control type="radiobutton" id="8122">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -387,19 +539,111 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31395]</label>
+				<selected>String.IsEmpty(Skin.String(vesper_rowcount))</selected>
+				<onclick>Skin.Reset(vesper_rowcount)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8123">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31412]</label>
+				<selected>String.IsEqual(Skin.String(vesper_rowcount),2)</selected>
+				<onclick>Skin.SetString(vesper_rowcount,2)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8124">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31413]</label>
+				<selected>String.IsEqual(Skin.String(vesper_rowcount),3)</selected>
+				<onclick>Skin.SetString(vesper_rowcount,3)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8125">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31414]</label>
+				<selected>String.IsEqual(Skin.String(vesper_rowcount),4)</selected>
+				<onclick>Skin.SetString(vesper_rowcount,4)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8126">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31198]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8127">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31199]</label>
 				<selected>String.IsEqual(Skin.String(vesper_region),DE) | String.IsEmpty(Skin.String(vesper_region))</selected>
 				<onclick>Skin.SetString(vesper_region,DE)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8116">
+			<control type="radiobutton" id="8128">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -408,19 +652,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31200]</label>
 				<selected>String.IsEqual(Skin.String(vesper_region),AT)</selected>
 				<onclick>Skin.SetString(vesper_region,AT)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8117">
+			<control type="radiobutton" id="8129">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -429,27 +673,27 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31201]</label>
 				<selected>String.IsEqual(Skin.String(vesper_region),CH)</selected>
 				<onclick>Skin.SetString(vesper_region,CH)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8118">
+			<control type="label" id="8130">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31196] – 1</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8119">
+			<control type="radiobutton" id="8131">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -458,19 +702,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31197]</label>
 				<selected>String.IsEmpty(Skin.String(vesper_provider1_id))</selected>
 				<onclick>Skin.Reset(vesper_provider1_id)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8120">
+			<control type="radiobutton" id="8132">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -479,19 +723,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Netflix</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider1_id),8)</selected>
 				<onclick>Skin.SetString(vesper_provider1_id,8)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8121">
+			<control type="radiobutton" id="8133">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -500,19 +744,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Amazon Prime Video</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider1_id),9)</selected>
 				<onclick>Skin.SetString(vesper_provider1_id,9)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8122">
+			<control type="radiobutton" id="8134">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -521,19 +765,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Disney Plus</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider1_id),337)</selected>
 				<onclick>Skin.SetString(vesper_provider1_id,337)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8123">
+			<control type="radiobutton" id="8135">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -542,27 +786,27 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Apple TV+</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider1_id),350)</selected>
 				<onclick>Skin.SetString(vesper_provider1_id,350)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8130">
+			<control type="label" id="8136">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31196] – 2</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8131">
+			<control type="radiobutton" id="8137">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -571,19 +815,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31197]</label>
 				<selected>String.IsEmpty(Skin.String(vesper_provider2_id))</selected>
 				<onclick>Skin.Reset(vesper_provider2_id)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8132">
+			<control type="radiobutton" id="8138">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -592,19 +836,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Netflix</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider2_id),8)</selected>
 				<onclick>Skin.SetString(vesper_provider2_id,8)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8133">
+			<control type="radiobutton" id="8139">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -613,19 +857,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Amazon Prime Video</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider2_id),9)</selected>
 				<onclick>Skin.SetString(vesper_provider2_id,9)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8134">
+			<control type="radiobutton" id="8140">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -634,19 +878,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Disney Plus</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider2_id),337)</selected>
 				<onclick>Skin.SetString(vesper_provider2_id,337)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8135">
+			<control type="radiobutton" id="8141">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -655,27 +899,27 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>Apple TV+</label>
 				<selected>String.IsEqual(Skin.String(vesper_provider2_id),350)</selected>
 				<onclick>Skin.SetString(vesper_provider2_id,350)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8140">
+			<control type="label" id="8142">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31202]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8141">
+			<control type="radiobutton" id="8143">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -684,19 +928,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31350]</label>
 				<selected>!Skin.HasSetting(vesper_noanim)</selected>
 				<onclick>Skin.Reset(vesper_noanim)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8142">
+			<control type="radiobutton" id="8144">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -705,27 +949,27 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31349]</label>
 				<selected>Skin.HasSetting(vesper_noanim)</selected>
 				<onclick>Skin.SetBool(vesper_noanim)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8143">
+			<control type="label" id="8145">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31203]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8144">
+			<control type="radiobutton" id="8146">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -734,19 +978,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31204]</label>
 				<selected>String.IsEqual(Skin.String(vesper_bgintensity),low)</selected>
 				<onclick>Skin.SetString(vesper_bgintensity,low)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8145">
+			<control type="radiobutton" id="8147">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -755,19 +999,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31205]</label>
 				<selected>String.IsEqual(Skin.String(vesper_bgintensity),medium) | String.IsEmpty(Skin.String(vesper_bgintensity))</selected>
 				<onclick>Skin.SetString(vesper_bgintensity,medium)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8146">
+			<control type="radiobutton" id="8148">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -776,8 +1020,8 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31206]</label>
 				<selected>String.IsEqual(Skin.String(vesper_bgintensity),high)</selected>
 				<onclick>Skin.SetString(vesper_bgintensity,high)</onclick>
@@ -804,27 +1048,28 @@
 			<width>1188</width>
 			<height>840</height>
 			<orientation>vertical</orientation>
-			<itemgap>6</itemgap>
+			<itemgap>4</itemgap>
 			<onleft>8000</onleft>
 			<onright>noop</onright>
 			<onup>8200</onup>
 			<ondown>8200</ondown>
+			<onleft>8000</onleft>
 			<visible>String.IsEqual(Skin.String(vesper_settings_cat),menu)</visible>
 			<pagecontrol>820060</pagecontrol>
-			<control type="label" id="8250">
+			<control type="label" id="8201">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31239]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8201">
+			<control type="radiobutton" id="8202">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -833,19 +1078,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31100]</label>
 				<selected>!Skin.HasSetting(vesper_menu_hide_start)</selected>
 				<onclick>Skin.ToggleSetting(vesper_menu_hide_start)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8202">
+			<control type="radiobutton" id="8203">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -854,19 +1099,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31101]</label>
 				<selected>!Skin.HasSetting(vesper_menu_hide_filme)</selected>
 				<onclick>Skin.ToggleSetting(vesper_menu_hide_filme)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8203">
+			<control type="radiobutton" id="8204">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -875,19 +1120,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31102]</label>
 				<selected>!Skin.HasSetting(vesper_menu_hide_serien)</selected>
 				<onclick>Skin.ToggleSetting(vesper_menu_hide_serien)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8204">
+			<control type="radiobutton" id="8205">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -896,19 +1141,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31103]</label>
 				<selected>!Skin.HasSetting(vesper_menu_hide_anbieter)</selected>
 				<onclick>Skin.ToggleSetting(vesper_menu_hide_anbieter)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8205">
+			<control type="radiobutton" id="8206">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -917,19 +1162,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31104]</label>
 				<selected>!Skin.HasSetting(vesper_menu_hide_suche)</selected>
 				<onclick>Skin.ToggleSetting(vesper_menu_hide_suche)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8206">
+			<control type="radiobutton" id="8207">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -938,19 +1183,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31105]</label>
 				<selected>!Skin.HasSetting(vesper_menu_hide_mylist)</selected>
 				<onclick>Skin.ToggleSetting(vesper_menu_hide_mylist)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8207">
+			<control type="radiobutton" id="8208">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -959,27 +1204,119 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31106]</label>
 				<selected>!Skin.HasSetting(vesper_menu_hide_settings)</selected>
 				<onclick>Skin.ToggleSetting(vesper_menu_hide_settings)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8210">
+			<control type="label" id="8209">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31238]</label>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31409]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8211">
+			<control type="button" id="8210">
 				<width>1180</width>
 				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31419]: $LOCALIZE[31100]</label>
+				<onclick>Skin.SetString(vesper_menu_name_start)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8211">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31419]: $LOCALIZE[31101]</label>
+				<onclick>Skin.SetString(vesper_menu_name_filme)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8212">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31419]: $LOCALIZE[31102]</label>
+				<onclick>Skin.SetString(vesper_menu_name_serien)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8213">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31419]: $LOCALIZE[31103]</label>
+				<onclick>Skin.SetString(vesper_menu_name_anbieter)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8214">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31419]: $LOCALIZE[31104]</label>
+				<onclick>Skin.SetString(vesper_menu_name_suche)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8215">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31419]: $LOCALIZE[31105]</label>
+				<onclick>Skin.SetString(vesper_menu_name_mylist)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8216">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31419]: $LOCALIZE[31106]</label>
+				<onclick>Skin.SetString(vesper_menu_name_settings)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8217">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31238]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8218">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -988,19 +1325,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31331]</label>
 				<selected>!Skin.HasSetting(vesper_menu_personal)</selected>
 				<onclick>Skin.Reset(vesper_menu_personal)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8212">
+			<control type="radiobutton" id="8219">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1009,8 +1346,8 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31105] / $LOCALIZE[31104] $LOCALIZE[31236]</label>
 				<selected>Skin.HasSetting(vesper_menu_personal)</selected>
 				<onclick>Skin.SetBool(vesper_menu_personal)</onclick>
@@ -1018,10 +1355,10 @@
 			</control>
 			<control type="button" id="8220">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<label>$LOCALIZE[31218]</label>
@@ -1033,6 +1370,13 @@
 				<onclick>Skin.Reset(vesper_menu_hide_mylist)</onclick>
 				<onclick>Skin.Reset(vesper_menu_hide_settings)</onclick>
 				<onclick>Skin.Reset(vesper_menu_personal)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_start)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_filme)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_serien)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_anbieter)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_suche)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_mylist)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_settings)</onclick>
 				<visible>true</visible>
 			</control>
 		</control>
@@ -1056,27 +1400,28 @@
 			<width>1188</width>
 			<height>840</height>
 			<orientation>vertical</orientation>
-			<itemgap>6</itemgap>
+			<itemgap>4</itemgap>
 			<onleft>8000</onleft>
 			<onright>noop</onright>
 			<onup>8300</onup>
 			<ondown>8300</ondown>
+			<onleft>8000</onleft>
 			<visible>String.IsEqual(Skin.String(vesper_settings_cat),rows)</visible>
 			<pagecontrol>830060</pagecontrol>
-			<control type="label" id="8350">
+			<control type="label" id="8301">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31233]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8301">
+			<control type="radiobutton" id="8302">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1085,19 +1430,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31117]</label>
 				<selected>!Skin.HasSetting(vesper_hide_trend_movies)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_trend_movies)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8302">
+			<control type="radiobutton" id="8303">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1106,19 +1451,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31118]</label>
 				<selected>!Skin.HasSetting(vesper_hide_cinema)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_cinema)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8303">
+			<control type="radiobutton" id="8304">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1127,19 +1472,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31120]</label>
 				<selected>!Skin.HasSetting(vesper_hide_highlights_movies)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_highlights_movies)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8304">
+			<control type="radiobutton" id="8305">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1148,19 +1493,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31119]</label>
 				<selected>!Skin.HasSetting(vesper_hide_popular_movies)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_popular_movies)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8305">
+			<control type="radiobutton" id="8306">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1169,19 +1514,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31117]</label>
 				<selected>!Skin.HasSetting(vesper_hide_trend_shows)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_trend_shows)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8306">
+			<control type="radiobutton" id="8307">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1190,19 +1535,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31122]</label>
 				<selected>!Skin.HasSetting(vesper_hide_airing_shows)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_airing_shows)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8307">
+			<control type="radiobutton" id="8308">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1211,19 +1556,19 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31120]</label>
 				<selected>!Skin.HasSetting(vesper_hide_highlights_shows)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_highlights_shows)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8308">
+			<control type="radiobutton" id="8309">
 				<width>1180</width>
-				<height>66</height>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<radioposx>14</radioposx>
@@ -1232,8 +1577,8 @@
 				<textoffsetx>66</textoffsetx>
 				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
 				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
 				<label>$LOCALIZE[31123]</label>
 				<selected>!Skin.HasSetting(vesper_hide_new_shows)</selected>
 				<onclick>Skin.ToggleSetting(vesper_hide_new_shows)</onclick>
@@ -1241,114 +1586,356 @@
 			</control>
 			<control type="label" id="8310">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
+				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$LOCALIZE[31232]</label>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8311">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31117]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31117]</label>
 				<onclick>Skin.SetString(vesper_name_trend_movies)</onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8312">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31118]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31118]</label>
 				<onclick>Skin.SetString(vesper_name_cinema)</onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8313">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31120]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31120]</label>
 				<onclick>Skin.SetString(vesper_name_highlights_movies)</onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8314">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31119]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31119]</label>
 				<onclick>Skin.SetString(vesper_name_popular_movies)</onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8315">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31117]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31117]</label>
 				<onclick>Skin.SetString(vesper_name_trend_shows)</onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8316">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31122]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31122]</label>
 				<onclick>Skin.SetString(vesper_name_airing_shows)</onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8317">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31120]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31120]</label>
 				<onclick>Skin.SetString(vesper_name_highlights_shows)</onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8318">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31232]: $LOCALIZE[31123]</label>
+				<label>$LOCALIZE[31420]: $LOCALIZE[31123]</label>
 				<onclick>Skin.SetString(vesper_name_new_shows)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="button" id="8330">
+			<control type="label" id="8320">
 				<width>1180</width>
-				<height>68</height>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31399]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8321">
+				<width>1180</width>
+				<height>62</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31331]</label>
+				<selected>String.IsEmpty(Skin.String(vesper_order_home)) | String.IsEqual(Skin.String(vesper_order_home),standard)</selected>
+				<onclick>Skin.Reset(vesper_order_home)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8322">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31403]</label>
+				<selected>String.IsEqual(Skin.String(vesper_order_home),cinema_first)</selected>
+				<onclick>Skin.SetString(vesper_order_home,cinema_first)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8323">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31400]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8324">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31331]</label>
+				<selected>String.IsEmpty(Skin.String(vesper_order_movies)) | String.IsEqual(Skin.String(vesper_order_movies),standard)</selected>
+				<onclick>Skin.Reset(vesper_order_movies)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8325">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31404]</label>
+				<selected>String.IsEqual(Skin.String(vesper_order_movies),trend_first)</selected>
+				<onclick>Skin.SetString(vesper_order_movies,trend_first)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8326">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31405]</label>
+				<selected>String.IsEqual(Skin.String(vesper_order_movies),popular_first)</selected>
+				<onclick>Skin.SetString(vesper_order_movies,popular_first)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8327">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31401]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8328">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31331]</label>
+				<selected>String.IsEmpty(Skin.String(vesper_order_shows)) | String.IsEqual(Skin.String(vesper_order_shows),standard)</selected>
+				<onclick>Skin.Reset(vesper_order_shows)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8329">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31406]</label>
+				<selected>String.IsEqual(Skin.String(vesper_order_shows),airing_first)</selected>
+				<onclick>Skin.SetString(vesper_order_shows,airing_first)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8330">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31407]</label>
+				<selected>String.IsEqual(Skin.String(vesper_order_shows),new_first)</selected>
+				<onclick>Skin.SetString(vesper_order_shows,new_first)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8331">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31402]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8332">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31331]</label>
+				<selected>String.IsEmpty(Skin.String(vesper_order_providers)) | String.IsEqual(Skin.String(vesper_order_providers),standard)</selected>
+				<onclick>Skin.Reset(vesper_order_providers)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8333">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31408]</label>
+				<selected>String.IsEqual(Skin.String(vesper_order_providers),mine_first)</selected>
+				<onclick>Skin.SetString(vesper_order_providers,mine_first)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8334">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<label>$LOCALIZE[31219]</label>
@@ -1368,6 +1955,10 @@
 				<onclick>Skin.Reset(vesper_name_airing_shows)</onclick>
 				<onclick>Skin.Reset(vesper_name_highlights_shows)</onclick>
 				<onclick>Skin.Reset(vesper_name_new_shows)</onclick>
+				<onclick>Skin.Reset(vesper_order_home)</onclick>
+				<onclick>Skin.Reset(vesper_order_movies)</onclick>
+				<onclick>Skin.Reset(vesper_order_shows)</onclick>
+				<onclick>Skin.Reset(vesper_order_providers)</onclick>
 				<visible>true</visible>
 			</control>
 		</control>
@@ -1391,140 +1982,426 @@
 			<width>1188</width>
 			<height>840</height>
 			<orientation>vertical</orientation>
-			<itemgap>6</itemgap>
+			<itemgap>4</itemgap>
 			<onleft>8000</onleft>
 			<onright>noop</onright>
 			<onup>8400</onup>
 			<ondown>8400</ondown>
-			<visible>String.IsEqual(Skin.String(vesper_settings_cat),layout)</visible>
+			<onleft>8000</onleft>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),sources)</visible>
 			<pagecontrol>840060</pagecontrol>
-			<control type="label" id="8450">
+			<control type="label" id="8401">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31229]</label>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31227]</label>
 				<visible>true</visible>
 			</control>
-			<control type="radiobutton" id="8401">
+			<control type="label" id="8402">
+				<width>1180</width>
+				<height>72</height>
+				<font>vesper_small</font>
+				<textcolor>$VAR[ColorMute]</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$LOCALIZE[31422]</label>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8403">
 				<width>1180</width>
 				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<radioposx>14</radioposx>
-				<radiowidth>30</radiowidth>
-				<radioheight>30</radioheight>
-				<textoffsetx>66</textoffsetx>
-				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
-				<label>$LOCALIZE[31230]</label>
-				<selected>!String.IsEqual(Skin.String(vesper_cardformat),landscape)</selected>
-				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
-				<visible>true</visible>
-			</control>
-			<control type="radiobutton" id="8402">
-				<width>1180</width>
-				<height>66</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<radioposx>14</radioposx>
-				<radiowidth>30</radiowidth>
-				<radioheight>30</radioheight>
-				<textoffsetx>66</textoffsetx>
-				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
-				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
-				<textureradioofffocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradioofffocus>
-				<textureradiooffnofocus colordiffuse="FF6F6A61">icons/radio_off.png</textureradiooffnofocus>
-				<label>$LOCALIZE[31231]</label>
-				<selected>String.IsEqual(Skin.String(vesper_cardformat),landscape)</selected>
-				<onclick>Skin.SetString(vesper_cardformat,landscape)</onclick>
-				<visible>true</visible>
-			</control>
-			<control type="label" id="8403">
-				<width>1180</width>
-				<height>50</height>
-				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31213]</label>
+				<label>$LOCALIZE[31117]: $VAR[SourceLabel_trend_movies]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_trend_movies)) | String.IsEqual(Skin.String(vesper_src_trend_movies),trend)">Skin.SetString(vesper_src_trend_movies,cinema)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_trend_movies),cinema)">Skin.SetString(vesper_src_trend_movies,popular)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_trend_movies),popular)">Skin.SetString(vesper_src_trend_movies,highlights)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_trend_movies),highlights)">Skin.SetString(vesper_src_trend_movies,trend)</onclick></onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8404">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31214]</label>
-				<onclick>Skin.SetString(vesper_profile,kino)</onclick>
-				<onclick>Skin.SetString(vesper_density,normal)</onclick>
-				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
-				<onclick>Skin.SetString(vesper_bgintensity,high)</onclick>
-				<onclick>Skin.SetString(vesper_accent,amber)</onclick>
-				<onclick>Skin.Reset(vesper_noanim)</onclick>
+				<label>$LOCALIZE[31118]: $VAR[SourceLabel_cinema]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_cinema)) | String.IsEqual(Skin.String(vesper_src_cinema),cinema)">Skin.SetString(vesper_src_cinema,trend)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_cinema),trend)">Skin.SetString(vesper_src_cinema,popular)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_cinema),popular)">Skin.SetString(vesper_src_cinema,highlights)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_cinema),highlights)">Skin.SetString(vesper_src_cinema,cinema)</onclick></onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8405">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31215]</label>
-				<onclick>Skin.SetString(vesper_profile,ausgewogen)</onclick>
-				<onclick>Skin.SetString(vesper_density,compact)</onclick>
-				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
-				<onclick>Skin.SetString(vesper_bgintensity,low)</onclick>
-				<onclick>Skin.SetBool(vesper_noanim)</onclick>
+				<label>$LOCALIZE[31119]: $VAR[SourceLabel_popular_movies]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_popular_movies)) | String.IsEqual(Skin.String(vesper_src_popular_movies),popular)">Skin.SetString(vesper_src_popular_movies,trend)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_popular_movies),trend)">Skin.SetString(vesper_src_popular_movies,cinema)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_popular_movies),cinema)">Skin.SetString(vesper_src_popular_movies,highlights)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_popular_movies),highlights)">Skin.SetString(vesper_src_popular_movies,popular)</onclick></onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8406">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31216]</label>
-				<onclick>Skin.SetString(vesper_profile,ausgewogen)</onclick>
-				<onclick>Skin.SetString(vesper_density,normal)</onclick>
-				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
-				<onclick>Skin.SetString(vesper_bgintensity,medium)</onclick>
-				<onclick>Skin.Reset(vesper_noanim)</onclick>
+				<label>$LOCALIZE[31120]: $VAR[SourceLabel_highlights_movies]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_highlights_movies)) | String.IsEqual(Skin.String(vesper_src_highlights_movies),highlights)">Skin.SetString(vesper_src_highlights_movies,trend)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),trend)">Skin.SetString(vesper_src_highlights_movies,cinema)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),cinema)">Skin.SetString(vesper_src_highlights_movies,popular)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),popular)">Skin.SetString(vesper_src_highlights_movies,highlights)</onclick></onclick>
 				<visible>true</visible>
 			</control>
-			<control type="label" id="8407">
+			<control type="button" id="8407">
 				<width>1180</width>
-				<height>50</height>
-				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31217]</label>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31117]: $VAR[SourceLabel_trend_shows]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_trend_shows)) | String.IsEqual(Skin.String(vesper_src_trend_shows),trend)">Skin.SetString(vesper_src_trend_shows,airing)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_trend_shows),airing)">Skin.SetString(vesper_src_trend_shows,highlights)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_trend_shows),highlights)">Skin.SetString(vesper_src_trend_shows,new)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_trend_shows),new)">Skin.SetString(vesper_src_trend_shows,trend)</onclick></onclick>
 				<visible>true</visible>
 			</control>
 			<control type="button" id="8408">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31122]: $VAR[SourceLabel_airing_shows]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_airing_shows)) | String.IsEqual(Skin.String(vesper_src_airing_shows),airing)">Skin.SetString(vesper_src_airing_shows,trend)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_airing_shows),trend)">Skin.SetString(vesper_src_airing_shows,highlights)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_airing_shows),highlights)">Skin.SetString(vesper_src_airing_shows,new)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_airing_shows),new)">Skin.SetString(vesper_src_airing_shows,airing)</onclick></onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8409">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31120]: $VAR[SourceLabel_highlights_shows]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_highlights_shows)) | String.IsEqual(Skin.String(vesper_src_highlights_shows),highlights)">Skin.SetString(vesper_src_highlights_shows,trend)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),trend)">Skin.SetString(vesper_src_highlights_shows,airing)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),airing)">Skin.SetString(vesper_src_highlights_shows,new)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),new)">Skin.SetString(vesper_src_highlights_shows,highlights)</onclick></onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8410">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31123]: $VAR[SourceLabel_new_shows]</label>
+				<onclick><onclick condition="String.IsEmpty(Skin.String(vesper_src_new_shows)) | String.IsEqual(Skin.String(vesper_src_new_shows),new)">Skin.SetString(vesper_src_new_shows,trend)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_new_shows),trend)">Skin.SetString(vesper_src_new_shows,airing)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_new_shows),airing)">Skin.SetString(vesper_src_new_shows,highlights)</onclick></onclick>
+				<onclick><onclick condition="String.IsEqual(Skin.String(vesper_src_new_shows),highlights)">Skin.SetString(vesper_src_new_shows,new)</onclick></onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8411">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31411]</label>
+				<onclick>Skin.Reset(vesper_src_trend_movies)</onclick>
+				<onclick>Skin.Reset(vesper_src_cinema)</onclick>
+				<onclick>Skin.Reset(vesper_src_popular_movies)</onclick>
+				<onclick>Skin.Reset(vesper_src_highlights_movies)</onclick>
+				<onclick>Skin.Reset(vesper_src_trend_shows)</onclick>
+				<onclick>Skin.Reset(vesper_src_airing_shows)</onclick>
+				<onclick>Skin.Reset(vesper_src_highlights_shows)</onclick>
+				<onclick>Skin.Reset(vesper_src_new_shows)</onclick>
+				<visible>true</visible>
+			</control>
+		</control>
+		<control type="scrollbar" id="840060">
+			<left>1900</left>
+			<top>160</top>
+			<width>14</width>
+			<bottom>80</bottom>
+			<orientation>vertical</orientation>
+			<texturesliderbackground>progress/scroll_bg.png</texturesliderbackground>
+			<texturesliderbar colordiffuse="$VAR[AccentColor]">progress/scroll_bar.png</texturesliderbar>
+			<textureslidernib />
+			<textureslidernibfocus />
+			<onleft>8400</onleft>
+			<onright>noop</onright>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),sources)</visible>
+		</control>
+		<control type="grouplist" id="8500">
+			<left>700</left>
+			<top>150</top>
+			<width>1188</width>
+			<height>840</height>
+			<orientation>vertical</orientation>
+			<itemgap>4</itemgap>
+			<onleft>8000</onleft>
+			<onright>noop</onright>
+			<onup>8500</onup>
+			<ondown>8500</ondown>
+			<onleft>8000</onleft>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),layout)</visible>
+			<pagecontrol>850060</pagecontrol>
+			<control type="label" id="8501">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31229]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8502">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31230]</label>
+				<selected>String.IsEqual(Skin.String(vesper_cardformat),poster)</selected>
+				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8503">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31231]</label>
+				<selected>!String.IsEqual(Skin.String(vesper_cardformat),poster)</selected>
+				<onclick>Skin.SetString(vesper_cardformat,landscape)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8504">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31415]</label>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8505">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31416]</label>
+				<selected>!String.IsEqual(Skin.String(vesper_layoutmode),rows)</selected>
+				<onclick>Skin.SetString(vesper_layoutmode,hero)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="radiobutton" id="8506">
+				<width>1180</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<radioposx>14</radioposx>
+				<radiowidth>30</radiowidth>
+				<radioheight>30</radioheight>
+				<textoffsetx>66</textoffsetx>
+				<textureradioonfocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonfocus>
+				<textureradioonnofocus colordiffuse="$VAR[AccentColor]">icons/radio_on.png</textureradioonnofocus>
+				<textureradioofffocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradioofffocus>
+				<textureradiooffnofocus colordiffuse="$VAR[ColorMute]">icons/radio_off.png</textureradiooffnofocus>
+				<label>$LOCALIZE[31417]</label>
+				<selected>String.IsEqual(Skin.String(vesper_layoutmode),rows)</selected>
+				<onclick>Skin.SetString(vesper_layoutmode,rows)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8507">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31213]</label>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8508">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31393]</label>
+				<onclick>Skin.SetString(vesper_profile,leicht)</onclick>
+				<onclick>Skin.SetString(vesper_layoutmode,hero)</onclick>
+				<onclick>Skin.SetString(vesper_density,normal)</onclick>
+				<onclick>Skin.SetString(vesper_cardformat,landscape)</onclick>
+				<onclick>Skin.SetString(vesper_rowcount,2)</onclick>
+				<onclick>Skin.SetString(vesper_bgintensity,medium)</onclick>
+				<onclick>Skin.SetString(vesper_accent,cyan)</onclick>
+				<onclick>Skin.SetString(vesper_colorstyle,neon)</onclick>
+				<onclick>Skin.Reset(vesper_noanim)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8509">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31214]</label>
+				<onclick>Skin.SetString(vesper_profile,kino)</onclick>
+				<onclick>Skin.SetString(vesper_layoutmode,rows)</onclick>
+				<onclick>Skin.SetString(vesper_density,normal)</onclick>
+				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
+				<onclick>Skin.SetString(vesper_rowcount,3)</onclick>
+				<onclick>Skin.SetString(vesper_bgintensity,high)</onclick>
+				<onclick>Skin.SetString(vesper_accent,amber)</onclick>
+				<onclick>Skin.SetString(vesper_colorstyle,graphite)</onclick>
+				<onclick>Skin.Reset(vesper_noanim)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8510">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31215]</label>
+				<onclick>Skin.SetString(vesper_profile,ausgewogen)</onclick>
+				<onclick>Skin.SetString(vesper_layoutmode,rows)</onclick>
+				<onclick>Skin.SetString(vesper_density,compact)</onclick>
+				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
+				<onclick>Skin.Reset(vesper_rowcount)</onclick>
+				<onclick>Skin.SetString(vesper_bgintensity,low)</onclick>
+				<onclick>Skin.SetBool(vesper_noanim)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8511">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31216]</label>
+				<onclick>Skin.SetString(vesper_profile,ausgewogen)</onclick>
+				<onclick>Skin.SetString(vesper_layoutmode,rows)</onclick>
+				<onclick>Skin.SetString(vesper_density,normal)</onclick>
+				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
+				<onclick>Skin.SetString(vesper_rowcount,3)</onclick>
+				<onclick>Skin.SetString(vesper_bgintensity,medium)</onclick>
+				<onclick>Skin.Reset(vesper_noanim)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8512">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31394]</label>
+				<onclick>Skin.SetString(vesper_profile,ausgewogen)</onclick>
+				<onclick>Skin.SetString(vesper_layoutmode,hero)</onclick>
+				<onclick>Skin.SetString(vesper_density,normal)</onclick>
+				<onclick>Skin.SetString(vesper_cardformat,poster)</onclick>
+				<onclick>Skin.SetString(vesper_rowcount,2)</onclick>
+				<onclick>Skin.SetString(vesper_bgintensity,medium)</onclick>
+				<onclick>Skin.SetString(vesper_accent,violet)</onclick>
+				<onclick>Skin.SetString(vesper_colorstyle,neon)</onclick>
+				<onclick>Skin.Reset(vesper_noanim)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="label" id="8513">
+				<width>1180</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31217]</label>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8514">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<label>$LOCALIZE[31220]</label>
 				<onclick>Skin.Reset(vesper_profile)</onclick>
 				<onclick>Skin.Reset(vesper_accent)</onclick>
+				<onclick>Skin.Reset(vesper_colorstyle)</onclick>
+				<onclick>Skin.Reset(vesper_layoutmode)</onclick>
 				<onclick>Skin.Reset(vesper_density)</onclick>
+				<onclick>Skin.Reset(vesper_rowcount)</onclick>
 				<onclick>Skin.Reset(vesper_bgintensity)</onclick>
 				<onclick>Skin.Reset(vesper_cardformat)</onclick>
 				<onclick>Skin.Reset(vesper_noanim)</onclick>
@@ -1533,12 +2410,12 @@
 				<onclick>Skin.Reset(vesper_provider2_id)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="button" id="8409">
+			<control type="button" id="8515">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<label>$LOCALIZE[31218]</label>
@@ -1550,14 +2427,21 @@
 				<onclick>Skin.Reset(vesper_menu_hide_mylist)</onclick>
 				<onclick>Skin.Reset(vesper_menu_hide_settings)</onclick>
 				<onclick>Skin.Reset(vesper_menu_personal)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_start)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_filme)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_serien)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_anbieter)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_suche)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_mylist)</onclick>
+				<onclick>Skin.Reset(vesper_menu_name_settings)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="button" id="8410">
+			<control type="button" id="8516">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<label>$LOCALIZE[31219]</label>
@@ -1577,128 +2461,41 @@
 				<onclick>Skin.Reset(vesper_name_airing_shows)</onclick>
 				<onclick>Skin.Reset(vesper_name_highlights_shows)</onclick>
 				<onclick>Skin.Reset(vesper_name_new_shows)</onclick>
+				<onclick>Skin.Reset(vesper_order_home)</onclick>
+				<onclick>Skin.Reset(vesper_order_movies)</onclick>
+				<onclick>Skin.Reset(vesper_order_shows)</onclick>
+				<onclick>Skin.Reset(vesper_order_providers)</onclick>
 				<visible>true</visible>
 			</control>
-			<control type="button" id="8411">
+			<control type="button" id="8517">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31411]</label>
+				<onclick>Skin.Reset(vesper_src_trend_movies)</onclick>
+				<onclick>Skin.Reset(vesper_src_cinema)</onclick>
+				<onclick>Skin.Reset(vesper_src_popular_movies)</onclick>
+				<onclick>Skin.Reset(vesper_src_highlights_movies)</onclick>
+				<onclick>Skin.Reset(vesper_src_trend_shows)</onclick>
+				<onclick>Skin.Reset(vesper_src_airing_shows)</onclick>
+				<onclick>Skin.Reset(vesper_src_highlights_shows)</onclick>
+				<onclick>Skin.Reset(vesper_src_new_shows)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8518">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
 				<label>$LOCALIZE[31248]</label>
 				<onclick>Skin.ResetSettings</onclick>
-				<visible>true</visible>
-			</control>
-		</control>
-		<control type="scrollbar" id="840060">
-			<left>1900</left>
-			<top>160</top>
-			<width>14</width>
-			<bottom>80</bottom>
-			<orientation>vertical</orientation>
-			<texturesliderbackground>progress/scroll_bg.png</texturesliderbackground>
-			<texturesliderbar colordiffuse="$VAR[AccentColor]">progress/scroll_bar.png</texturesliderbar>
-			<textureslidernib />
-			<textureslidernibfocus />
-			<onleft>8400</onleft>
-			<onright>noop</onright>
-			<visible>String.IsEqual(Skin.String(vesper_settings_cat),layout)</visible>
-		</control>
-		<control type="grouplist" id="8500">
-			<left>700</left>
-			<top>150</top>
-			<width>1188</width>
-			<height>840</height>
-			<orientation>vertical</orientation>
-			<itemgap>6</itemgap>
-			<onleft>8000</onleft>
-			<onright>noop</onright>
-			<onup>8500</onup>
-			<ondown>8500</ondown>
-			<visible>String.IsEqual(Skin.String(vesper_settings_cat),accounts)</visible>
-			<pagecontrol>850060</pagecontrol>
-			<control type="label" id="8550">
-				<width>1180</width>
-				<height>50</height>
-				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31173]</label>
-				<visible>true</visible>
-			</control>
-			<control type="label" id="8501">
-				<width>1180</width>
-				<height>60</height>
-				<font>vesper_h2</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<label>$VAR[TraktStatusLabel]</label>
-			</control>
-			<control type="label" id="8502">
-				<width>1180</width>
-				<height>80</height>
-				<font>vesper_small</font>
-				<textcolor>FFA29C92</textcolor>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$LOCALIZE[31172]</label>
-			</control>
-			<control type="label" id="8503">
-				<width>1180</width>
-				<height>60</height>
-				<font>vesper_small</font>
-				<textcolor>FF6F6A61</textcolor>
-				<label>$LOCALIZE[31333]</label>
-			</control>
-			<control type="button" id="8504">
-				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31177]</label>
-				<onclick>Skin.SetBool(vesper_trakt_dismissed)</onclick>
-				<onclick>RunScript(plugin.video.themoviedb.helper,open_sync_provider_settings,addon_id=script.module.tmdbhelper.sync.trakt)</onclick>
-				<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
-			</control>
-			<control type="button" id="8505">
-				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31335]</label>
-				<onclick>Skin.SetBool(vesper_trakt_dismissed)</onclick>
-				<onclick>InstallAddon(plugin.video.themoviedb.helper)</onclick>
-				<visible>!System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
-			</control>
-			<control type="button" id="8506">
-				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31336]</label>
-				<onclick>Skin.SetBool(vesper_trakt_dismissed)</onclick>
-				<onclick>Addon.OpenSettings(plugin.video.themoviedb.helper)</onclick>
-				<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
-			</control>
-			<control type="button" id="8507">
-				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31332]</label>
-				<onclick>Skin.Reset(vesper_trakt_dismissed)</onclick>
-				<onclick>ActivateWindow(1106)</onclick>
 				<visible>true</visible>
 			</control>
 		</control>
@@ -1714,7 +2511,7 @@
 			<textureslidernibfocus />
 			<onleft>8500</onleft>
 			<onright>noop</onright>
-			<visible>String.IsEqual(Skin.String(vesper_settings_cat),accounts)</visible>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),layout)</visible>
 		</control>
 		<control type="grouplist" id="8600">
 			<left>700</left>
@@ -1722,79 +2519,94 @@
 			<width>1188</width>
 			<height>840</height>
 			<orientation>vertical</orientation>
-			<itemgap>6</itemgap>
+			<itemgap>4</itemgap>
 			<onleft>8000</onleft>
 			<onright>noop</onright>
 			<onup>8600</onup>
 			<ondown>8600</ondown>
-			<visible>String.IsEqual(Skin.String(vesper_settings_cat),system)</visible>
+			<onleft>8000</onleft>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),accounts)</visible>
 			<pagecontrol>860060</pagecontrol>
-			<control type="label" id="8650">
+			<control type="label" id="8601">
 				<width>1180</width>
-				<height>50</height>
+				<height>44</height>
 				<font>vesper_small_medium</font>
-				<textcolor>FFA29C92</textcolor>
-				<label>$LOCALIZE[31223]</label>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31173]</label>
 				<visible>true</visible>
 			</control>
-			<control type="button" id="8601">
+			<control type="label" id="8602">
 				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31224]</label>
-				<onclick>ActivateWindow(settings)</onclick>
-				<visible>true</visible>
+				<height>58</height>
+				<font>vesper_h2</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<label>$VAR[TraktStatusLabel]</label>
 			</control>
-			<control type="button" id="8602">
+			<control type="label" id="8603">
 				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31225]</label>
-				<onclick>ActivateWindow(addonbrowser)</onclick>
-				<visible>true</visible>
+				<height>76</height>
+				<font>vesper_small</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$LOCALIZE[31172]</label>
 			</control>
-			<control type="button" id="8603">
+			<control type="label" id="8604">
 				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31289] TMDb Helper</label>
-				<onclick>Addon.OpenSettings(plugin.video.themoviedb.helper)</onclick>
-				<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
-			</control>
-			<control type="button" id="8604">
-				<width>1180</width>
-				<height>68</height>
-				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
-				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
-				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31289] Kodi</label>
-				<onclick>ActivateWindow(filemanager)</onclick>
-				<visible>true</visible>
+				<height>56</height>
+				<font>vesper_small</font>
+				<textcolor>$VAR[ColorMute]</textcolor>
+				<label>$LOCALIZE[31333]</label>
 			</control>
 			<control type="button" id="8605">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31305]</label>
-				<onclick>ActivateWindow(systeminfo)</onclick>
+				<label>$LOCALIZE[31177]</label>
+				<onclick>Skin.SetBool(vesper_trakt_dismissed)</onclick>
+				<onclick>RunScript(plugin.video.themoviedb.helper,open_sync_provider_settings,addon_id=script.module.tmdbhelper.sync.trakt)</onclick>
+				<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+			</control>
+			<control type="button" id="8606">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31335]</label>
+				<onclick>Skin.SetBool(vesper_trakt_dismissed)</onclick>
+				<onclick>InstallAddon(plugin.video.themoviedb.helper)</onclick>
+				<visible>!System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+			</control>
+			<control type="button" id="8607">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31336]</label>
+				<onclick>Skin.SetBool(vesper_trakt_dismissed)</onclick>
+				<onclick>Addon.OpenSettings(plugin.video.themoviedb.helper)</onclick>
+				<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+			</control>
+			<control type="button" id="8608">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31332]</label>
+				<onclick>Skin.Reset(vesper_trakt_dismissed)</onclick>
+				<onclick>ActivateWindow(1106)</onclick>
 				<visible>true</visible>
 			</control>
 		</control>
@@ -1810,7 +2622,7 @@
 			<textureslidernibfocus />
 			<onleft>8600</onleft>
 			<onright>noop</onright>
-			<visible>String.IsEqual(Skin.String(vesper_settings_cat),system)</visible>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),accounts)</visible>
 		</control>
 		<control type="grouplist" id="8700">
 			<left>700</left>
@@ -1818,44 +2630,80 @@
 			<width>1188</width>
 			<height>840</height>
 			<orientation>vertical</orientation>
-			<itemgap>6</itemgap>
+			<itemgap>4</itemgap>
 			<onleft>8000</onleft>
 			<onright>noop</onright>
 			<onup>8700</onup>
 			<ondown>8700</ondown>
-			<visible>String.IsEqual(Skin.String(vesper_settings_cat),about)</visible>
+			<onleft>8000</onleft>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),system)</visible>
 			<pagecontrol>870060</pagecontrol>
-			<control type="image" id="8701">
-				<width>420</width>
-				<height>90</height>
-				<aspectratio>keep</aspectratio>
-				<texture>branding/wordmark.png</texture>
-			</control>
-			<control type="label" id="8702">
+			<control type="label" id="8701">
 				<width>1180</width>
-				<height>40</height>
-				<font>vesper_body</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<label>$LOCALIZE[31222] $INFO[System.AddonVersion(skin.vesper)]</label>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<label>$LOCALIZE[31223]</label>
+				<visible>true</visible>
 			</control>
-			<control type="label" id="8703">
+			<control type="button" id="8702">
 				<width>1180</width>
-				<height>90</height>
-				<font>vesper_small</font>
-				<textcolor>FFA29C92</textcolor>
-				<wrapmultiline>true</wrapmultiline>
-				<label>$LOCALIZE[31128]</label>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31224]</label>
+				<onclick>ActivateWindow(settings)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8703">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31225]</label>
+				<onclick>ActivateWindow(addonbrowser)</onclick>
+				<visible>true</visible>
 			</control>
 			<control type="button" id="8704">
 				<width>1180</width>
-				<height>68</height>
+				<height>66</height>
 				<font>vesper_body_medium</font>
-				<textcolor>FFF2ECE2</textcolor>
-				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
 				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
 				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
-				<label>$LOCALIZE[31248]</label>
-				<onclick>Skin.ResetSettings</onclick>
+				<label>$LOCALIZE[31289] TMDb Helper</label>
+				<onclick>Addon.OpenSettings(plugin.video.themoviedb.helper)</onclick>
+				<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+			</control>
+			<control type="button" id="8705">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31289] Kodi</label>
+				<onclick>ActivateWindow(filemanager)</onclick>
+				<visible>true</visible>
+			</control>
+			<control type="button" id="8706">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31305]</label>
+				<onclick>ActivateWindow(systeminfo)</onclick>
 				<visible>true</visible>
 			</control>
 		</control>
@@ -1870,6 +2718,68 @@
 			<textureslidernib />
 			<textureslidernibfocus />
 			<onleft>8700</onleft>
+			<onright>noop</onright>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),system)</visible>
+		</control>
+		<control type="grouplist" id="8800">
+			<left>700</left>
+			<top>150</top>
+			<width>1188</width>
+			<height>840</height>
+			<orientation>vertical</orientation>
+			<itemgap>4</itemgap>
+			<onleft>8000</onleft>
+			<onright>noop</onright>
+			<onup>8800</onup>
+			<ondown>8800</ondown>
+			<onleft>8000</onleft>
+			<visible>String.IsEqual(Skin.String(vesper_settings_cat),about)</visible>
+			<pagecontrol>880060</pagecontrol>
+			<control type="image" id="8801">
+				<width>420</width>
+				<height>90</height>
+				<aspectratio>keep</aspectratio>
+				<texture>branding/wordmark.png</texture>
+			</control>
+			<control type="label" id="8802">
+				<width>1180</width>
+				<height>40</height>
+				<font>vesper_body</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<label>$LOCALIZE[31222] $INFO[System.AddonVersion(skin.vesper)]</label>
+			</control>
+			<control type="label" id="8803">
+				<width>1180</width>
+				<height>90</height>
+				<font>vesper_small</font>
+				<textcolor>$VAR[ColorDim]</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$LOCALIZE[31128]</label>
+			</control>
+			<control type="button" id="8804">
+				<width>1180</width>
+				<height>66</height>
+				<font>vesper_body_medium</font>
+				<textcolor>$VAR[ColorPrimary]</textcolor>
+				<focusedcolor>FFFFFFFF</focusedcolor>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31248]</label>
+				<onclick>Skin.ResetSettings</onclick>
+				<visible>true</visible>
+			</control>
+		</control>
+		<control type="scrollbar" id="880060">
+			<left>1900</left>
+			<top>160</top>
+			<width>14</width>
+			<bottom>80</bottom>
+			<orientation>vertical</orientation>
+			<texturesliderbackground>progress/scroll_bg.png</texturesliderbackground>
+			<texturesliderbar colordiffuse="$VAR[AccentColor]">progress/scroll_bar.png</texturesliderbar>
+			<textureslidernib />
+			<textureslidernibfocus />
+			<onleft>8800</onleft>
 			<onright>noop</onright>
 			<visible>String.IsEqual(Skin.String(vesper_settings_cat),about)</visible>
 		</control>

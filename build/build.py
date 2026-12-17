@@ -198,12 +198,28 @@ def package(tmp: Path) -> Path:
     return out
 
 
+def generate_xml() -> None:
+    """Regenerate the XML sources from the committed generator scripts.
+
+    Running `python3 build/build.py` alone is therefore a complete,
+    reproducible build (pages, settings, dialogs, windows, textures,
+    validation report and ZIP).
+    """
+    for script in ("gen_pages.py", "gen_settings.py", "gen_dialogs.py", "gen_windows.py"):
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / script)], check=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--no-gen", action="store_true", help="skip XML generator scripts")
     ap.add_argument("--no-textures", action="store_true", help="skip SVG rendering")
     ap.add_argument("--no-validate", action="store_true", help="skip validation")
     ap.add_argument("--no-package", action="store_true", help="skip ZIP packaging")
     args = ap.parse_args()
+
+    if not args.no_gen:
+        generate_xml()
+        print("xml: generators run (pages, settings, dialogs, windows)")
 
     with tempfile.TemporaryDirectory(prefix="vesper-build-") as td:
         tmp = Path(td)

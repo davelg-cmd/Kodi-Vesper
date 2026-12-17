@@ -1,7 +1,7 @@
 # VESPER skin strings
 msgid ""
 msgstr ""
-"Project-Id-Version: skin.vesper 1.0.0\n"
+"Project-Id-Version: skin.vesper 2.0.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -966,3 +966,166 @@ msgctxt "#31383"
 msgid "Rent & buy on"
 msgstr "Rent & buy on"
 
+msgctxt "#31384"
+msgid "Open details"
+msgstr "Open details"
+
+msgctxt "#31385"
+msgid "Playback in details"
+msgstr "Playback in details"
+
+msgctxt "#31386"
+msgid "Futuristic (Neon)"
+msgstr "Futuristic (Neon)"
+
+msgctxt "#31387"
+msgid "Graphite (Classic)"
+msgstr "Graphite (Classic)"
+
+msgctxt "#31388"
+msgid "Cyan"
+msgstr "Cyan"
+
+msgctxt "#31389"
+msgid "Violet"
+msgstr "Violet"
+
+msgctxt "#31390"
+msgid "Magenta"
+msgstr "Magenta"
+
+msgctxt "#31391"
+msgid "Azure"
+msgstr "Azure"
+
+msgctxt "#31392"
+msgid "Colour style"
+msgstr "Colour style"
+
+msgctxt "#31393"
+msgid "Netflix preset"
+msgstr "Netflix preset"
+
+msgctxt "#31394"
+msgid "Hero + poster preset"
+msgstr "Hero + poster preset"
+
+msgctxt "#31395"
+msgid "Automatic"
+msgstr "Automatic"
+
+msgctxt "#31396"
+msgid "Hero area"
+msgstr "Hero area"
+
+msgctxt "#31397"
+msgid "On"
+msgstr "On"
+
+msgctxt "#31398"
+msgid "Off"
+msgstr "Off"
+
+msgctxt "#31399"
+msgid "Row order Home"
+msgstr "Row order Home"
+
+msgctxt "#31400"
+msgid "Row order Movies"
+msgstr "Row order Movies"
+
+msgctxt "#31401"
+msgid "Row order Series"
+msgstr "Row order Series"
+
+msgctxt "#31402"
+msgid "Row order Providers"
+msgstr "Row order Providers"
+
+msgctxt "#31403"
+msgid "Cinema first"
+msgstr "Cinema first"
+
+msgctxt "#31404"
+msgid "Trending first"
+msgstr "Trending first"
+
+msgctxt "#31405"
+msgid "Popular first"
+msgstr "Popular first"
+
+msgctxt "#31406"
+msgid "Airing first"
+msgstr "Airing first"
+
+msgctxt "#31407"
+msgid "New first"
+msgstr "New first"
+
+msgctxt "#31408"
+msgid "My providers first"
+msgstr "My providers first"
+
+msgctxt "#31409"
+msgid "Rename menu"
+msgstr "Rename menu"
+
+msgctxt "#31410"
+msgid "Source:"
+msgstr "Source:"
+
+msgctxt "#31411"
+msgid "Reset sources"
+msgstr "Reset sources"
+
+msgctxt "#31412"
+msgid "2 rows"
+msgstr "2 rows"
+
+msgctxt "#31413"
+msgid "3 rows"
+msgstr "3 rows"
+
+msgctxt "#31414"
+msgid "4 rows"
+msgstr "4 rows"
+
+msgctxt "#31415"
+msgid "Layout mode"
+msgstr "Layout mode"
+
+msgctxt "#31416"
+msgid "Hero + rows"
+msgstr "Hero + rows"
+
+msgctxt "#31417"
+msgid "Rows only"
+msgstr "Rows only"
+
+msgctxt "#31418"
+msgid "Default layout (Netflix)"
+msgstr "Default layout (Netflix)"
+
+msgctxt "#31419"
+msgid "Menu name"
+msgstr "Menu name"
+
+msgctxt "#31420"
+msgid "Row name"
+msgstr "Row name"
+
+msgctxt "#31422"
+msgid "Select cycles the row's source. Only verified TMDb Helper routes are available; the Light profile keeps 2 active rows."
+msgstr "Select cycles the row's source. Only verified TMDb Helper routes are available; the Light profile keeps 2 active rows."
+
+msgctxt "#31423"
+msgid "Rate"
+msgstr "Rate"
+
+msgctxt "#31424"
+msgid "Refresh"
+msgstr "Refresh"
+
+msgctxt "#31426"
+msgid "Details"
+msgstr "Details"

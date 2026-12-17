@@ -3,10 +3,13 @@
   "warnings": [],
   "stats": {
     "xml_files": 88,
-    "strings": 240,
-    "include_defs": 46,
-    "texture_refs": 2496,
-    "conditional_duplicate_ids": 129,
+    "strings": 281,
+    "include_defs": 141,
+    "expressions": 11,
+    "row_source_routes": 32,
+    "row_decks": 123,
+    "texture_refs": 4737,
+    "conditional_duplicate_ids": 410,
     "windows": 7,
     "zip_entries": 175
   }

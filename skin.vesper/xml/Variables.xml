@@ -1,19 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-	<!-- Accent palette: graphite, warm white and one restrained accent -->
+	<!-- ============================================================ -->
+	<!--  VESPER 2.0 palette                                            -->
+	<!--  Two colour styles: Futuristic neon (default) and graphite.    -->
+	<!--  Accents stay freely selectable in both styles.                -->
+	<!-- ============================================================ -->
+
+	<!-- Accent palette: cool neon accents (Cyan default) plus the classic warm accents -->
 	<variable name="AccentColor">
+		<value condition="String.IsEqual(Skin.String(vesper_accent),violet)">FF9B7BFF</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),magenta)">FFFF5FB7</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),azure)">FF4C9BFF</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),amber)">FFF2B441</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),copper)">FFC47A4A</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),sage)">FF9FB07A</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),ice)">FF8FB6CC</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),lavender)">FFB3A3D9</value>
-		<value>FFE0A43A</value>
+		<value>FF35E0F2</value>
+	</variable>
+
+	<!-- Colour style: Futuristic Neon (default) vs. Graphite Classic -->
+	<variable name="ColorPrimary">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFF2ECE2</value>
+		<value>FFEAF4FF</value>
+	</variable>
+	<variable name="ColorDim">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFA29C92</value>
+		<value>FF94A9BF</value>
+	</variable>
+	<variable name="ColorMute">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF6F6A61</value>
+		<value>FF5C7088</value>
+	</variable>
+	<variable name="ColorBody">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFD9D3C8</value>
+		<value>FFC7DAEA</value>
+	</variable>
+	<variable name="ColorSurface">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF181A1E</value>
+		<value>FF0E1522</value>
+	</variable>
+	<variable name="ColorSurfaceAlt">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF22252B</value>
+		<value>FF142033</value>
+	</variable>
+	<variable name="ColorSurfaceHigh">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF2C3037</value>
+		<value>FF1B2A40</value>
+	</variable>
+	<variable name="ColorLine">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF3A3F47</value>
+		<value>FF22344A</value>
+	</variable>
+	<variable name="ColorDanger">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFD96A55</value>
+		<value>FFFF6B7A</value>
+	</variable>
+	<variable name="ColorOk">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF8FBF7A</value>
+		<value>FF7FE3B0</value>
+	</variable>
+	<variable name="ColorInfo">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF8FAFC4</value>
+		<value>FF6FC3FF</value>
 	</variable>
 
 	<!-- Background dimming: low / medium / high -->
 	<variable name="BgOverlayColor">
-		<value condition="String.IsEqual(Skin.String(vesper_bgintensity),low)">77000000</value>
-		<value condition="String.IsEqual(Skin.String(vesper_bgintensity),high)">DD000000</value>
-		<value>AA000000</value>
+		<value condition="String.IsEqual(Skin.String(vesper_bgintensity),low)">55000000</value>
+		<value condition="String.IsEqual(Skin.String(vesper_bgintensity),high)">E6000000</value>
+		<value>8C000000</value>
 	</variable>
 
 	<!-- Title line: when content is focused show the item title, otherwise the page title -->
@@ -61,23 +117,37 @@
 		<value>$LOCALIZE[31175]</value>
 	</variable>
 
-	<!-- Profile labels -->
+	<!-- Settings labels -->
 	<variable name="ProfileLabel">
 		<value condition="String.IsEqual(Skin.String(vesper_profile),ausgewogen)">$LOCALIZE[31184]</value>
 		<value condition="String.IsEqual(Skin.String(vesper_profile),kino)">$LOCALIZE[31185]</value>
 		<value>$LOCALIZE[31183]</value>
 	</variable>
 	<variable name="AccentLabel">
+		<value condition="String.IsEqual(Skin.String(vesper_accent),violet)">$LOCALIZE[31389]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),magenta)">$LOCALIZE[31390]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),azure)">$LOCALIZE[31391]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),amber)">$LOCALIZE[31187]</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),copper)">$LOCALIZE[31188]</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),sage)">$LOCALIZE[31189]</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),ice)">$LOCALIZE[31190]</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),lavender)">$LOCALIZE[31191]</value>
-		<value>$LOCALIZE[31187]</value>
+		<value>$LOCALIZE[31388]</value>
+	</variable>
+	<variable name="ColorStyleLabel">
+		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">$LOCALIZE[31387]</value>
+		<value>$LOCALIZE[31386]</value>
 	</variable>
 	<variable name="DensityLabel">
 		<value condition="String.IsEqual(Skin.String(vesper_density),compact)">$LOCALIZE[31193]</value>
 		<value condition="String.IsEqual(Skin.String(vesper_density),wide)">$LOCALIZE[31195]</value>
 		<value>$LOCALIZE[31194]</value>
+	</variable>
+	<variable name="RowCountLabel">
+		<value condition="String.IsEqual(Skin.String(vesper_rowcount),2)">$LOCALIZE[31412]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_rowcount),3)">$LOCALIZE[31413]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_rowcount),4)">$LOCALIZE[31414]</value>
+		<value>$LOCALIZE[31395]</value>
 	</variable>
 	<variable name="RegionLabel">
 		<value condition="String.IsEqual(Skin.String(vesper_region),AT)">$LOCALIZE[31200]</value>
@@ -108,5 +178,138 @@
 	</variable>
 	<variable name="MyListPage3">
 		<value condition="String.IsEqual(Skin.String(vesper_mylist_page),3)">true</value>
+	</variable>
+
+	<!-- Menu entry labels: default or custom name (settings → Menü → Menü umbenennen) -->
+	<variable name="MenuLabel_start">
+		<value condition="!String.IsEmpty(Skin.String(vesper_menu_name_start))">$INFO[Skin.String(vesper_menu_name_start)]</value>
+		<value>$LOCALIZE[31100]</value>
+	</variable>
+	<variable name="MenuLabel_filme">
+		<value condition="!String.IsEmpty(Skin.String(vesper_menu_name_filme))">$INFO[Skin.String(vesper_menu_name_filme)]</value>
+		<value>$LOCALIZE[31101]</value>
+	</variable>
+	<variable name="MenuLabel_serien">
+		<value condition="!String.IsEmpty(Skin.String(vesper_menu_name_serien))">$INFO[Skin.String(vesper_menu_name_serien)]</value>
+		<value>$LOCALIZE[31102]</value>
+	</variable>
+	<variable name="MenuLabel_anbieter">
+		<value condition="!String.IsEmpty(Skin.String(vesper_menu_name_anbieter))">$INFO[Skin.String(vesper_menu_name_anbieter)]</value>
+		<value>$LOCALIZE[31103]</value>
+	</variable>
+	<variable name="MenuLabel_suche">
+		<value condition="!String.IsEmpty(Skin.String(vesper_menu_name_suche))">$INFO[Skin.String(vesper_menu_name_suche)]</value>
+		<value>$LOCALIZE[31104]</value>
+	</variable>
+	<variable name="MenuLabel_mylist">
+		<value condition="!String.IsEmpty(Skin.String(vesper_menu_name_mylist))">$INFO[Skin.String(vesper_menu_name_mylist)]</value>
+		<value>$LOCALIZE[31105]</value>
+	</variable>
+	<variable name="MenuLabel_settings">
+		<value condition="!String.IsEmpty(Skin.String(vesper_menu_name_settings))">$INFO[Skin.String(vesper_menu_name_settings)]</value>
+		<value>$LOCALIZE[31106]</value>
+	</variable>
+
+	<!-- ============================================================ -->
+	<!--  Row sources: every catalogue row can pick one of the verified -->
+	<!--  TMDb Helper routes (see docs/Integrationsmatrix.md).          -->
+	<!-- ============================================================ -->
+	<variable name="RowContent_trend_movies">
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_movies),cinema)">plugin://plugin.video.themoviedb.helper/?info=now_playing&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_movies),popular)">plugin://plugin.video.themoviedb.helper/?info=popular&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_movies),highlights)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;sort_by=vote_average.desc&amp;vote_count.gte=200&amp;primary_release_date.gte=t-120&amp;primary_release_date.lte=t-1&amp;region=$INFO[Skin.String(vesper_region)]</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie</value>
+	</variable>
+	<variable name="RowContent_cinema">
+		<value condition="String.IsEqual(Skin.String(vesper_src_cinema),trend)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_cinema),popular)">plugin://plugin.video.themoviedb.helper/?info=popular&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_cinema),highlights)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;sort_by=vote_average.desc&amp;vote_count.gte=200&amp;primary_release_date.gte=t-120&amp;primary_release_date.lte=t-1&amp;region=$INFO[Skin.String(vesper_region)]</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=now_playing&amp;tmdb_type=movie</value>
+	</variable>
+	<variable name="RowContent_popular_movies">
+		<value condition="String.IsEqual(Skin.String(vesper_src_popular_movies),trend)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_popular_movies),cinema)">plugin://plugin.video.themoviedb.helper/?info=now_playing&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_popular_movies),highlights)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;sort_by=vote_average.desc&amp;vote_count.gte=200&amp;primary_release_date.gte=t-120&amp;primary_release_date.lte=t-1&amp;region=$INFO[Skin.String(vesper_region)]</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=popular&amp;tmdb_type=movie</value>
+	</variable>
+	<variable name="RowContent_highlights_movies">
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),trend)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),cinema)">plugin://plugin.video.themoviedb.helper/?info=now_playing&amp;tmdb_type=movie</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),popular)">plugin://plugin.video.themoviedb.helper/?info=popular&amp;tmdb_type=movie</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=movie&amp;sort_by=vote_average.desc&amp;vote_count.gte=200&amp;primary_release_date.gte=t-120&amp;primary_release_date.lte=t-1&amp;region=$INFO[Skin.String(vesper_region)]</value>
+	</variable>
+	<variable name="RowContent_trend_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_shows),airing)">plugin://plugin.video.themoviedb.helper/?info=on_the_air&amp;tmdb_type=tv</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_shows),highlights)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=vote_average.desc&amp;vote_count.gte=80&amp;first_air_date.gte=t-120&amp;first_air_date.lte=t-1</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_shows),new)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=popularity.desc&amp;first_air_date.gte=t-60&amp;first_air_date.lte=t-1</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv</value>
+	</variable>
+	<variable name="RowContent_airing_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_airing_shows),trend)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_airing_shows),highlights)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=vote_average.desc&amp;vote_count.gte=80&amp;first_air_date.gte=t-120&amp;first_air_date.lte=t-1</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_airing_shows),new)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=popularity.desc&amp;first_air_date.gte=t-60&amp;first_air_date.lte=t-1</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=on_the_air&amp;tmdb_type=tv</value>
+	</variable>
+	<variable name="RowContent_highlights_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),trend)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),airing)">plugin://plugin.video.themoviedb.helper/?info=on_the_air&amp;tmdb_type=tv</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),new)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=popularity.desc&amp;first_air_date.gte=t-60&amp;first_air_date.lte=t-1</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=vote_average.desc&amp;vote_count.gte=80&amp;first_air_date.gte=t-120&amp;first_air_date.lte=t-1</value>
+	</variable>
+	<variable name="RowContent_new_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_new_shows),trend)">plugin://plugin.video.themoviedb.helper/?info=trending_week&amp;tmdb_type=tv</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_new_shows),airing)">plugin://plugin.video.themoviedb.helper/?info=on_the_air&amp;tmdb_type=tv</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_new_shows),highlights)">plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=vote_average.desc&amp;vote_count.gte=80&amp;first_air_date.gte=t-120&amp;first_air_date.lte=t-1</value>
+		<value>plugin://plugin.video.themoviedb.helper/?info=discover&amp;tmdb_type=tv&amp;sort_by=popularity.desc&amp;first_air_date.gte=t-60&amp;first_air_date.lte=t-1</value>
+	</variable>
+
+	<!-- Source labels for the settings page -->
+	<variable name="SourceLabel_trend_movies">
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_movies),cinema)">$LOCALIZE[31118]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_movies),popular)">$LOCALIZE[31119]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_movies),highlights)">$LOCALIZE[31120]</value>
+		<value>$LOCALIZE[31117]</value>
+	</variable>
+	<variable name="SourceLabel_cinema">
+		<value condition="String.IsEqual(Skin.String(vesper_src_cinema),trend)">$LOCALIZE[31117]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_cinema),popular)">$LOCALIZE[31119]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_cinema),highlights)">$LOCALIZE[31120]</value>
+		<value>$LOCALIZE[31118]</value>
+	</variable>
+	<variable name="SourceLabel_popular_movies">
+		<value condition="String.IsEqual(Skin.String(vesper_src_popular_movies),trend)">$LOCALIZE[31117]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_popular_movies),cinema)">$LOCALIZE[31118]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_popular_movies),highlights)">$LOCALIZE[31120]</value>
+		<value>$LOCALIZE[31119]</value>
+	</variable>
+	<variable name="SourceLabel_highlights_movies">
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),trend)">$LOCALIZE[31117]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),cinema)">$LOCALIZE[31118]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_movies),popular)">$LOCALIZE[31119]</value>
+		<value>$LOCALIZE[31120]</value>
+	</variable>
+	<variable name="SourceLabel_trend_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_shows),airing)">$LOCALIZE[31122]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_shows),highlights)">$LOCALIZE[31120]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_trend_shows),new)">$LOCALIZE[31123]</value>
+		<value>$LOCALIZE[31117]</value>
+	</variable>
+	<variable name="SourceLabel_airing_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_airing_shows),trend)">$LOCALIZE[31117]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_airing_shows),highlights)">$LOCALIZE[31120]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_airing_shows),new)">$LOCALIZE[31123]</value>
+		<value>$LOCALIZE[31122]</value>
+	</variable>
+	<variable name="SourceLabel_highlights_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),trend)">$LOCALIZE[31117]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),airing)">$LOCALIZE[31122]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_highlights_shows),new)">$LOCALIZE[31123]</value>
+		<value>$LOCALIZE[31120]</value>
+	</variable>
+	<variable name="SourceLabel_new_shows">
+		<value condition="String.IsEqual(Skin.String(vesper_src_new_shows),trend)">$LOCALIZE[31117]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_new_shows),airing)">$LOCALIZE[31122]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_src_new_shows),highlights)">$LOCALIZE[31120]</value>
+		<value>$LOCALIZE[31123]</value>
 	</variable>
 </includes>
