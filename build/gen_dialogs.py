@@ -11,7 +11,7 @@ BODY = "$VAR[ColorBody]"
 ACC = 'colordiffuse="$VAR[AccentColor]"'
 
 
-def btn(i, label="", w=260, h=64, onclick="", cond_suffix="", extra=""):
+def btn(i, label="", w=260, h=72, onclick="", cond_suffix="", extra=""):
     return f'''\t\t\t\t<control type="button" id="{i}">
 \t\t\t\t\t<width>{w}</width>
 \t\t\t\t\t<height>{h}</height>
@@ -861,7 +861,7 @@ write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>66</top>
 \t\t\t\t<width>900</width>
-\t\t\t\t<height>60</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_h2</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -873,7 +873,7 @@ write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>40</right>
 \t\t\t\t<top>66</top>
 \t\t\t\t<width>200</width>
-\t\t\t\t<height>60</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -886,7 +886,7 @@ write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>260</right>
 \t\t\t\t<top>66</top>
 \t\t\t\t<width>200</width>
-\t\t\t\t<height>60</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -1184,13 +1184,13 @@ write("DialogVideoInfo.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 				<control type="grouplist">
 					<orientation>horizontal</orientation>
 					<itemgap>10</itemgap>
-					<height>64</height>
+					<height>72</height>
 {btn(8, "$LOCALIZE[31273]", 230, 58)}{btn(9, "$LOCALIZE[31274]", 230, 58)}{btn(11, "$LOCALIZE[31268]", 230, 58)}
 				</control>
 				<control type="grouplist">
 					<orientation>horizontal</orientation>
 					<itemgap>10</itemgap>
-					<height>64</height>
+					<height>72</height>
 {btn(5, "$LOCALIZE[31269]", 230, 58)}{btn(7, "$LOCALIZE[31423]", 230, 58)}{btn(6, "$LOCALIZE[31424]", 230, 58)}
 				</control>
 			</control>
@@ -1275,7 +1275,7 @@ write("DialogSubtitles.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>96</top>
 \t\t\t\t<width>640</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -1295,7 +1295,7 @@ write("DialogSubtitles.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>720</left>
 \t\t\t\t<top>96</top>
 \t\t\t\t<width>640</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -1360,7 +1360,7 @@ write("DialogAddonInfo.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<itemgap>10</itemgap>
 \t\t\t\t<control type="button" id="101">
 \t\t\t\t\t<width>420</width>
-\t\t\t\t\t<height>64</height>
+\t\t\t\t\t<height>72</height>
 \t\t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t\t<focusedcolor>{W}</focusedcolor>
