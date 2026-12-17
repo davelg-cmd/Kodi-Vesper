@@ -1,23 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <defs>
-<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#0C1728"/><stop offset="0.55" stop-color="#070C16"/><stop offset="1" stop-color="#03050A"/>
-</linearGradient>
-<linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
-<stop offset="0" stop-color="#35E0F2" stop-opacity="0.26"/><stop offset="0.6" stop-color="#9B7BFF" stop-opacity="0.10"/><stop offset="1" stop-color="#9B7BFF" stop-opacity="0"/>
-</linearGradient>
-<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#35E0F2"/><stop offset="1" stop-color="#9B7BFF"/>
-</linearGradient>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#151B2D"/><stop offset=".55" stop-color="#090D18"/><stop offset="1" stop-color="#04060B"/></linearGradient>
+ <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#C7F36B" stop-opacity=".22"/><stop offset=".6" stop-color="#A99AFF" stop-opacity=".1"/><stop offset="1" stop-color="#A99AFF" stop-opacity="0"/></linearGradient>
+ <linearGradient id="line"><stop stop-color="#C7F36B"/><stop offset="1" stop-color="#A99AFF"/></linearGradient>
 </defs>
-<rect width="1920" height="1080" fill="url(#g)"/>
-<g stroke="#172A42" stroke-width="2" opacity="0.65">
-<path d="M0 140 H1920 M0 940 H1920 M320 0 V1080 M1600 0 V1080"/>
-</g>
-<polygon points="140,1080 1500,0 1760,0 520,1080" fill="url(#beam)" opacity="0.65"/>
-<polygon points="1820,1080 1300,0 1440,0 1910,1080" fill="url(#beam)" opacity="0.3"/>
-<path d="M120 120 h48 M120 120 v48" fill="none" stroke="#35E0F2" stroke-width="5" opacity="0.8"/>
-<text x="146" y="560" font-family="Noto Sans" font-weight="600" font-size="150" letter-spacing="34" fill="#EAF4FF">VESPER</text>
-<rect x="150" y="612" width="300" height="5" fill="url(#bar)"/>
-<text x="150" y="682" font-family="Noto Sans" font-size="36" letter-spacing="12" fill="#94A9BF">DIGITALES PROGRAMMKINO</text>
+<rect width="1920" height="1080" fill="url(#base)"/>
+<g stroke="#283149" stroke-width="2" opacity=".55"><path d="M0 140H1920M0 940H1920M320 0V1080M1600 0V1080"/><circle cx="1460" cy="310" r="280" stroke-dasharray="3 20" fill="none"/></g>
+<path d="M140 1080L1500 0h260L520 1080Z" fill="url(#beam)" opacity=".75"/>
+<path d="M1820 1080L1300 0h140l470 1080Z" fill="url(#beam)" opacity=".38"/>
+<path d="M120 120h48M120 120v48" fill="none" stroke="#C7F36B" stroke-width="5"/>
+<text x="150" y="560" font-family="Noto Sans" font-weight="600" font-size="150" letter-spacing="34" fill="#F1F4EC">VESPER</text>
+<rect x="154" y="612" width="306" height="5" rx="2.5" fill="url(#line)"/>
+<text x="154" y="682" font-family="Noto Sans" font-size="34" letter-spacing="12" fill="#AAB4C8">A NEW VIEW OF CINEMA</text>
 </svg>
