@@ -9,7 +9,7 @@
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
 		<license>GPL-2.0-or-later (Code), CC-BY-SA-4.0 (eigene Grafiken)</license>
-		<source>https://github.com/jurialmunkey/plugin.video.themoviedb.helper</source>
+		<source>https://github.com/davelg-cmd/Kodi-Vesper</source>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
