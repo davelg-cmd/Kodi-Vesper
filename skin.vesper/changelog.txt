@@ -1,3 +1,9 @@
+VESPER 3.0 preview – Lumen interface
+- Eigene Navigations-Icons fuer Start, Filme, Serien, Anbieter, Suche, Merkliste und Einstellungen
+- Neue ausfahrende Lumen-Rail mit VESPER-Wortmarke, kompakter Bildmarke und eigener Panel-Kante
+- Neue Lumen-Farbwelt auch fuer Seitenflaechen, Typografie, Standard-Hintergrund und Fokusakzente
+- Interne Einstellungswerte bleiben fuer bestehende Nutzerprofile kompatibel
+
 VESPER 3.0 preview (unreleased)
 - Neue visuelle Identitaet „Lumen“ begonnen: eigenstaendige VESPER-Bildmarke, Wortmarke, Splash- und Hero-Grafik (SVG-Quellen)
 - Neue Grundfarbwelt aus Obsidian, Lumen-Gruen und Spektralviolett; vorhandene Accent-Setting-Keys bleiben fuer Update-Kompatibilitaet erhalten
