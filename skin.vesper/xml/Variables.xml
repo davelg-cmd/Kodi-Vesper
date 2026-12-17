@@ -8,7 +8,7 @@
 
 	<!-- Accent palette: cool neon accents (Cyan default) plus the classic warm accents -->
 	<variable name="AccentColor">
-		<value condition="String.IsEqual(Skin.String(vesper_accent),violet)">FF9B7BFF</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),violet)">FF9C8DFF</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),magenta)">FFFF5FB7</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),azure)">FF4C9BFF</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),amber)">FFF2B441</value>
@@ -16,7 +16,7 @@
 		<value condition="String.IsEqual(Skin.String(vesper_accent),sage)">FF9FB07A</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),ice)">FF8FB6CC</value>
 		<value condition="String.IsEqual(Skin.String(vesper_accent),lavender)">FFB3A3D9</value>
-		<value>FF35E0F2</value>
+		<value>FFC7F36B</value>
 	</variable>
 
 	<!-- Colour style: Futuristic Neon (default) vs. Graphite Classic -->
@@ -26,11 +26,11 @@
 	</variable>
 	<variable name="ColorDim">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFA29C92</value>
-		<value>FF94A9BF</value>
+		<value>FFAAB4C8</value>
 	</variable>
 	<variable name="ColorMute">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FF6F6A61</value>
-		<value>FF5C7088</value>
+		<value>FF66718A</value>
 	</variable>
 	<variable name="ColorBody">
 		<value condition="String.IsEqual(Skin.String(vesper_colorstyle),graphite)">FFD9D3C8</value>
