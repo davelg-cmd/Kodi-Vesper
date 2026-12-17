@@ -68,6 +68,16 @@
 					<control type="group">
 						<control type="image">
 							<left>0</left>
+							<top>0</top>
+							<width>1340</width>
+							<height>64</height>
+							<aspectratio>scale</aspectratio>
+							<texture>$INFO[ListItem.Art(fanart)]</texture>
+							<colordiffuse>44FFFFFF</colordiffuse>
+							<visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+						</control>
+						<control type="image">
+							<left>0</left>
 							<top>2</top>
 							<right>0</right>
 							<bottom>2</bottom>
