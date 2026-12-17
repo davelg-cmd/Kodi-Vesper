@@ -831,7 +831,7 @@ kb_footer = '''\t\t\t<control type="grouplist">
 \t\t\t\t\t<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
 \t\t\t\t\t<label>{l}</label>
 \t\t\t\t</control>
-''' for i, w, l in [(304, 110, "$LOCALIZE[31332]"), (303, 110, "ABC"), (302, 110, "SHIFT"), (32, 380, "Leerzeichen"), (305, 92, "&#9664;"), (306, 92, "&#9654;"), (8, 110, "$LOCALIZE[31312]")]) + '\t\t\t</control>\n'
+''' for i, w, l in [(304, 110, "$LOCALIZE[31332]"), (303, 110, "ABC"), (302, 110, "UMSCHALT"), (32, 380, "Leerzeichen"), (305, 92, "&#9664;"), (306, 92, "&#9654;"), (8, 110, "$LOCALIZE[31312]")]) + '\t\t\t</control>\n'
 write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 <window>
 \t<defaultcontrol>312</defaultcontrol>
