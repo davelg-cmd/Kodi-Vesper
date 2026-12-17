@@ -22,6 +22,15 @@ Die Navigation bleibt links vertikal und fährt bei Fokus kontrolliert aus. Der 
 
 ## Umsetzungsphasen
 
+### Bereits im Branch umgesetzt
+- Erste Lumen-Bildmarke, Wortmarke, Splash- und Hero-Grafik.
+- Eigenstaendige SVG-Navigationssymbole fuer alle sieben Hauptpunkte.
+- Lumen-Rail mit Brand-Mark im kompakten Zustand und Wortmarke/Panel im Fokuszustand.
+- Lumen-Farbwerte fuer Oberflaechen, Text und Fokus; sichtbare Bezeichnung in DE/EN.
+- Build-Generator rendert das neue Rail-Brand-Mark als PNG fuer Kodi.
+
+
+
 ### Phase 0 – Fundament und reproduzierbare Builds
 - GitHub Actions baut und validiert den Skin bei Push und Pull Request.
 - Das ZIP wird als herunterladbares Workflow-Artefakt veröffentlicht.
