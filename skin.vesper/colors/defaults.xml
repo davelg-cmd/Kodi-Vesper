@@ -2,25 +2,25 @@
 <colors>
 	<!-- VESPER 2.0 base palette (Futuristic Neon). Companion tones for the
 	     selectable Graphite style live in Variables.xml as $VAR[...] colours. -->
-	<color name="background">FF05070C</color>
-	<color name="surface">FF0E1522</color>
-	<color name="surface_alt">FF142033</color>
-	<color name="surface_high">FF1B2A40</color>
-	<color name="line">FF22344A</color>
-	<color name="text">FFEAF4FF</color>
-	<color name="text_dim">FF94A9BF</color>
-	<color name="text_mute">FF5C7088</color>
+	<color name="background">FF070A12</color>
+	<color name="surface">FF111726</color>
+	<color name="surface_alt">FF1A2234</color>
+	<color name="surface_high">FF242E43</color>
+	<color name="line">FF303B52</color>
+	<color name="text">FFF1F4EC</color>
+	<color name="text_dim">FFAAB4C8</color>
+	<color name="text_mute">FF66718A</color>
 	<color name="black">FF000000</color>
 	<color name="white">FFFFFFFF</color>
-	<color name="cyan">FF35E0F2</color>
-	<color name="violet">FF9B7BFF</color>
-	<color name="amber">FFF2B441</color>
+	<color name="cyan">FFC7F36B</color>
+	<color name="violet">FF9C8DFF</color>
+	<color name="amber">FFE4D78A</color>
 	<color name="button_focus">FF35E0F2</color>
 	<color name="selected">FF35E0F2</color>
 	<color name="disabled">66FFFFFF</color>
 	<color name="invalid">FFFF6B7A</color>
 	<color name="shadow">66000000</color>
-	<color name="dialog_tint">FF0A1019</color>
+	<color name="dialog_tint">FF0B101B</color>
 	<color name="scrim">C8000000</color>
 	<color name="ok">FF7FE3B0</color>
 	<color name="info">FF6FC3FF</color>
