@@ -94,6 +94,7 @@ ASSETS = {
     "hero_default.svg": [("backgrounds/hero_default.png", 1920)],
     "splash.svg": [("backgrounds/splash.png", 1920)],
     "wordmark.svg": [("branding/wordmark.png", 1400)],
+    "brand_mark.svg": [("branding/mark.png", 96)],
     "avatar_placeholder.svg": [("placeholder/avatar.png", 200)],
     "scrim_left.svg": [("backgrounds/scrim_left.png", 1920)],
     "scrim_bottom.svg": [("backgrounds/scrim_bottom.png", 1920)],
