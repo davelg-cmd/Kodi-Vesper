@@ -193,10 +193,19 @@ def select_list(lid, detailed):
 \t\t\t\t\t\t\t\t<width>56</width>
 \t\t\t\t\t\t\t\t<height>56</height>
 \t\t\t\t\t\t\t\t<aspectratio>keep</aspectratio>
-\t\t\t\t\t\t\t\t<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+\t\t\t\t\t\t\t\t<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
 \t\t\t\t\t\t\t</control>''' if detailed else ""
-    left = 90 if detailed else 24
-    h = 76 if detailed else 64
+    posterblock = "" if detailed else """
+\t\t\t\t\t\t\t<control type="image">
+\t\t\t\t\t\t\t\t<left>12</left>
+\t\t\t\t\t\t\t\t<top>9</top>
+\t\t\t\t\t\t\t\t<width>40</width>
+\t\t\t\t\t\t\t\t<height>58</height>
+\t\t\t\t\t\t\t\t<aspectratio>keep</aspectratio>
+\t\t\t\t\t\t\t\t<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+\t\t\t\t\t\t\t</control>"""
+    left = 90 if detailed else 68
+    h = 76
     return f'''\t\t\t<control type="list" id="{lid}">
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>110</top>
@@ -209,7 +218,7 @@ def select_list(lid, detailed):
 \t\t\t\t<pagecontrol>50600</pagecontrol>
 \t\t\t\t<orientation>vertical</orientation>
 \t\t\t\t<itemlayout height="{h}">
-\t\t\t\t\t<control type="group">{iconblock}
+\t\t\t\t\t<control type="group">{iconblock}{posterblock}
 \t\t\t\t\t\t<control type="label">
 \t\t\t\t\t\t\t<left>{left}</left>
 \t\t\t\t\t\t\t<top>10</top>
@@ -223,6 +232,16 @@ def select_list(lid, detailed):
 \t\t\t\t</itemlayout>
 \t\t\t\t<focusedlayout height="{h}">
 \t\t\t\t\t<control type="group">
+\t\t\t\t\t\t<control type="image">
+\t\t\t\t\t\t\t<left>0</left>
+\t\t\t\t\t\t\t<top>0</top>
+\t\t\t\t\t\t\t<width>1340</width>
+\t\t\t\t\t\t\t<height>{h}</height>
+\t\t\t\t\t\t\t<aspectratio>scale</aspectratio>
+\t\t\t\t\t\t\t<texture>$INFO[ListItem.Art(fanart)]</texture>
+\t\t\t\t\t\t\t<colordiffuse>44FFFFFF</colordiffuse>
+\t\t\t\t\t\t\t<visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+\t\t\t\t\t\t</control>
 \t\t\t\t\t\t<control type="image">
 \t\t\t\t\t\t\t<left>0</left>
 \t\t\t\t\t\t\t<top>2</top>
@@ -290,7 +309,7 @@ write("DialogSelect.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>40</right>
 \t\t\t\t<top>640</top>
 \t\t\t\t<width>300</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>76</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -302,7 +321,7 @@ write("DialogSelect.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>360</right>
 \t\t\t\t<top>640</top>
 \t\t\t\t<width>300</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>76</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -314,7 +333,7 @@ write("DialogSelect.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>640</top>
 \t\t\t\t<width>300</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>76</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -369,7 +388,7 @@ write("DialogContextMenu.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t</control>
 \t\t\t<control type="button" id="1000">
 \t\t\t\t<width>480</width>
-\t\t\t\t<height>62</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
