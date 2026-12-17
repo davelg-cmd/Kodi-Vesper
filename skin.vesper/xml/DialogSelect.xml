@@ -45,10 +45,18 @@
 				<orientation>vertical</orientation>
 				<itemlayout height="64">
 					<control type="group">
+						<control type="image">
+							<left>12</left>
+							<top>3</top>
+							<width>40</width>
+							<height>58</height>
+							<aspectratio>keep</aspectratio>
+							<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
 						<control type="label">
-							<left>24</left>
+							<left>68</left>
 							<top>10</top>
-							<width>1180</width>
+							<width>1130</width>
 							<height>38</height>
 							<font>vesper_body</font>
 							<textcolor>$VAR[ColorPrimary]</textcolor>
@@ -72,10 +80,18 @@
 							<height>40</height>
 							<texture colordiffuse="$VAR[AccentColor]">focus/focus_line.png</texture>
 						</control>
+						<control type="image">
+							<left>12</left>
+							<top>3</top>
+							<width>40</width>
+							<height>58</height>
+							<aspectratio>keep</aspectratio>
+							<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
 						<control type="label">
-							<left>24</left>
+							<left>68</left>
 							<top>10</top>
-							<width>1180</width>
+							<width>1130</width>
 							<height>38</height>
 							<font>vesper_body_medium</font>
 							<textcolor>$VAR[ColorPrimary]</textcolor>
@@ -104,7 +120,7 @@
 								<width>56</width>
 								<height>56</height>
 								<aspectratio>keep</aspectratio>
-								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
 							</control>
 						<control type="label">
 							<left>90</left>
@@ -141,7 +157,7 @@
 								<width>56</width>
 								<height>56</height>
 								<aspectratio>keep</aspectratio>
-								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
 							</control>
 						<control type="label">
 							<left>90</left>
