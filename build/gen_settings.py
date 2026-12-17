@@ -522,7 +522,13 @@ def settings_body():
 \t\t\t\t<label>$LOCALIZE[31128]</label>
 \t\t\t</control>
 ''')
-    r.append(button(8804, "$LOCALIZE[31248]", ["Skin.ResetSettings"]))
+    r.append(note(8804, "$LOCALIZE[31428]"))
+    r.append(button(8805, "$LOCALIZE[31427]", [
+        "UpdateAddonRepos",
+        "UpdateLocalAddons",
+        "ActivateWindow(AddonBrowser,addons://updates/)"
+    ]))
+    r.append(button(8806, "$LOCALIZE[31248]", ["Skin.ResetSettings"]))
     cats[8800] = group(8800, "about", r)
 
     out.append("".join(cats[g] for _, g, _l in CATS))
