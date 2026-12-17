@@ -983,8 +983,8 @@ msgid "Graphite (Classic)"
 msgstr "Graphite (Classic)"
 
 msgctxt "#31388"
-msgid "Cyan"
-msgstr "Cyan"
+msgid "Lumen"
+msgstr "Lumen"
 
 msgctxt "#31389"
 msgid "Violet"
