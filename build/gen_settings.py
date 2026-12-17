@@ -21,7 +21,7 @@ def radio(i, label, onclick, selected, vis="true"):
     click = "".join(f"\n\t\t\t\t<onclick>{c}</onclick>" for c in onclick)
     return f'''\t\t\t<control type="radiobutton" id="{i}">
 \t\t\t\t<width>1180</width>
-\t\t\t\t<height>62</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
@@ -46,7 +46,7 @@ def button(i, label, onclick, vis="true"):
     click = "".join(f"\n\t\t\t\t<onclick>{c}</onclick>" for c in onclick)
     return f'''\t\t\t<control type="button" id="{i}">
 \t\t\t\t<width>1180</width>
-\t\t\t\t<height>66</height>
+\t\t\t\t<height>76</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
