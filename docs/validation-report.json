@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "xml_files": 88,
+    "strings": 240,
+    "include_defs": 46,
+    "texture_refs": 2496,
+    "conditional_duplicate_ids": 129,
+    "windows": 7,
+    "zip_entries": 175
+  }
+}

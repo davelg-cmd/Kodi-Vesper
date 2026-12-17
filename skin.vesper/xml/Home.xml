@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="home">
+	<defaultcontrol>9000</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<onload condition="String.IsEmpty(Skin.String(vesper_profile))">Skin.SetString(vesper_profile,leicht)</onload>
+	<onload condition="String.IsEmpty(Skin.String(vesper_accent))">Skin.SetString(vesper_accent,amber)</onload>
+	<onload condition="String.IsEmpty(Skin.String(vesper_density))">Skin.SetString(vesper_density,normal)</onload>
+	<onload condition="String.IsEmpty(Skin.String(vesper_region))">Skin.SetString(vesper_region,DE)</onload>
+	<onload condition="String.IsEmpty(Skin.String(vesper_bgintensity))">Skin.SetString(vesper_bgintensity,medium)</onload>
+	<onload condition="String.IsEmpty(Skin.String(vesper_cardformat))">Skin.SetString(vesper_cardformat,poster)</onload>
+	<onload condition="String.IsEmpty(Skin.String(vesper_mylist_page))">Skin.SetString(vesper_mylist_page,1)</onload>
+	<onload condition="!Skin.HasSetting(vesper_trakt_dismissed)">ActivateWindow(1106)</onload>
+	<controls>
+		<include>VesperBackdrop</include>
+		<include content="VesperRail">
+			<param name="onright" value="51"/>
+		</include>
+		<include>VesperHeader</include>
+		<include condition="String.IsEqual(Skin.String(vesper_profile),leicht) | String.IsEmpty(Skin.String(vesper_profile))">VesperDeck_home_leicht</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + String.IsEqual(Skin.String(vesper_density),compact) + !String.IsEqual(Skin.String(vesper_cardformat),landscape)">VesperDeck_home_compact_poster</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + String.IsEqual(Skin.String(vesper_density),compact) + String.IsEqual(Skin.String(vesper_cardformat),landscape)">VesperDeck_home_compact_landscape</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + !String.IsEqual(Skin.String(vesper_density),compact) + !String.IsEqual(Skin.String(vesper_density),wide) + !String.IsEqual(Skin.String(vesper_cardformat),landscape)">VesperDeck_home_normal_poster</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + !String.IsEqual(Skin.String(vesper_density),compact) + !String.IsEqual(Skin.String(vesper_density),wide) + String.IsEqual(Skin.String(vesper_cardformat),landscape)">VesperDeck_home_normal_landscape</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + String.IsEqual(Skin.String(vesper_density),wide) + !String.IsEqual(Skin.String(vesper_cardformat),landscape)">VesperDeck_home_wide_poster</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + String.IsEqual(Skin.String(vesper_density),wide) + String.IsEqual(Skin.String(vesper_cardformat),landscape)">VesperDeck_home_wide_landscape</include>
+		<include>HelperMissingCard</include>
+	</controls>
+</window>

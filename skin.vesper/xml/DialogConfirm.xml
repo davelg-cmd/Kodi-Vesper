@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<include>DialogScrim</include>
+	<controls>
+		<control type="group">
+			<centertop>50%</centertop>
+			<centerleft>50%</centerleft>
+			<width>960</width>
+			<height>460</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>960</width>
+				<height>460</height>
+				<texture border="40">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="label" id="1">
+				<left>40</left>
+				<top>34</top>
+				<width>880</width>
+				<height>46</height>
+				<font>vesper_h2</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label></label>
+			</control>
+			<control type="textbox" id="9">
+				<left>40</left>
+				<top>94</top>
+				<width>880</width>
+				<height>180</height>
+				<font>vesper_body</font>
+				<textcolor>FFD9D3C8</textcolor>
+				<autoscroll time="3000" delay="4000" repeat="5000">true</autoscroll>
+			</control>
+			<control type="progress" id="20">
+				<left>40</left>
+				<top>288</top>
+				<width>880</width>
+				<height>12</height>
+				<texturebg border="4">progress/bar_bg.png</texturebg>
+				<midtexture border="4" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+				<info>System.Progressbar</info>
+			</control>
+			<control type="grouplist" id="9000">
+				<left>0</left>
+				<top>340</top>
+				<width>960</width>
+				<height>90</height>
+				<orientation>horizontal</orientation>
+				<align>center</align>
+				<itemgap>16</itemgap>
+				<control type="button" id="11">
+					<width>280</width>
+					<height>68</height>
+					<font>vesper_body_medium</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<focusedcolor>FFF2ECE2</focusedcolor>
+					<align>center</align>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<label></label>
+					<onclick></onclick>
+				</control>
+				<control type="button" id="10">
+					<width>280</width>
+					<height>68</height>
+					<font>vesper_body_medium</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<focusedcolor>FFF2ECE2</focusedcolor>
+					<align>center</align>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<label></label>
+					<onclick></onclick>
+				</control>
+				<control type="button" id="12">
+					<width>280</width>
+					<height>68</height>
+					<font>vesper_body_medium</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<focusedcolor>FFF2ECE2</focusedcolor>
+					<align>center</align>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<label></label>
+					<onclick></onclick>
+				</control>
+
+			</control>
+		</control>
+	</controls>
+</window>

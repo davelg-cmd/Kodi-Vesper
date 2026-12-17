@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Accent palette: graphite, warm white and one restrained accent -->
+	<variable name="AccentColor">
+		<value condition="String.IsEqual(Skin.String(vesper_accent),copper)">FFC47A4A</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),sage)">FF9FB07A</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),ice)">FF8FB6CC</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),lavender)">FFB3A3D9</value>
+		<value>FFE0A43A</value>
+	</variable>
+
+	<!-- Background dimming: low / medium / high -->
+	<variable name="BgOverlayColor">
+		<value condition="String.IsEqual(Skin.String(vesper_bgintensity),low)">77000000</value>
+		<value condition="String.IsEqual(Skin.String(vesper_bgintensity),high)">DD000000</value>
+		<value>AA000000</value>
+	</variable>
+
+	<!-- Title line: when content is focused show the item title, otherwise the page title -->
+	<variable name="FocusTitle">
+		<value condition="!ControlGroup(9000).HasFocus + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+	</variable>
+	<variable name="FocusMeta">
+		<value condition="!ControlGroup(9000).HasFocus + !String.IsEmpty(ListItem.Year)">$INFO[ListItem.Year]</value>
+	</variable>
+
+	<!-- Navigation rail rotation: standard or personal-first -->
+	<variable name="PageTitle">
+		<value condition="Window.IsActive(home)">$LOCALIZE[31100]</value>
+		<value condition="Window.IsActive(1100)">$LOCALIZE[31101]</value>
+		<value condition="Window.IsActive(1101)">$LOCALIZE[31102]</value>
+		<value condition="Window.IsActive(1102)">$LOCALIZE[31103]</value>
+		<value condition="Window.IsActive(1103)">$LOCALIZE[31105]</value>
+		<value condition="Window.IsActive(1104)">$LOCALIZE[31104]</value>
+		<value condition="Window.IsActive(1105)">$LOCALIZE[31106]</value>
+		<value condition="Window.IsActive(skinsettings)">$LOCALIZE[31106]</value>
+		<value condition="Window.IsActive(systeminfo)">$LOCALIZE[13000]</value>
+		<value condition="Window.IsActive(settings)">$LOCALIZE[10004]</value>
+		<value condition="Window.IsActive(videos)">$INFO[Container.FolderName]</value>
+		<value condition="Window.IsActive(programs)">$LOCALIZE[10001]</value>
+		<value condition="Window.IsActive(addonbrowser)">$LOCALIZE[24001]</value>
+		<value condition="Window.IsActive(filebrowser)">$LOCALIZE[10003]</value>
+		<value>$INFO[System.ScreenSaverActive]</value>
+	</variable>
+
+	<!-- Page subtitles shown in the settings/hub header -->
+	<variable name="PageSubtitle">
+		<value condition="Window.IsActive(home)">$LOCALIZE[31318]</value>
+		<value condition="Window.IsActive(1100)">$LOCALIZE[31140]</value>
+		<value condition="Window.IsActive(1101)">$LOCALIZE[31141]</value>
+		<value condition="Window.IsActive(1102)">$LOCALIZE[31142]</value>
+		<value condition="Window.IsActive(1103)">$LOCALIZE[31144]</value>
+		<value condition="Window.IsActive(1104)">$LOCALIZE[31143]</value>
+		<value condition="Window.IsActive(1105)">$LOCALIZE[31145]</value>
+		<value condition="Window.IsActive(skinsettings)">$LOCALIZE[31145]</value>
+	</variable>
+
+	<!-- Trakt status chip -->
+	<variable name="TraktStatusLabel">
+		<value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.SyncActions.IsAvailable))">$LOCALIZE[31174]</value>
+		<value>$LOCALIZE[31175]</value>
+	</variable>
+
+	<!-- Profile labels -->
+	<variable name="ProfileLabel">
+		<value condition="String.IsEqual(Skin.String(vesper_profile),ausgewogen)">$LOCALIZE[31184]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_profile),kino)">$LOCALIZE[31185]</value>
+		<value>$LOCALIZE[31183]</value>
+	</variable>
+	<variable name="AccentLabel">
+		<value condition="String.IsEqual(Skin.String(vesper_accent),copper)">$LOCALIZE[31188]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),sage)">$LOCALIZE[31189]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),ice)">$LOCALIZE[31190]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_accent),lavender)">$LOCALIZE[31191]</value>
+		<value>$LOCALIZE[31187]</value>
+	</variable>
+	<variable name="DensityLabel">
+		<value condition="String.IsEqual(Skin.String(vesper_density),compact)">$LOCALIZE[31193]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_density),wide)">$LOCALIZE[31195]</value>
+		<value>$LOCALIZE[31194]</value>
+	</variable>
+	<variable name="RegionLabel">
+		<value condition="String.IsEqual(Skin.String(vesper_region),AT)">$LOCALIZE[31200]</value>
+		<value condition="String.IsEqual(Skin.String(vesper_region),CH)">$LOCALIZE[31201]</value>
+		<value>$LOCALIZE[31199]</value>
+	</variable>
+	<variable name="Provider1Label">
+		<value condition="String.IsEqual(Skin.String(vesper_provider1_id),8)">Netflix</value>
+		<value condition="String.IsEqual(Skin.String(vesper_provider1_id),9)">Amazon Prime Video</value>
+		<value condition="String.IsEqual(Skin.String(vesper_provider1_id),337)">Disney Plus</value>
+		<value condition="String.IsEqual(Skin.String(vesper_provider1_id),350)">Apple TV+</value>
+		<value>$LOCALIZE[31197]</value>
+	</variable>
+	<variable name="Provider2Label">
+		<value condition="String.IsEqual(Skin.String(vesper_provider2_id),8)">Netflix</value>
+		<value condition="String.IsEqual(Skin.String(vesper_provider2_id),9)">Amazon Prime Video</value>
+		<value condition="String.IsEqual(Skin.String(vesper_provider2_id),337)">Disney Plus</value>
+		<value condition="String.IsEqual(Skin.String(vesper_provider2_id),350)">Apple TV+</value>
+		<value>$LOCALIZE[31197]</value>
+	</variable>
+
+	<!-- Page scroller for "Meine Liste": 1 = Fortsetzen, 2 = Verlauf, 3 = Entdecken -->
+	<variable name="MyListPage1">
+		<value condition="!String.IsEqual(Skin.String(vesper_mylist_page),2) + !String.IsEqual(Skin.String(vesper_mylist_page),3)">true</value>
+	</variable>
+	<variable name="MyListPage2">
+		<value condition="String.IsEqual(Skin.String(vesper_mylist_page),2)">true</value>
+	</variable>
+	<variable name="MyListPage3">
+		<value condition="String.IsEqual(Skin.String(vesper_mylist_page),3)">true</value>
+	</variable>
+</includes>

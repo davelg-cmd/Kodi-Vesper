@@ -1,0 +1,1241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include file="Variables.xml"/>
+	<include file="Includes_Settings.xml"/>
+	<include file="Includes_Rows.xml"/>
+
+	<!-- ============================================================ -->
+	<!--  VESPER core: expressions, rail, header, backdrop, rows       -->
+	<!-- ============================================================ -->
+	<expression name="vesper_anim">!Skin.HasSetting(vesper_noanim)</expression>
+	<expression name="vesper_trakt">!String.IsEmpty(Window(Home).Property(TMDbHelper.SyncActions.IsAvailable))</expression>
+	<expression name="vesper_nottrakt">String.IsEmpty(Window(Home).Property(TMDbHelper.SyncActions.IsAvailable))</expression>
+	<expression name="vesper_helper_on">System.AddonIsEnabled(plugin.video.themoviedb.helper)</expression>
+	<expression name="vesper_helper_off">!System.AddonIsEnabled(plugin.video.themoviedb.helper)</expression>
+	<expression name="vesper_leicht">String.IsEqual(Skin.String(vesper_profile),leicht) | String.IsEmpty(Skin.String(vesper_profile))</expression>
+	<expression name="vesper_offline">!System.InternetState</expression>
+
+	<!-- Focus frame used on cards and buttons: outer contour + inner accent line -->
+	<include name="FocusFrameOverlay">
+		<param name="border">24</param>
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="$PARAM[border]" colordiffuse="FFF2ECE2">focus/focus_frame.png</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<right>0</right>
+				<bottom>0</bottom>
+				<texture border="$PARAM[border]" colordiffuse="$VAR[AccentColor]">focus/focus_inner.png</texture>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Vertical navigation rail                                      -->
+	<!-- ============================================================ -->
+	<!-- Rail list. Collapsed: 104 px icon strip; with focus the background panel
+	     and labels expand over the background (the content column starts at 360,
+	     so nothing shifts or is covered). -->
+	<include name="VesperRail">
+		<param name="onright">51</param>
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>320</width>
+				<height>1080</height>
+				<texture colordiffuse="F5181A1E">colors/white.png</texture>
+				<visible>ControlGroup(9000).HasFocus</visible>
+				<animation effect="fade" start="0" end="100" time="160" condition="$EXP[vesper_anim]">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="160" condition="$EXP[vesper_anim]">Hidden</animation>
+			</control>
+			<control type="fixedlist" id="9000">
+				<left>0</left>
+				<top>170</top>
+				<width>320</width>
+				<height>720</height>
+				<orientation>vertical</orientation>
+				<movement>1</movement>
+				<onleft>noop</onleft>
+				<onright condition="!System.AddonIsEnabled(plugin.video.themoviedb.helper)">7710</onright>
+				<onright condition="System.AddonIsEnabled(plugin.video.themoviedb.helper)">$PARAM[onright]</onright>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<itemlayout width="320" height="100">
+					<control type="image">
+						<left>28</left>
+						<top>26</top>
+						<width>48</width>
+						<height>48</height>
+						<texture colordiffuse="FFA29C92">$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>104</left>
+						<top>25</top>
+						<width>204</width>
+						<height>50</height>
+						<font>vesper_nav</font>
+						<textcolor>FFF2ECE2</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+						<visible>ControlGroup(9000).HasFocus</visible>
+					</control>
+				</itemlayout>
+				<focusedlayout width="320" height="100">
+					<control type="image">
+						<left>0</left>
+						<top>18</top>
+						<width>12</width>
+						<height>64</height>
+						<texture colordiffuse="$VAR[AccentColor]">focus/focus_line.png</texture>
+					</control>
+					<control type="image">
+						<left>28</left>
+						<top>26</top>
+						<width>48</width>
+						<height>48</height>
+						<texture colordiffuse="$VAR[AccentColor]">$INFO[ListItem.Icon]</texture>
+					</control>
+					<control type="label">
+						<left>104</left>
+						<top>25</top>
+						<width>204</width>
+						<height>50</height>
+						<font>vesper_nav</font>
+						<textcolor>FFF2ECE2</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</focusedlayout>
+				<include condition="!Skin.HasSetting(vesper_menu_personal)">VesperRailStandardContent</include>
+				<include condition="Skin.HasSetting(vesper_menu_personal)">VesperRailPersonalContent</include>
+			</control>
+		</definition>
+	</include>
+
+	<include name="VesperRailStandardContent">
+		<definition>
+			<content>
+				<item>
+					<icon>icons/nav-home.png</icon>
+					<label>$LOCALIZE[31100]</label>
+					<onclick>ActivateWindow(home)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_start)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-movies.png</icon>
+					<label>$LOCALIZE[31101]</label>
+					<onclick>ActivateWindow(1100)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_filme)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-shows.png</icon>
+					<label>$LOCALIZE[31102]</label>
+					<onclick>ActivateWindow(1101)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_serien)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-providers.png</icon>
+					<label>$LOCALIZE[31103]</label>
+					<onclick>ActivateWindow(1102)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_anbieter)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-search.png</icon>
+					<label>$LOCALIZE[31104]</label>
+					<onclick>ActivateWindow(1104)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_suche)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-mylist.png</icon>
+					<label>$LOCALIZE[31105]</label>
+					<onclick>ActivateWindow(1103)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_mylist)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-settings.png</icon>
+					<label>$LOCALIZE[31106]</label>
+					<onclick>ActivateWindow(1105)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_settings)</visible>
+				</item>
+			</content>
+		</definition>
+	</include>
+
+	<include name="VesperRailPersonalContent">
+		<definition>
+			<content>
+				<item>
+					<icon>icons/nav-mylist.png</icon>
+					<label>$LOCALIZE[31105]</label>
+					<onclick>ActivateWindow(1103)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_mylist)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-search.png</icon>
+					<label>$LOCALIZE[31104]</label>
+					<onclick>ActivateWindow(1104)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_suche)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-home.png</icon>
+					<label>$LOCALIZE[31100]</label>
+					<onclick>ActivateWindow(home)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_start)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-movies.png</icon>
+					<label>$LOCALIZE[31101]</label>
+					<onclick>ActivateWindow(1100)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_filme)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-shows.png</icon>
+					<label>$LOCALIZE[31102]</label>
+					<onclick>ActivateWindow(1101)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_serien)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-providers.png</icon>
+					<label>$LOCALIZE[31103]</label>
+					<onclick>ActivateWindow(1102)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_anbieter)</visible>
+				</item>
+				<item>
+					<icon>icons/nav-settings.png</icon>
+					<label>$LOCALIZE[31106]</label>
+					<onclick>ActivateWindow(1105)</onclick>
+					<visible>!Skin.HasSetting(vesper_menu_hide_settings)</visible>
+				</item>
+			</content>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Backdrop                                                      -->
+	<!-- ============================================================ -->
+	<include name="VesperBackdrop">
+		<definition>
+			<control type="group">
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>1920</width>
+					<height>1080</height>
+					<texture>backgrounds/hero_default.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>1920</width>
+					<height>1080</height>
+					<texture background="true" fallback="backgrounds/fanart_default.png">$INFO[ListItem.Art(fanart)]</texture>
+					<visible>!$EXP[vesper_leicht] + !String.IsEmpty(ListItem.Art(fanart))</visible>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>1920</width>
+					<height>1080</height>
+					<texture>backgrounds/scrim_left.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>1920</width>
+					<height>1080</height>
+					<texture>backgrounds/scrim_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>1920</width>
+					<height>1080</height>
+					<texture colordiffuse="$VAR[BgOverlayColor]">colors/white.png</texture>
+					<visible>!String.IsEmpty(Skin.String(vesper_bgintensity))</visible>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Header: compact page title line + focused item title line    -->
+	<!-- ============================================================ -->
+	<include name="VesperHeader">
+		<definition>
+			<control type="group" id="7000">
+				<left>360</left>
+				<top>34</top>
+				<width>1484</width>
+				<height>86</height>
+				<control type="image">
+					<left>0</left>
+					<top>11</top>
+					<width>24</width>
+					<height>6</height>
+					<texture colordiffuse="$VAR[AccentColor]">focus/tick.png</texture>
+				</control>
+				<control type="label">
+					<left>36</left>
+					<top>0</top>
+					<width>700</width>
+					<height>30</height>
+					<font>vesper_small_medium</font>
+					<textcolor>FFA29C92</textcolor>
+					<label>$VAR[PageTitle]</label>
+				</control>
+				<control type="label">
+					<right>0</right>
+					<top>0</top>
+					<width>320</width>
+					<height>30</height>
+					<font>vesper_clock</font>
+					<textcolor>FFA29C92</textcolor>
+					<align>right</align>
+					<label>$INFO[System.Time]</label>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>30</top>
+					<width>1080</width>
+					<height>56</height>
+					<font>vesper_title</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<label>$VAR[FocusTitle]</label>
+					<scroll>false</scroll>
+					<visible>!ControlGroup(9000).HasFocus</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>34</top>
+					<width>1100</width>
+					<height>50</height>
+					<font>vesper_h1</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<label>$VAR[PageSubtitle]</label>
+					<visible>ControlGroup(9000).HasFocus</visible>
+				</control>
+				<control type="label">
+					<right>0</right>
+					<top>38</top>
+					<width>380</width>
+					<height>36</height>
+					<font>vesper_small</font>
+					<textcolor>FFA29C92</textcolor>
+					<align>right</align>
+					<label>$INFO[ListItem.Year][COLOR FFA29C92] · [/COLOR]$INFO[ListItem.Genre][COLOR FFA29C92] · ★ [/COLOR]$INFO[ListItem.Rating]</label>
+					<visible>!ControlGroup(9000).HasFocus + !String.IsEmpty(ListItem.Year)</visible>
+				</control>
+				<!-- Offline chip -->
+				<control type="group">
+					<right>0</right>
+					<top>0</top>
+					<width>320</width>
+					<height>30</height>
+					<visible>$EXP[vesper_offline]</visible>
+					<control type="image">
+						<right>0</right>
+						<top>2</top>
+						<width>26</width>
+						<height>26</height>
+						<texture colordiffuse="FFD96A55">icons/offline.png</texture>
+					</control>
+					<control type="label">
+						<right>34</right>
+						<top>0</top>
+						<width>260</width>
+						<height>30</height>
+						<font>vesper_small_medium</font>
+						<textcolor>FFD96A55</textcolor>
+						<align>right</align>
+						<label>$LOCALIZE[31260]</label>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Row: poster cards                                             -->
+	<!-- ============================================================ -->
+	<include name="VesperRowPoster">
+		<param name="id">51</param>
+		<param name="top">136</param>
+		<param name="list_top">168</param>
+		<param name="list_h">242</param>
+		<param name="key">trend_movies</param>
+		<param name="label">$LOCALIZE[31117]</param>
+		<param name="content">plugin://plugin.video.themoviedb.helper/</param>
+		<param name="card_w">124</param>
+		<param name="card_h">186</param>
+		<param name="title_h">48</param>
+		<param name="title_font">vesper_small</param>
+		<param name="header_font">vesper_small_medium</param>
+		<param name="limit">20</param>
+		<param name="onup">noop</param>
+		<param name="ondown">noop</param>
+		<definition>
+			<control type="image">
+				<left>360</left>
+				<top>$PARAM[top]</top>
+				<width>24</width>
+				<height>6</height>
+				<texture colordiffuse="$VAR[AccentColor]">focus/tick.png</texture>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$PARAM[label]</label>
+				<visible>String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$INFO[Skin.String(vesper_name_$PARAM[key])]</label>
+				<visible>!String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFA29C92</textcolor>
+				<label>$LOCALIZE[31262]</label>
+				<visible>Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FF6F6A61</textcolor>
+				<label>$LOCALIZE[31126]</label>
+				<visible>!Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
+			</control>
+			<control type="panel" id="$PARAM[id]">
+				<left>360</left>
+				<top>$PARAM[list_top]</top>
+				<width>1484</width>
+				<height>$PARAM[list_h]</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">280</scrolltime>
+				<onleft>9000</onleft>
+				<onright>noop</onright>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
+				<onfocus>Control.Move($PARAM[id],-$INFO[Container($PARAM[id]).Position])</onfocus>
+				<onfocus condition="!String.IsEmpty(Window(home).Property(vesper_rowpos_$PARAM[id]))">Control.Move($PARAM[id],$INFO[Window(home).Property(vesper_rowpos_$PARAM[id])])</onfocus>
+				<onunfocus>SetProperty(vesper_rowpos_$PARAM[id],$INFO[Container($PARAM[id]).Position],home)</onunfocus>
+				<itemlayout width="$PARAM[card_w]">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<texture border="24">frames/poster_frame.png</texture>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>$PARAM[card_h]</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[title_h]</height>
+							<font>$PARAM[title_font]</font>
+							<textcolor>FFA29C92</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Title]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="$PARAM[card_w]">
+					<control type="group">
+						<animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">Focus</animation>
+						<animation effect="zoom" start="104" end="100" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">UnFocus</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
+						<include content="FocusFrameOverlay">
+							<param name="border" value="24"/>
+						</include>
+						<control type="label">
+							<left>0</left>
+							<top>$PARAM[card_h]</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[title_h]</height>
+							<font>$PARAM[title_font]</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Title]</label>
+						</control>
+					</control>
+				</focusedlayout>
+				<content target="videos" limit="$PARAM[limit]" browse="auto">$PARAM[content]</content>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Row: landscape cards (progress, continue watching)            -->
+	<!-- ============================================================ -->
+	<include name="VesperRowLandscape">
+		<param name="id">51</param>
+		<param name="top">136</param>
+		<param name="list_top">168</param>
+		<param name="list_h">182</param>
+		<param name="key">continue_tv</param>
+		<param name="label">$LOCALIZE[31111]</param>
+		<param name="content">plugin://plugin.video.themoviedb.helper/</param>
+		<param name="card_w">224</param>
+		<param name="card_h">126</param>
+		<param name="title_h">48</param>
+		<param name="title_font">vesper_small</param>
+		<param name="header_font">vesper_small_medium</param>
+		<param name="limit">20</param>
+		<param name="onup">noop</param>
+		<param name="ondown">noop</param>
+		<definition>
+			<control type="image">
+				<left>360</left>
+				<top>$PARAM[top]</top>
+				<width>24</width>
+				<height>6</height>
+				<texture colordiffuse="$VAR[AccentColor]">focus/tick.png</texture>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$PARAM[label]</label>
+				<visible>String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$INFO[Skin.String(vesper_name_$PARAM[key])]</label>
+				<visible>!String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
+				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFA29C92</textcolor>
+				<label>$LOCALIZE[31262]</label>
+				<visible>Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FF6F6A61</textcolor>
+				<label>$LOCALIZE[31126]</label>
+				<visible>!Container($PARAM[id]).IsUpdating + Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
+			</control>
+			<control type="panel" id="$PARAM[id]">
+				<left>360</left>
+				<top>$PARAM[list_top]</top>
+				<width>1484</width>
+				<height>$PARAM[list_h]</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">280</scrolltime>
+				<onleft>9000</onleft>
+				<onright>noop</onright>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
+				<onfocus>Control.Move($PARAM[id],-$INFO[Container($PARAM[id]).Position])</onfocus>
+				<onfocus condition="!String.IsEmpty(Window(home).Property(vesper_rowpos_$PARAM[id]))">Control.Move($PARAM[id],$INFO[Window(home).Property(vesper_rowpos_$PARAM[id])])</onfocus>
+				<onunfocus>SetProperty(vesper_rowpos_$PARAM[id],$INFO[Container($PARAM[id]).Position],home)</onunfocus>
+				<itemlayout width="$PARAM[card_w]">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/landscape_light.png">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<texture border="24">frames/poster_frame.png</texture>
+						</control>
+						<control type="progress">
+							<left>8</left>
+							<top>$PARAM[card_h]-14</top>
+							<width>$PARAM[card_w]-16</width>
+							<height>5</height>
+							<texturebg></texturebg>
+							<midtexture border="2" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>$PARAM[card_h]</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[title_h]</height>
+							<font>$PARAM[title_font]</font>
+							<textcolor>FFA29C92</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Title]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="$PARAM[card_w]">
+					<control type="group">
+						<animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">Focus</animation>
+						<animation effect="zoom" start="104" end="100" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">UnFocus</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/landscape_light.png">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<include content="FocusFrameOverlay">
+							<param name="border" value="24"/>
+						</include>
+						<control type="progress">
+							<left>8</left>
+							<top>$PARAM[card_h]-14</top>
+							<width>$PARAM[card_w]-16</width>
+							<height>5</height>
+							<texturebg></texturebg>
+							<midtexture border="2" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>$PARAM[card_h]</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[title_h]</height>
+							<font>$PARAM[title_font]</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Title]</label>
+						</control>
+					</control>
+				</focusedlayout>
+				<content target="videos" limit="$PARAM[limit]" browse="auto">$PARAM[content]</content>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Helper missing / offline overlays                             -->
+	<!-- ============================================================ -->
+	<include name="HelperMissingCard">
+		<definition>
+			<control type="group" id="7700">
+				<left>360</left>
+				<top>136</top>
+				<width>1200</width>
+				<height>420</height>
+				<visible>$EXP[vesper_helper_off]</visible>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>1200</width>
+					<height>420</height>
+					<texture border="24">dialogs/dialog_bg.png</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>48</top>
+					<width>64</width>
+					<height>64</height>
+					<texture colordiffuse="FFA29C92">icons/info.png</texture>
+				</control>
+				<control type="label">
+					<left>128</left>
+					<top>44</top>
+					<width>1020</width>
+					<height>50</height>
+					<font>vesper_h1</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<label>$LOCALIZE[31132]</label>
+				</control>
+				<control type="label">
+					<left>128</left>
+					<top>100</top>
+					<width>1020</width>
+					<height>80</height>
+					<font>vesper_body</font>
+					<textcolor>FFA29C92</textcolor>
+					<wrapmultiline>true</wrapmultiline>
+					<label>$LOCALIZE[31133]</label>
+				</control>
+				<control type="grouplist" id="7710">
+					<left>128</left>
+					<top>220</top>
+					<width>1020</width>
+					<height>80</height>
+					<orientation>horizontal</orientation>
+					<itemgap>16</itemgap>
+					<control type="button" id="7711">
+						<width>280</width>
+						<height>68</height>
+						<font>vesper_body_medium</font>
+						<textcolor>FFF2ECE2</textcolor>
+						<focusedcolor>FFF2ECE2</focusedcolor>
+						<align>center</align>
+						<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+						<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+						<label>$LOCALIZE[31135]</label>
+						<onclick>InstallAddon(plugin.video.themoviedb.helper)</onclick>
+					</control>
+					<control type="button" id="7712">
+						<width>280</width>
+						<height>68</height>
+						<font>vesper_body_medium</font>
+						<textcolor>FFF2ECE2</textcolor>
+						<focusedcolor>FFF2ECE2</focusedcolor>
+						<align>center</align>
+						<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+						<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+						<label>$LOCALIZE[31134]</label>
+						<onclick>ActivateWindow(1105)</onclick>
+					</control>
+				</control>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Scrollbars                                                    -->
+	<!-- ============================================================ -->
+	<include name="VesperScrollbar">
+		<param name="id">531</param>
+		<param name="onleft">50</param>
+		<param name="onright">noop</param>
+		<definition>
+			<control type="scrollbar" id="$PARAM[id]">
+				<left>1848</left>
+				<top>160</top>
+				<width>20</width>
+				<bottom>72</bottom>
+				<orientation>vertical</orientation>
+				<texturesliderbackground>progress/scroll_bg.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="$VAR[AccentColor]">progress/scroll_bar.png</texturesliderbar>
+				<textureslidernib />
+				<textureslidernibfocus />
+				<onleft>$PARAM[onleft]</onleft>
+				<onright condition="!System.AddonIsEnabled(plugin.video.themoviedb.helper)">7710</onright>
+				<onright condition="System.AddonIsEnabled(plugin.video.themoviedb.helper)">$PARAM[onright]</onright>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  Dialog chrome helpers                                         -->
+	<!-- ============================================================ -->
+	<include name="DialogScrim">
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>1080</height>
+				<texture colordiffuse="B0000000">colors/white.png</texture>
+				<animation effect="fade" start="0" end="100" time="180" condition="$EXP[vesper_anim]">WindowOpen</animation>
+			</control>
+		</definition>
+	</include>
+
+	<include name="DialogPanelBg">
+		<param name="w">900</param>
+		<param name="h">600</param>
+		<definition>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>$PARAM[w]</width>
+				<height>$PARAM[h]</height>
+				<texture border="40">dialogs/dialog_bg.png</texture>
+			</control>
+		</definition>
+	</include>
+
+	<!-- ============================================================ -->
+	<!--  MyVideoNav views: list (50), poster wall (51), wide (55)      -->
+	<!-- ============================================================ -->
+	<include name="VesperViewList">
+		<definition>
+			<control type="list" id="50">
+				<left>360</left>
+				<top>150</top>
+				<right>84</right>
+				<bottom>64</bottom>
+				<onleft>9000</onleft>
+				<onright>noop</onright>
+				<onup>50</onup>
+				<ondown>50</ondown>
+				<pagecontrol>50600</pagecontrol>
+				<viewtype label="$LOCALIZE[31279]">list</viewtype>
+				<orientation>vertical</orientation>
+				<focusedlayout height="88">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>6</top>
+							<right>0</right>
+							<bottom>6</bottom>
+							<texture border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>16</top>
+							<width>10</width>
+							<height>56</height>
+							<texture colordiffuse="$VAR[AccentColor]">focus/focus_line.png</texture>
+						</control>
+						<control type="image">
+							<left>30</left>
+							<top>12</top>
+							<width>96</width>
+							<height>64</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+						</control>
+						<control type="label">
+							<left>150</left>
+							<top>10</top>
+							<width>1160</width>
+							<height>40</height>
+							<font>vesper_body_medium</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>150</left>
+							<top>48</top>
+							<width>1160</width>
+							<height>32</height>
+							<font>vesper_small</font>
+							<textcolor>FFA29C92</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+						<control type="progress">
+							<left>150</left>
+							<top>72</top>
+							<width>380</width>
+							<height>4</height>
+							<texturebg></texturebg>
+							<midtexture border="2" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+						</control>
+					</control>
+				</focusedlayout>
+				<itemlayout height="88">
+					<control type="group">
+						<control type="image">
+							<left>30</left>
+							<top>12</top>
+							<width>96</width>
+							<height>64</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+						</control>
+						<control type="label">
+							<left>150</left>
+							<top>10</top>
+							<width>1160</width>
+							<height>40</height>
+							<font>vesper_body</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>150</left>
+							<top>48</top>
+							<width>1160</width>
+							<height>32</height>
+							<font>vesper_small</font>
+							<textcolor>FFA29C92</textcolor>
+							<label>$INFO[ListItem.Label2]</label>
+						</control>
+						<control type="progress">
+							<left>150</left>
+							<top>72</top>
+							<width>380</width>
+							<height>4</height>
+							<texturebg></texturebg>
+							<midtexture border="2" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+							<info>ListItem.PercentPlayed</info>
+							<visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+						</control>
+					</control>
+				</itemlayout>
+			</control>
+			<control type="scrollbar" id="50600">
+				<left>1848</left>
+				<top>160</top>
+				<width>20</width>
+				<bottom>72</bottom>
+				<orientation>vertical</orientation>
+				<texturesliderbackground>progress/scroll_bg.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="$VAR[AccentColor]">progress/scroll_bar.png</texturesliderbar>
+				<textureslidernib />
+				<textureslidernibfocus />
+				<onleft>50</onleft>
+				<onright>noop</onright>
+			</control>
+		</definition>
+	</include>
+
+	<include name="VesperViewPoster">
+		<definition>
+			<control type="panel" id="51">
+				<left>360</left>
+				<top>150</top>
+				<right>84</right>
+				<bottom>64</bottom>
+				<onleft>9000</onleft>
+				<onright>noop</onright>
+				<onup>51</onup>
+				<ondown>51</ondown>
+				<viewtype label="$LOCALIZE[31280]">poster</viewtype>
+				<orientation>vertical</orientation>
+				<scrolltime tween="cubic" easing="out">280</scrolltime>
+				<pagecontrol>51600</pagecontrol>
+				<itemlayout width="186" height="330">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>170</width>
+							<height>255</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/poster.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>170</width>
+							<height>255</height>
+							<texture border="24">frames/poster_frame.png</texture>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>260</top>
+							<width>170</width>
+							<height>60</height>
+							<font>vesper_small</font>
+							<textcolor>FFA29C92</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="186" height="330">
+					<control type="group">
+						<animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">Focus</animation>
+						<animation effect="zoom" start="104" end="100" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">UnFocus</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>170</width>
+							<height>255</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/poster.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
+						<include content="FocusFrameOverlay">
+							<param name="border" value="24"/>
+						</include>
+						<control type="label">
+							<left>0</left>
+							<top>260</top>
+							<width>170</width>
+							<height>60</height>
+							<font>vesper_small</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+			<control type="scrollbar" id="51600">
+				<left>1848</left>
+				<top>160</top>
+				<width>20</width>
+				<bottom>72</bottom>
+				<orientation>vertical</orientation>
+				<texturesliderbackground>progress/scroll_bg.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="$VAR[AccentColor]">progress/scroll_bar.png</texturesliderbar>
+				<textureslidernib />
+				<textureslidernibfocus />
+				<onleft>51</onleft>
+				<onright>noop</onright>
+			</control>
+		</definition>
+	</include>
+
+	<include name="VesperViewWide">
+		<definition>
+			<control type="panel" id="55">
+				<left>360</left>
+				<top>150</top>
+				<right>84</right>
+				<bottom>64</bottom>
+				<onleft>9000</onleft>
+				<onright>noop</onright>
+				<onup>55</onup>
+				<ondown>55</ondown>
+				<viewtype label="$LOCALIZE[31281]">info</viewtype>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">280</scrolltime>
+				<itemlayout width="440" height="380">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>416</width>
+							<height>260</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>416</width>
+							<height>260</height>
+							<texture border="24">frames/poster_frame.png</texture>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>270</top>
+							<width>416</width>
+							<height>44</height>
+							<font>vesper_body_medium</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>314</top>
+							<width>416</width>
+							<height>34</height>
+							<font>vesper_small</font>
+							<textcolor>FFA29C92</textcolor>
+							<label>$INFO[ListItem.Year][COLOR FFA29C92] · [/COLOR]$INFO[ListItem.Genre]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="440" height="380">
+					<control type="group">
+						<animation effect="zoom" start="100" end="104" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">Focus</animation>
+						<animation effect="zoom" start="104" end="100" center="auto" time="140" tween="sine" easing="out" condition="$EXP[vesper_anim]">UnFocus</animation>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>416</width>
+							<height>260</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="placeholder/landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<include content="FocusFrameOverlay">
+							<param name="border" value="24"/>
+						</include>
+						<control type="label">
+							<left>0</left>
+							<top>270</top>
+							<width>416</width>
+							<height>44</height>
+							<font>vesper_body_medium</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>314</top>
+							<width>416</width>
+							<height>34</height>
+							<font>vesper_small</font>
+							<textcolor>FFA29C92</textcolor>
+							<label>$INFO[ListItem.Year][COLOR FFA29C92] · [/COLOR]$INFO[ListItem.Genre]</label>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
+<!-- ============================================================ -->
+	<!--  Row: provider tiles (TMDb watch_providers directory)          -->
+	<!-- ============================================================ -->
+	<include name="VesperRowProviders">
+		<param name="id">51</param>
+		<param name="top">136</param>
+		<param name="list_top">168</param>
+		<param name="list_h">182</param>
+		<param name="key">provider_dir</param>
+		<param name="label">$LOCALIZE[31164]</param>
+		<param name="content">plugin://plugin.video.themoviedb.helper/?info=watch_providers&amp;tmdb_type=movie</param>
+		<param name="card_w">224</param>
+		<param name="card_h">126</param>
+		<param name="title_h">48</param>
+		<param name="title_font">vesper_small</param>
+		<param name="header_font">vesper_small_medium</param>
+		<param name="limit">24</param>
+		<param name="onup">noop</param>
+		<param name="ondown">noop</param>
+		<definition>
+			<control type="image">
+				<left>360</left>
+				<top>$PARAM[top]</top>
+				<width>24</width>
+				<height>6</height>
+				<texture colordiffuse="$VAR[AccentColor]">focus/tick.png</texture>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$PARAM[label]</label>
+				<visible>String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
+			</control>
+			<control type="label">
+				<left>396</left>
+				<top>$PARAM[top]</top>
+				<width>1100</width>
+				<height>32</height>
+				<font>$PARAM[header_font]</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$INFO[Skin.String(vesper_name_$PARAM[key])]</label>
+				<visible>!String.IsEmpty(Skin.String(vesper_name_$PARAM[key]))</visible>
+			</control>
+			<control type="panel" id="$PARAM[id]">
+				<left>360</left>
+				<top>$PARAM[list_top]</top>
+				<width>1484</width>
+				<height>$PARAM[list_h]</height>
+				<orientation>horizontal</orientation>
+				<scrolltime tween="cubic" easing="out">280</scrolltime>
+				<onleft>9000</onleft>
+				<onright>noop</onright>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
+				<onfocus>Control.Move($PARAM[id],-$INFO[Container($PARAM[id]).Position])</onfocus>
+				<onfocus condition="!String.IsEmpty(Window(home).Property(vesper_rowpos_$PARAM[id]))">Control.Move($PARAM[id],$INFO[Window(home).Property(vesper_rowpos_$PARAM[id])])</onfocus>
+				<onunfocus>SetProperty(vesper_rowpos_$PARAM[id],$INFO[Container($PARAM[id]).Position],home)</onunfocus>
+				<itemlayout width="$PARAM[card_w]">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<texture border="24">buttons/btn_nofocus.png</texture>
+						</control>
+						<control type="image">
+							<left>$PARAM[card_w]/2-40</left>
+							<top>$PARAM[card_h]/2-24</top>
+							<width>80</width>
+							<height>48</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="icons/nav-providers.png">$INFO[ListItem.Thumb]</texture>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>$PARAM[card_h]</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[title_h]</height>
+							<font>$PARAM[title_font]</font>
+							<textcolor>FFA29C92</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="$PARAM[card_w]">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[card_h]</height>
+							<texture border="24">buttons/btn_nofocus.png</texture>
+						</control>
+						<include content="FocusFrameOverlay">
+							<param name="border" value="24"/>
+						</include>
+						<control type="image">
+							<left>$PARAM[card_w]/2-40</left>
+							<top>$PARAM[card_h]/2-24</top>
+							<width>80</width>
+							<height>48</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true" fallback="icons/nav-providers.png">$INFO[ListItem.Thumb]</texture>
+						</control>
+						<control type="label">
+							<left>0</left>
+							<top>$PARAM[card_h]</top>
+							<width>$PARAM[card_w]</width>
+							<height>$PARAM[title_h]</height>
+							<font>$PARAM[title_font]</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<wrapmultiline>true</wrapmultiline>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</focusedlayout>
+				<content target="videos" limit="$PARAM[limit]" browse="auto">$PARAM[content]</content>
+			</control>
+		</definition>
+	</include>
+</includes>
+

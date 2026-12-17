@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<zorder>4</zorder>
+	<controls>
+		<control type="group">
+			<visible>!Window.IsActive(startup)</visible>
+			<centerleft>50%</centerleft>
+			<top>56</top>
+
+			<width>640</width>
+			<height>84</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>640</width>
+				<height>84</height>
+				<texture border="24">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="image">
+				<left>24</left>
+				<top>22</top>
+				<width>40</width>
+				<height>40</height>
+				<texture colordiffuse="FFF2ECE2">icons/audio.png</texture>
+			</control>
+			<control type="progress" id="29999">
+				<left>84</left>
+				<top>36</top>
+				<width>460</width>
+				<height>12</height>
+				<info>Player.Volume</info>
+				<texturebg border="4">progress/bar_bg.png</texturebg>
+				<midtexture border="4" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+				<visible>false</visible>
+			</control>
+			<control type="progress">
+				<left>84</left>
+				<top>36</top>
+				<width>460</width>
+				<height>12</height>
+				<info>Player.Volume</info>
+				<texturebg border="4">progress/bar_bg.png</texturebg>
+				<midtexture border="4" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+			</control>
+			<control type="label">
+				<right>24</right>
+				<top>20</top>
+				<width>70</width>
+				<height>44</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<align>right</align>
+				<label>$INFO[Player.Volume]</label>
+			</control>
+		</control>
+	</controls>
+</window>

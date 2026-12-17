@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window id="1103">
+	<defaultcontrol>9000</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<onload condition="String.IsEmpty(Skin.String(vesper_mylist_page))">Skin.SetString(vesper_mylist_page,1)</onload>
+	<controls>
+		<include>VesperBackdrop</include>
+		<include content="VesperRail">
+			<param name="onright" value="51"/>
+		</include>
+		<include>VesperHeader</include>
+		<!-- tabs: Fortsetzen / Verlauf / Entdecken -->
+		<control type="grouplist" id="7800">
+			<left>360</left>
+			<top>126</top>
+			<width>1484</width>
+			<height>52</height>
+			<orientation>horizontal</orientation>
+			<itemgap>12</itemgap>
+			<control type="button" id="7801">
+				<width>220</width>
+				<height>46</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>center</align>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31111]</label>
+				<onclick>Skin.SetString(vesper_mylist_page,1)</onclick>
+			</control>
+			<control type="button" id="7802">
+				<width>220</width>
+				<height>46</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>center</align>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31112]</label>
+				<onclick>Skin.SetString(vesper_mylist_page,2)</onclick>
+			</control>
+			<control type="button" id="7803">
+				<width>220</width>
+				<height>46</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>center</align>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31115]</label>
+				<onclick>Skin.SetString(vesper_mylist_page,3)</onclick>
+			</control>
+		</control>
+		<include condition="String.IsEqual(Skin.String(vesper_profile),leicht) | String.IsEmpty(Skin.String(vesper_profile))">VesperDeck_mylist_leicht</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + String.IsEqual(Skin.String(vesper_density),compact)">VesperDeck_mylist_compact</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + !String.IsEqual(Skin.String(vesper_density),compact) + !String.IsEqual(Skin.String(vesper_density),wide)">VesperDeck_mylist_normal</include>
+		<include condition="!String.IsEqual(Skin.String(vesper_profile),leicht) + String.IsEqual(Skin.String(vesper_density),wide)">VesperDeck_mylist_wide</include>
+		<include>HelperMissingCard</include>
+		<control type="group" id="7810">
+			<left>360</left>
+			<top>196</top>
+			<width>1200</width>
+			<height>150</height>
+			<visible>$EXP[vesper_nottrakt] + System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1200</width>
+				<height>150</height>
+				<texture border="24">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>22</top>
+				<width>760</width>
+				<height>46</height>
+				<font>vesper_h2</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$LOCALIZE[31170]</label>
+			</control>
+			<control type="label">
+				<left>30</left>
+				<top>76</top>
+				<width>780</width>
+				<height>60</height>
+				<font>vesper_small</font>
+				<textcolor>FFA29C92</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$LOCALIZE[31172]</label>
+			</control>
+			<control type="button" id="7811">
+				<left>860</left>
+				<top>44</top>
+				<width>300</width>
+				<height>62</height>
+				<font>vesper_body_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>center</align>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31170]</label>
+				<onclick>Skin.SetBool(vesper_trakt_dismissed)</onclick>
+				<onclick>RunScript(plugin.video.themoviedb.helper,open_sync_provider_settings,addon_id=script.module.tmdbhelper.sync.trakt)</onclick>
+			</control>
+		</control>
+	</controls>
+</window>

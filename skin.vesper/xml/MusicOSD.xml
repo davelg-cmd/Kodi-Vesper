@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<controls>
+		<control type="button">
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<bottom>300</bottom>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<bottom>0</bottom>
+			<left>0</left>
+			<width>1920</width>
+			<height>260</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>260</height>
+				<texture>backgrounds/scrim_bottom.png</texture>
+			</control>
+			<control type="label">
+				<left>70</left>
+				<top>80</top>
+				<width>1200</width>
+				<height>50</height>
+				<font>vesper_title</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$INFO[MusicPlayer.Title]$INFO[MusicPlayer.Artist, – ]</label>
+			</control>
+			<control type="grouplist" id="201">
+				<left>70</left>
+				<top>160</top>
+				<width>900</width>
+				<height>80</height>
+				<orientation>horizontal</orientation>
+				<itemgap>10</itemgap>
+				<control type="button" id="600">
+					<width>72</width>
+					<height>72</height>
+					<onclick>PlayerControl(Previous)</onclick>
+				</control>
+				<control type="button" id="602">
+					<width>72</width>
+					<height>72</height>
+					<onclick>PlayerControl(Play)</onclick>
+				</control>
+				<control type="button" id="603">
+					<width>72</width>
+					<height>72</height>
+					<onclick>PlayerControl(Stop)</onclick>
+				</control>
+				<control type="button" id="605">
+					<width>72</width>
+					<height>72</height>
+					<onclick>PlayerControl(Next)</onclick>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

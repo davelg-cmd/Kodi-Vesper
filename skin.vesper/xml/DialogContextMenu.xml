@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>996</defaultcontrol>
+	<coordinates>
+		<left>0</left>
+		<top>0</top>
+	</coordinates>
+	<controls>
+		<control type="group">
+			<control type="image" id="999">
+				<left>0</left>
+				<top>0</top>
+				<width>520</width>
+				<height>640</height>
+				<texture border="40">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="grouplist" id="996">
+				<left>20</left>
+				<top>20</top>
+				<width>480</width>
+				<height max="600">auto</height>
+				<usecontrolcoords>true</usecontrolcoords>
+				<orientation>vertical</orientation>
+				<itemgap>6</itemgap>
+			</control>
+			<control type="button" id="1000">
+				<width>480</width>
+				<height>62</height>
+				<font>vesper_body</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<textoffsetx>24</textoffsetx>
+				<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+			</control>
+		</control>
+	</controls>
+</window>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<controls>
+		<control type="label" id="1">
+			<left>40</left>
+			<top>40</top>
+			<width>800</width>
+			<height>60</height>
+			<font>vesper_body</font>
+		</control>
+	</controls>
+</window>

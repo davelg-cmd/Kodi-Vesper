@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<zorder>3</zorder>
+	<controls>
+		<control type="group">
+			<right>40</right>
+			<top>40</top>
+			<width>640</width>
+			<height>130</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>640</width>
+				<height>130</height>
+				<texture border="24">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="image" id="400">
+				<left>20</left>
+				<top>25</top>
+				<width>80</width>
+				<height>80</height>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="fadelabel" id="401">
+				<left>120</left>
+				<top>24</top>
+				<width>500</width>
+				<height>38</height>
+				<font>vesper_body_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<scroll>false</scroll>
+			</control>
+			<control type="fadelabel" id="402">
+				<left>120</left>
+				<top>66</top>
+				<width>500</width>
+				<height>50</height>
+				<font>vesper_small</font>
+				<textcolor>FFA29C92</textcolor>
+				<scroll>false</scroll>
+			</control>
+		</control>
+	</controls>
+</window>

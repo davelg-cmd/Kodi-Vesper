@@ -1,0 +1,9 @@
+v1.0.0 (2026-12-17)
+- Erste Veröffentlichung: eigenständiger Skin für Kodi 21 Omega (xbmc.gui 5.17.0)
+- Design "digitales Programmkino": Graphit, warmes Weiß, Bernstein-Akzent, schmale Fokuslinie + Kontur
+- Navigationsleiste links (schmal, bei Fokus ausklappend), Startseite, Filme, Serien, Anbieter, Suche, Meine Liste, Einstellungen
+- Katalogreihen über TheMovieDb Helper 6.22.9 (Kino, Trend, Beliebt, Highlights, Laufende/Neu gestartete Serien, Anbieter, Suche)
+- Trakt-Onboarding (überspringbar, Später wird gemerkt) und persönliche Reihen über TMDb Helper Sync-Provider
+- Ebenen Einfach/Erweitert: Grafikprofile Leicht/Ausgewogen/Kino, Akzent, Dichte, Region, Anbieter, Animation, Hintergrundintensität, Presets, getrennte Resets, Menü/Reihen aus-/einblenden und umbenennen
+- Eigene SVG-Grafikquellen und reproduzierbarer Build (Texturen, Validierung, ZIP-Paket)
+- Übersetzungen: Deutsch (Standard) und Englisch

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<include>DialogScrim</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<top>110</top>
+			<width>1320</width>
+			<height>800</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1320</width>
+				<height>800</height>
+				<texture border="40">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="label" id="1">
+				<left>40</left>
+				<top>28</top>
+				<width>900</width>
+				<height>44</height>
+				<font>vesper_h2</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$LOCALIZE[31305]</label>
+			</control>
+			<control type="textbox" id="9">
+				<left>40</left>
+				<top>86</top>
+				<width>1240</width>
+				<height>240</height>
+				<font>vesper_body</font>
+				<textcolor>FFD9D3C8</textcolor>
+			</control>
+		</control>
+	</controls>
+</window>

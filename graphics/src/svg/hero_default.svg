@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#171A1F"/><stop offset="1" stop-color="#0B0C0E"/>
+</linearGradient>
+<linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#E0A43A" stop-opacity="0.22"/><stop offset="1" stop-color="#E0A43A" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#g)"/>
+<polygon points="140,1080 1500,0 1760,0 520,1080" fill="url(#beam)" opacity="0.55"/>
+<g stroke="#2A2E36" stroke-width="2" opacity="0.8">
+<path d="M0 120 H1920 M0 960 H1920"/>
+</g>
+<text x="140" y="560" font-family="Noto Sans" font-weight="600" font-size="150" letter-spacing="34" fill="#F2ECE2">VESPER</text>
+<rect x="146" y="612" width="300" height="7" rx="3.5" fill="#E0A43A"/>
+<text x="146" y="682" font-family="Noto Sans" font-size="40" letter-spacing="12" fill="#A29C92">DIGITALES PROGRAMMKINO</text>
+</svg>

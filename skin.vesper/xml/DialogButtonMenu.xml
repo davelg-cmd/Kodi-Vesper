@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>9000</defaultcontrol>
+	<include>DialogScrim</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+
+			<top>0</top>
+			<width>640</width>
+			<height>680</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>640</width>
+				<height>680</height>
+				<texture border="40">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="label">
+				<left>36</left>
+				<top>30</top>
+				<width>560</width>
+				<height>44</height>
+				<font>vesper_h2</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$LOCALIZE[13000]</label>
+			</control>
+			<control type="panel" id="9000">
+				<left>24</left>
+				<top>90</top>
+				<width>592</width>
+				<height>566</height>
+				<orientation>vertical</orientation>
+				<onup>9000</onup>
+				<ondown>9000</ondown>
+				<itemlayout width="592" height="62">
+					<control type="label">
+						<left>24</left>
+						<top>0</top>
+						<width>544</width>
+						<height>62</height>
+						<font>vesper_body</font>
+						<textcolor>FFF2ECE2</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</itemlayout>
+				<focusedlayout width="592" height="62">
+					<control type="image">
+						<left>0</left>
+						<top>2</top>
+						<width>592</width>
+						<height>58</height>
+						<texture border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
+					</control>
+					<control type="label">
+						<left>24</left>
+						<top>0</top>
+						<width>544</width>
+						<height>62</height>
+						<font>vesper_body_medium</font>
+						<textcolor>FFF2ECE2</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
+				</focusedlayout>
+				<content>
+				<item>
+					<label>$LOCALIZE[13012]</label>
+					<onclick>Quit()</onclick>
+					<visible>System.ShowExitButton</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[13016]</label>
+					<onclick>Powerdown()</onclick>
+					<visible>System.CanPowerDown</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[13011]</label>
+					<onclick>Suspend()</onclick>
+					<visible>System.CanSuspend</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[13010]</label>
+					<onclick>Hibernate()</onclick>
+					<visible>System.CanHibernate</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[13013]</label>
+					<onclick>Reset()</onclick>
+					<visible>System.CanReboot</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[13017]</label>
+					<onclick>InhibitIdleShutdown(true)</onclick>
+					<visible>System.HasShutdown + !System.IdleShutdownInhibited</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[13018]</label>
+					<onclick>InhibitIdleShutdown(false)</onclick>
+					<visible>System.HasShutdown + System.IdleShutdownInhibited</visible>
+				</item>
+				<item>
+					<label>$LOCALIZE[20126]</label>
+					<onclick>System.LogOff</onclick>
+					<visible>System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)</visible>
+				</item>
+				</content>
+			</control>
+		</control>
+	</controls>
+</window>

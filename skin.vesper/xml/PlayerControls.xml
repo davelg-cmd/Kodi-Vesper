@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">201</defaultcontrol>
+	<visible>Player.HasMedia + !Window.IsActive(FullscreenVideo) + !Window.IsActive(Visualisation)</visible>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<top>60</top>
+			<left>-560</left>
+			<width>1120</width>
+			<height>220</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1120</width>
+				<height>220</height>
+				<texture border="30">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="label">
+				<left>36</left>
+				<top>24</top>
+				<width>1040</width>
+				<height>44</height>
+				<font>vesper_h2</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$INFO[Player.Title]</label>
+			</control>
+			<control type="grouplist" id="201">
+				<left>36</left>
+				<top>96</top>
+				<width>1040</width>
+				<height>84</height>
+				<orientation>horizontal</orientation>
+				<itemgap>12</itemgap>
+				<control type="button" id="600">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Previous)</onclick>
+				</control>
+				<control type="button" id="602">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Play)</onclick>
+				</control>
+				<control type="button" id="603">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Stop)</onclick>
+				</control>
+				<control type="button" id="605">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Next)</onclick>
+				</control>
+			</control>
+			<control type="label">
+				<right>36</right>
+				<top>30</top>
+				<width>420</width>
+				<height>40</height>
+				<font>vesper_small</font>
+				<textcolor>FFA29C92</textcolor>
+				<align>right</align>
+				<label>$INFO[Player.Time]$INFO[Player.Duration, / ]</label>
+			</control>
+		</control>
+	</controls>
+</window>

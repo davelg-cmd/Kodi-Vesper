@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>8</defaultcontrol>
+	<controls>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>backgrounds/hero_default.png</texture>
+		</control>
+		<control type="mover" id="8">
+			<left>0</left>
+			<top>0</top>
+			<width>128</width>
+			<height>128</height>
+			<texturefocus colordiffuse="$VAR[AccentColor]">calibrate/cal_tl.png</texturefocus>
+			<texturenofocus>calibrate/cal_tl.png</texturenofocus>
+			<movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
+				<eventconfig type="up" />
+				<eventconfig type="down" />
+				<eventconfig type="left" />
+				<eventconfig type="right" />
+			</movingspeed>
+		</control>
+		<control type="mover" id="9">
+			<left>1680</left>
+			<top>840</top>
+			<width>128</width>
+			<height>128</height>
+			<texturefocus colordiffuse="$VAR[AccentColor]">calibrate/cal_br.png</texturefocus>
+			<texturenofocus>calibrate/cal_br.png</texturenofocus>
+			<movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
+				<eventconfig type="up" />
+				<eventconfig type="down" />
+				<eventconfig type="left" />
+				<eventconfig type="right" />
+			</movingspeed>
+		</control>
+		<control type="resize" id="11">
+			<left>0</left>
+			<top>390</top>
+			<width>500</width>
+			<height>500</height>
+			<texturefocus colordiffuse="$VAR[AccentColor]">calibrate/cal_ratio.png</texturefocus>
+			<texturenofocus>calibrate/cal_ratio.png</texturenofocus>
+			<movingspeed acceleration="140" maxvelocity="300" resettimeout="180" delta="1">
+				<eventconfig type="left" />
+				<eventconfig type="right" />
+			</movingspeed>
+		</control>
+		<control type="mover" id="10">
+			<left>700</left>
+			<top>760</top>
+			<width>380</width>
+			<height>90</height>
+			<texturefocus colordiffuse="$VAR[AccentColor]">calibrate/cal_sub.png</texturefocus>
+			<texturenofocus>calibrate/cal_sub.png</texturenofocus>
+			<movingspeed acceleration="180" maxvelocity="300" resettimeout="200" delta="1">
+				<eventconfig type="up" />
+				<eventconfig type="down" />
+			</movingspeed>
+		</control>
+		<control type="mover" id="12">
+			<left>0</left>
+			<top>900</top>
+			<width>100</width>
+			<height>100</height>
+			<texturefocus colordiffuse="$VAR[AccentColor]">calibrate/reset.png</texturefocus>
+			<texturenofocus>calibrate/reset.png</texturenofocus>
+		</control>
+		<control type="label">
+			<left>0</left>
+			<top>10</top>
+			<width>100%</width>
+			<align>center</align>
+			<label>$LOCALIZE[214]</label>
+			<font>vesper_h1</font>
+			<shadowcolor>FF000000</shadowcolor>
+		</control>
+		<control type="label" id="2">
+			<left>0</left>
+			<top>60</top>
+			<width>100%</width>
+			<align>center</align>
+			<font>vesper_small</font>
+			<shadowcolor>FF000000</shadowcolor>
+		</control>
+		<control type="label" id="3">
+			<left>0</left>
+			<top>110</top>
+			<width>100%</width>
+			<align>center</align>
+			<font>vesper_body</font>
+			<shadowcolor>FF000000</shadowcolor>
+		</control>
+		<control type="label" id="4">
+			<left>0</left>
+			<top>210</top>
+			<width>100%</width>
+			<align>center</align>
+			<font>vesper_h2</font>
+			<shadowcolor>FF000000</shadowcolor>
+		</control>
+	</controls>
+</window>

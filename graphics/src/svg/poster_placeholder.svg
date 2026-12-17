@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<rect width="500" height="750" fill="#15171B"/>
+<g stroke="#262A31" stroke-width="2">
+<path d="M0 60 H500 M0 690 H500"/>
+</g>
+<g fill="#22262D">
+<rect x="40" y="90" width="8" height="26" rx="2"/><rect x="452" y="90" width="8" height="26" rx="2"/>
+<rect x="40" y="634" width="8" height="26" rx="2"/><rect x="452" y="634" width="8" height="26" rx="2"/>
+</g>
+<rect x="160" y="290" width="180" height="130" rx="12" fill="none" stroke="#3C424C" stroke-width="6"/>
+<path d="M200 320 L296 355 L200 390 Z" fill="#3C424C"/>
+<rect x="40" y="700" width="90" height="6" rx="3" fill="#E0A43A" fill-opacity="0.7"/>
+<text x="40" y="678" font-family="Noto Sans" font-size="22" fill="#4A505A">VESPER</text>
+</svg>

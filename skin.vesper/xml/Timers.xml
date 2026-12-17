@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<timers>
+	<!-- VESPER uses no looping skin timers; this file exists so Kodi 21 (Omega)
+	     finds a valid timers root. Optional OSD auto-close timers can be added here. -->
+</timers>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window id="1104">
+	<defaultcontrol>9000</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<controls>
+		<include>VesperBackdrop</include>
+		<include content="VesperRail">
+			<param name="onright" value="9101"/>
+		</include>
+		<include>VesperHeader</include>
+		<control type="grouplist" id="9100">
+			<left>360</left>
+			<top>204</top>
+			<width>1484</width>
+			<height>760</height>
+			<orientation>vertical</orientation>
+			<itemgap>18</itemgap>
+			<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+			<control type="button" id="9101">
+				<width>1180</width>
+				<height>130</height>
+				<font>vesper_h1</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>left</align>
+				<textoffsetx>110</textoffsetx>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31150]</label>
+				<onclick>ActivateWindow(videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=movie",return)</onclick>
+			</control>
+			<control type="button" id="9102">
+				<width>1180</width>
+				<height>130</height>
+				<font>vesper_h1</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>left</align>
+				<textoffsetx>110</textoffsetx>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31151]</label>
+				<onclick>ActivateWindow(videos,"plugin://plugin.video.themoviedb.helper/?info=search&amp;tmdb_type=tv",return)</onclick>
+			</control>
+			<control type="button" id="9103">
+				<width>1180</width>
+				<height>130</height>
+				<font>vesper_h1</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>left</align>
+				<textoffsetx>110</textoffsetx>
+				<texturefocus border="24" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="24">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31152]</label>
+				<onclick>ActivateWindow(videos,"plugin://plugin.video.themoviedb.helper/?info=dir_multisearch",return)</onclick>
+			</control>
+		</control>
+		<control type="label">
+			<left>360</left>
+			<top>152</top>
+			<width>1180</width>
+			<height>40</height>
+			<font>vesper_small</font>
+			<textcolor>FFA29C92</textcolor>
+			<label>$LOCALIZE[31153]</label>
+			<visible>System.AddonIsEnabled(plugin.video.themoviedb.helper)</visible>
+		</control>
+		<include>HelperMissingCard</include>
+	</controls>
+</window>

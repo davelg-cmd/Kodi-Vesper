@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.vesper" version="1.0.0" name="VESPER" provider-name="VESPER Project">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0"/>
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml"/>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>GPL-2.0-or-later (Code), CC-BY-SA-4.0 (eigene Grafiken)</license>
+		<source>https://github.com/jurialmunkey/plugin.video.themoviedb.helper</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+		<summary lang="de_DE">VESPER – digitales Programmkino für Kodi 21 Omega</summary>
+		<summary lang="en_GB">VESPER – digital film-house skin for Kodi 21 Omega</summary>
+		<description lang="de_DE">Eigenständiger, fernsehoptimierter Skin für Kodi 21 Omega (xbmc.gui 5.17.0). Graphit, warmes Weiß und ein zurückhaltender Bernstein-Akzent; schmale Fokuslinie mit klarer Kontur, flache Navigationsleiste und kompakte Titelzeile. Katalogreihen über TheMovieDb Helper (optional), persönliche Reihen über Trakt (optional). Ohne Erweiterungen voll bedienbar.</description>
+		<description lang="en_GB">Standalone, TV-first skin for Kodi 21 Omega (xbmc.gui 5.17.0). Graphite, warm white and a restrained amber accent; thin focus line with a clear contour, flat navigation rail and compact title bar. Catalogue rows via TheMovieDb Helper (optional), personal rows via Trakt (optional). Fully usable without either add-on.</description>
+	</extension>
+</addon>

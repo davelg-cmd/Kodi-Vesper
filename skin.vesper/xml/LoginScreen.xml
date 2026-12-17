@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<controls>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>backgrounds/splash.png</texture>
+		</control>
+		<control type="panel" id="50">
+			<left>660</left>
+			<top>300</top>
+			<width>600</width>
+			<height>420</height>
+			<orientation>vertical</orientation>
+			<itemlayout width="600" height="100">
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<width>80</width>
+					<height>80</height>
+					<aspectratio>keep</aspectratio>
+					<texture fallback="placeholder/avatar.png">$INFO[ListItem.Thumb]</texture>
+				</control>
+				<control type="label">
+					<left>110</left>
+					<top>0</top>
+					<width>480</width>
+					<height>100</height>
+					<font>vesper_h2</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</itemlayout>
+			<focusedlayout width="600" height="100">
+				<control type="image">
+					<left>0</left>
+					<top>4</top>
+					<width>600</width>
+					<height>92</height>
+					<texture border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
+				</control>
+				<control type="image">
+					<left>10</left>
+					<top>10</top>
+					<width>80</width>
+					<height>80</height>
+					<aspectratio>keep</aspectratio>
+					<texture fallback="placeholder/avatar.png">$INFO[ListItem.Thumb]</texture>
+				</control>
+				<control type="label">
+					<left>110</left>
+					<top>0</top>
+					<width>480</width>
+					<height>100</height>
+					<font>vesper_h2</font>
+					<textcolor>FFF2ECE2</textcolor>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Label]</label>
+				</control>
+			</focusedlayout>
+		</control>
+	</controls>
+</window>

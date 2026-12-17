@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">602</defaultcontrol>
+	<controls>
+		<control type="button">
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<bottom>300</bottom>
+			<texturefocus />
+			<texturenofocus />
+			<onclick>Action(close)</onclick>
+		</control>
+		<control type="group">
+			<bottom>0</bottom>
+			<left>0</left>
+			<width>1920</width>
+			<height>300</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1920</width>
+				<height>300</height>
+				<texture>backgrounds/scrim_bottom.png</texture>
+			</control>
+			<control type="label">
+				<left>70</left>
+				<top>60</top>
+				<width>1200</width>
+				<height>54</height>
+				<font>vesper_title</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<label>$INFO[VideoPlayer.TVShowTitle]$INFO[Player.Title, – ]$INFO[VideoPlayer.Year]</label>
+			</control>
+			<control type="label">
+				<left>70</left>
+				<top>116</top>
+				<width>1200</width>
+				<height>38</height>
+				<font>vesper_small</font>
+				<textcolor>FFA29C92</textcolor>
+				<label>$INFO[VideoPlayer.Season]$INFO[VideoPlayer.Episode, · ]$INFO[Player.Time, · ]</label>
+			</control>
+			<control type="grouplist" id="201">
+				<left>70</left>
+				<top>190</top>
+				<width>1780</width>
+				<height>84</height>
+				<orientation>horizontal</orientation>
+				<itemgap>10</itemgap>
+				<onup>noop</onup>
+				<ondown>noop</ondown>
+				<control type="button" id="601">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Rewind)</onclick>
+				</control>
+				<control type="button" id="602">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Play)</onclick>
+				</control>
+				<control type="button" id="603">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Stop)</onclick>
+				</control>
+				<control type="button" id="606">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(Forward)</onclick>
+				</control>
+				<control type="button" id="610">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>Dialog.Close(VideoOSD)</onclick>
+					<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+				</control>
+				<control type="button" id="611">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>Dialog.Close(VideoOSD)</onclick>
+					<onclick>ActivateWindow(osdaudiosettings)</onclick>
+				</control>
+				<control type="button" id="612">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>PlayerControl(ShowVideoMenu)</onclick>
+				</control>
+				<control type="button" id="613">
+					<width>76</width>
+					<height>76</height>
+					<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+					<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+					<onclick>Dialog.Close(VideoOSD)</onclick>
+					<onclick>ActivateWindow(videobookmarks)</onclick>
+				</control>
+			</control>
+			<control type="label">
+				<left>70</left>
+				<top>196</top>
+				<width>900</width>
+				<height>40</height>
+				<font>vesper_small</font>
+				<textcolor>FFA29C92</textcolor>
+				<label>$LOCALIZE[31300]: $INFO[Player.SubtitlesLanguage]  $LOCALIZE[31301]: $INFO[Player.AudioLanguage]</label>
+				<visible>false</visible>
+			</control>
+		</control>
+	</controls>
+</window>

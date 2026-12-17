@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<radialGradient id="r" cx="0.5" cy="0.5" r="0.7">
+<stop offset="0" stop-color="#1A1D22"/><stop offset="1" stop-color="#0B0C0E"/>
+</radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#r)"/>
+<rect x="940" y="360" width="4" height="360" fill="#E0A43A" fill-opacity="0.0"/>
+<text x="960" y="560" text-anchor="middle" font-family="Noto Sans" font-weight="600" font-size="160" letter-spacing="44" fill="#F2ECE2">VESPER</text>
+<rect x="880" y="612" width="160" height="6" rx="3" fill="#E0A43A"/>
+</svg>

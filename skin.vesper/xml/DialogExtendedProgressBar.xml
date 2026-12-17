@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<zorder>3</zorder>
+	<controls>
+		<control type="group">
+			<right>20</right>
+			<top>0</top>
+			<width>620</width>
+			<height>96</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>620</width>
+				<height>96</height>
+				<texture border="24">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="image">
+				<left>16</left>
+				<top>18</top>
+				<width>44</width>
+				<height>44</height>
+				<texture colordiffuse="$VAR[AccentColor]">icons/spinner.png</texture>
+				<animation effect="rotate" center="auto" start="0" end="360" time="1200" loop="true" condition="!Skin.HasSetting(vesper_noanim)">Conditional</animation>
+			</control>
+			<control type="label" id="30">
+				<left>76</left>
+				<top>12</top>
+				<width>420</width>
+				<height>40</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+			</control>
+			<control type="progress" id="32">
+				<left>76</left>
+				<top>58</top>
+				<width>400</width>
+				<height>10</height>
+				<texturebg border="3">progress/bar_bg.png</texturebg>
+				<midtexture border="3" colordiffuse="$VAR[AccentColor]">progress/bar_fill.png</midtexture>
+			</control>
+			<control type="label" id="31">
+				<right>20</right>
+				<top>58</top>
+				<width>180</width>
+				<height>30</height>
+				<font>vesper_small</font>
+				<textcolor>FFA29C92</textcolor>
+				<align>right</align>
+			</control>
+		</control>
+	</controls>
+</window>

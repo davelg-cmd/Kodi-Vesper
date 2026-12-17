@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol>3</defaultcontrol>
+	<include>DialogScrim</include>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<top>90</top>
+			<width>1420</width>
+			<height>760</height>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>1420</width>
+				<height>760</height>
+				<texture border="40">dialogs/dialog_bg.png</texture>
+			</control>
+			<control type="label" id="1">
+				<left>40</left>
+				<top>30</top>
+				<width>900</width>
+				<height>44</height>
+				<font>vesper_h2</font>
+				<textcolor>FFF2ECE2</textcolor>
+			</control>
+			<control type="label" id="2">
+				<right>40</right>
+				<top>36</top>
+				<width>300</width>
+				<height>34</height>
+				<font>vesper_small</font>
+				<textcolor>FFA29C92</textcolor>
+				<align>right</align>
+			</control>
+			<control type="list" id="3">
+				<left>40</left>
+				<top>110</top>
+				<width>1340</width>
+				<height>560</height>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<onup>3</onup>
+				<ondown>3</ondown>
+				<pagecontrol>50600</pagecontrol>
+				<orientation>vertical</orientation>
+				<itemlayout height="64">
+					<control type="group">
+						<control type="label">
+							<left>24</left>
+							<top>10</top>
+							<width>1180</width>
+							<height>38</height>
+							<font>vesper_body</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout height="64">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>2</top>
+							<right>0</right>
+							<bottom>2</bottom>
+							<texture border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
+						</control>
+						<control type="label">
+							<left>24</left>
+							<top>10</top>
+							<width>1180</width>
+							<height>38</height>
+							<font>vesper_body_medium</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</focusedlayout>
+			</control>
+
+			<control type="list" id="6">
+				<left>40</left>
+				<top>110</top>
+				<width>1340</width>
+				<height>520</height>
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<onup>6</onup>
+				<ondown>6</ondown>
+				<pagecontrol>50600</pagecontrol>
+				<orientation>vertical</orientation>
+				<itemlayout height="76">
+					<control type="group">
+							<control type="image">
+								<left>20</left>
+								<top>8</top>
+								<width>56</width>
+								<height>56</height>
+								<aspectratio>keep</aspectratio>
+								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+							</control>
+						<control type="label">
+							<left>90</left>
+							<top>10</top>
+							<width>1180</width>
+							<height>38</height>
+							<font>vesper_body</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+							<control type="label">
+								<left>90</left>
+								<top>44</top>
+								<width>900</width>
+								<height>32</height>
+								<font>vesper_small</font>
+								<textcolor>FFA29C92</textcolor>
+								<label>$INFO[ListItem.Label2]</label>
+							</control>
+					</control>
+				</itemlayout>
+				<focusedlayout height="76">
+					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>2</top>
+							<right>0</right>
+							<bottom>2</bottom>
+							<texture border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
+						</control>
+							<control type="image">
+								<left>20</left>
+								<top>8</top>
+								<width>56</width>
+								<height>56</height>
+								<aspectratio>keep</aspectratio>
+								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+							</control>
+						<control type="label">
+							<left>90</left>
+							<top>10</top>
+							<width>1180</width>
+							<height>38</height>
+							<font>vesper_body_medium</font>
+							<textcolor>FFF2ECE2</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+							<control type="label">
+								<left>90</left>
+								<top>44</top>
+								<width>900</width>
+								<height>32</height>
+								<font>vesper_small</font>
+								<textcolor>FFA29C92</textcolor>
+								<label>$INFO[ListItem.Label2]</label>
+							</control>
+					</control>
+				</focusedlayout>
+			</control>
+
+			<control type="button" id="5">
+				<right>40</right>
+				<top>640</top>
+				<width>300</width>
+				<height>64</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>center</align>
+				<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+			</control>
+			<control type="button" id="8">
+				<right>360</right>
+				<top>640</top>
+				<width>300</width>
+				<height>64</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>center</align>
+				<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+			</control>
+			<control type="button" id="7">
+				<left>40</left>
+				<top>640</top>
+				<width>300</width>
+				<height>64</height>
+				<font>vesper_small_medium</font>
+				<textcolor>FFF2ECE2</textcolor>
+				<focusedcolor>FFF2ECE2</focusedcolor>
+				<align>center</align>
+				<texturefocus border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texturefocus>
+				<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
+				<label>$LOCALIZE[31250]</label>
+			</control>
+			<control type="scrollbar" id="50600">
+				<right>20</right>
+				<top>120</top>
+				<width>14</width>
+				<bottom>110</bottom>
+				<orientation>vertical</orientation>
+				<texturesliderbackground>progress/scroll_bg.png</texturesliderbackground>
+				<texturesliderbar colordiffuse="$VAR[AccentColor]">progress/scroll_bar.png</texturesliderbar>
+				<textureslidernib />
+				<textureslidernibfocus />
+				<onleft>3</onleft>
+				<onright>noop</onright>
+			</control>
+		</control>
+	</controls>
+</window>
