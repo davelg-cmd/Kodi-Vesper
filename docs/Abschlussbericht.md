@@ -4,7 +4,7 @@ Stand: 2026-12-17 · Add-on-ID `skin.vesper` · Version 2.0.0 · xbmc.gui 5.17.0
 Übergabeartefakt: `dist/skin.vesper-2.0.0.zip` (genau ein Ordner `skin.vesper/` auf ZIP-Root,
 175 Einträge, keine Quellen/Werkzeuge im ZIP).
 Branch: `task/vesper-skin-2` (von `task/vesper-skin-1`), `main` aktualisiert; Repository
-`github.com/davelg-cmd/Kodi-Vesper`.
+`github.com/davelg-cmd/Kodi-Vesper`; Commit der 2.0.0-Änderungen: `d6600b2`.
 
 ## Ergebnis in drei Kategorien
 
