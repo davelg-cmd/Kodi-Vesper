@@ -975,8 +975,8 @@ msgid "Playback in details"
 msgstr "Playback in details"
 
 msgctxt "#31386"
-msgid "Futuristic (Neon)"
-msgstr "Futuristic (Neon)"
+msgid "Lumen (Futuristic)"
+msgstr "Lumen (Futuristic)"
 
 msgctxt "#31387"
 msgid "Graphite (Classic)"
