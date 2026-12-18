@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<addons>
+  <addon id="repository.vesper" name="VESPER Add-on Repository" version="1.0.0" provider-name="VESPER Project">
+    <requires>
+      <import addon="xbmc.addon" version="2.0.0" />
+    </requires>
+    <extension point="xbmc.addon.repository" name="VESPER Add-on Repository">
+      <dir>
+        <info compressed="false">https://raw.githubusercontent.com/davelg-cmd/Kodi-Vesper/task/vesper-3.0/repository/addons.xml</info>
+        <checksum>https://raw.githubusercontent.com/davelg-cmd/Kodi-Vesper/task/vesper-3.0/repository/addons.xml.md5</checksum>
+        <datadir zip="true">https://raw.githubusercontent.com/davelg-cmd/Kodi-Vesper/task/vesper-3.0/repository/</datadir>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="de_DE">Offizielle Erweiterungsquelle für den VESPER-Kodi-Skin</summary>
+      <description lang="de_DE">Stellt VESPER-Skin-Updates direkt über den Kodi-Erweiterungsmanager bereit.</description>
+      <summary lang="en_GB">Official add-on source for the VESPER Kodi skin</summary>
+      <description lang="en_GB">Provides VESPER skin updates through Kodi's add-on manager.</description>
+      <platform>all</platform>
+      <license>GPL-2.0-or-later</license>
+      <assets>
+        <icon>resources/icon.png</icon>
+        <fanart>resources/fanart.jpg</fanart>
+      </assets>
+    </extension>
+  </addon>
+  <addon id="skin.vesper" version="2.0.1" name="VESPER" provider-name="VESPER Project">
+    <requires>
+      <import addon="xbmc.gui" version="5.17.0" />
+    </requires>
+    <extension point="xbmc.gui.skin" debugging="false">
+      <res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <platform>all</platform>
+      <license>GPL-2.0-or-later (Code), CC-BY-SA-4.0 (eigene Grafiken)</license>
+      <source>https://github.com/davelg-cmd/Kodi-Vesper</source>
+      <assets>
+        <icon>resources/icon.png</icon>
+        <fanart>resources/fanart.jpg</fanart>
+      </assets>
+      <summary lang="de_DE">VESPER – Lumen Cinema Interface mit ausfahrender Navigation und umfassender Anpassung</summary>
+      <summary lang="en_GB">VESPER – Lumen-Kinoberfläche mit ausfahrbarer Navigation und umfangreichen Anpassungsmöglichkeiten</summary>
+      <description lang="de_DE">Eigenständiger Kodi-21-Omega-Skin mit Bedienkonzept für Android TV (Fernbedienung) sowie Tablets und Smartphones (Touch) (xbmc.gui 5.17.0). Netflix-nahes Standardlayout mit großem Hero-Bereich, Titel, Meta-Zeile und klaren Aktionen sowie horizontalen Querformat-Reihen. Lumen-Design mit Farbstilen (Lumen/Graphit), frei wählbaren Akzenten (Lumen, Violett, Magenta, Azurblau, Bernstein, Kupfer, Salbei, Eisblau, Lavendel), fokussicherer Kontur und Leuchtkanten. Detailseite mit großem Hintergrundbild und Aktionen. Layout-Presets (Netflix, Kino, Kompakt, Nur Poster, Hero + Poster), Kartenformat, Dichte, Reihenanzahl, Menü/Reihen ein-/ausblenden, umbenennen und sortieren, Quellen pro Reihe, Hintergrundintensität und Animation. Katalogreihen über TheMovieDb Helper (optional), persönliche Reihen über Trakt (optional). Ohne Erweiterungen voll bedienbar.</description>
+      <description lang="en_GB">Eigenständiger Skin für Kodi 21 Omega mit Bedienung per Fernbedienung auf Android TV sowie per Touch auf Tablets und Smartphones (xbmc.gui 5.17.0). Netflix-ähnliche Startansicht mit großem Titelbildbereich und horizontalen Film- und Serienbereichen. Lumen-Design mit den Farbstilen Lumen und Graphit sowie frei wählbaren Akzentfarben. Detailseiten mit Hintergrundbildern und Aktionen. Umfangreiche Anpassung von Anordnungsvorlagen, Kartenformat, Abständen, Bereichsanzahl, Menü, Quellen, Hintergrund und Animationen. Katalogbereiche über TMDb Helper (optional), persönliche Bereiche über Trakt (optional). Auch ohne diese Erweiterungen nutzbar.</description>
+    </extension>
+  </addon>
+</addons>
