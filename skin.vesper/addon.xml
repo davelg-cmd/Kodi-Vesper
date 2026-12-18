@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.vesper" version="2.0.0" name="VESPER" provider-name="VESPER Project">
+<addon id="skin.vesper" version="2.0.1" name="VESPER" provider-name="VESPER Project">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
