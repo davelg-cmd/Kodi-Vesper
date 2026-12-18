@@ -1,0 +1,3 @@
+VESPER Repository 1.0.0
+- Erste öffentliche Kodi-Erweiterungsquelle für VESPER.
+- Automatische Bereitstellung veröffentlichter Skin-Versionen.
