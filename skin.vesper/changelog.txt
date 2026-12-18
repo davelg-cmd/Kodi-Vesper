@@ -1,3 +1,14 @@
+VESPER 3.0 preview – Lumen interface
+- Eigene Navigations-Icons fuer Start, Filme, Serien, Anbieter, Suche, Merkliste und Einstellungen
+- Neue ausfahrende Lumen-Rail mit VESPER-Wortmarke, kompakter Bildmarke und eigener Panel-Kante
+- Neue Lumen-Farbwelt auch fuer Seitenflaechen, Typografie, Standard-Hintergrund und Fokusakzente
+- Interne Einstellungswerte bleiben fuer bestehende Nutzerprofile kompatibel
+
+VESPER 3.0 preview (unreleased)
+- Neue visuelle Identitaet „Lumen“ begonnen: eigenstaendige VESPER-Bildmarke, Wortmarke, Splash- und Hero-Grafik (SVG-Quellen)
+- Neue Grundfarbwelt aus Obsidian, Lumen-Gruen und Spektralviolett; vorhandene Accent-Setting-Keys bleiben fuer Update-Kompatibilitaet erhalten
+- Kein Versionssprung auf 3.0.0 vor vollstaendiger UI-Umsetzung und Kodi-Live-Abnahme
+
 v2.0.0 (2026-12-17)
 - Netflix-nahes Standardlayout: grosszuegiger Hero-Bereich (Titelbild/Hintergrund, Titel, Metazeile, Plot, klare Aktions-Chips), darunter horizontale Reihen mit Querformat-Karten (16:9) als Standard; ruhige Reihenfuehrung, Fokuswiederherstellung und Menuepunkte bleiben erhalten
 - Detailseite mit grossflaechigem Hintergrundbild, Titel, Metazeile, Aktionen (Abspielen/Fortsetzen/Trailer/Staffeln/Bewerten/Aktualisieren) und Plot

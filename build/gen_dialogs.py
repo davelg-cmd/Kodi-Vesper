@@ -11,7 +11,7 @@ BODY = "$VAR[ColorBody]"
 ACC = 'colordiffuse="$VAR[AccentColor]"'
 
 
-def btn(i, label="", w=260, h=64, onclick="", cond_suffix="", extra=""):
+def btn(i, label="", w=260, h=72, onclick="", cond_suffix="", extra=""):
     return f'''\t\t\t\t<control type="button" id="{i}">
 \t\t\t\t\t<width>{w}</width>
 \t\t\t\t\t<height>{h}</height>
@@ -193,10 +193,19 @@ def select_list(lid, detailed):
 \t\t\t\t\t\t\t\t<width>56</width>
 \t\t\t\t\t\t\t\t<height>56</height>
 \t\t\t\t\t\t\t\t<aspectratio>keep</aspectratio>
-\t\t\t\t\t\t\t\t<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+\t\t\t\t\t\t\t\t<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
 \t\t\t\t\t\t\t</control>''' if detailed else ""
-    left = 90 if detailed else 24
-    h = 76 if detailed else 64
+    posterblock = "" if detailed else """
+\t\t\t\t\t\t\t<control type="image">
+\t\t\t\t\t\t\t\t<left>12</left>
+\t\t\t\t\t\t\t\t<top>9</top>
+\t\t\t\t\t\t\t\t<width>40</width>
+\t\t\t\t\t\t\t\t<height>58</height>
+\t\t\t\t\t\t\t\t<aspectratio>keep</aspectratio>
+\t\t\t\t\t\t\t\t<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+\t\t\t\t\t\t\t</control>"""
+    left = 90 if detailed else 68
+    h = 76
     return f'''\t\t\t<control type="list" id="{lid}">
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>110</top>
@@ -209,7 +218,7 @@ def select_list(lid, detailed):
 \t\t\t\t<pagecontrol>50600</pagecontrol>
 \t\t\t\t<orientation>vertical</orientation>
 \t\t\t\t<itemlayout height="{h}">
-\t\t\t\t\t<control type="group">{iconblock}
+\t\t\t\t\t<control type="group">{iconblock}{posterblock}
 \t\t\t\t\t\t<control type="label">
 \t\t\t\t\t\t\t<left>{left}</left>
 \t\t\t\t\t\t\t<top>10</top>
@@ -225,11 +234,28 @@ def select_list(lid, detailed):
 \t\t\t\t\t<control type="group">
 \t\t\t\t\t\t<control type="image">
 \t\t\t\t\t\t\t<left>0</left>
+\t\t\t\t\t\t\t<top>0</top>
+\t\t\t\t\t\t\t<width>1340</width>
+\t\t\t\t\t\t\t<height>{h}</height>
+\t\t\t\t\t\t\t<aspectratio>scale</aspectratio>
+\t\t\t\t\t\t\t<texture>$INFO[ListItem.Art(fanart)]</texture>
+\t\t\t\t\t\t\t<colordiffuse>44FFFFFF</colordiffuse>
+\t\t\t\t\t\t\t<visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+\t\t\t\t\t\t</control>
+\t\t\t\t\t\t<control type="image">
+\t\t\t\t\t\t\t<left>0</left>
 \t\t\t\t\t\t\t<top>2</top>
 \t\t\t\t\t\t\t<right>0</right>
 \t\t\t\t\t\t\t<bottom>2</bottom>
 \t\t\t\t\t\t\t<texture border="20" {ACC}>buttons/btn_focus.png</texture>
-\t\t\t\t\t\t</control>{iconblock}
+\t\t\t\t\t\t</control>
+\t\t\t\t\t\t<control type="image">
+\t\t\t\t\t\t\t<left>0</left>
+\t\t\t\t\t\t\t<top>12</top>
+\t\t\t\t\t\t\t<width>8</width>
+\t\t\t\t\t\t\t<height>40</height>
+\t\t\t\t\t\t\t<texture {ACC}>focus/focus_line.png</texture>
+\t\t\t\t\t\t</control>{iconblock}{posterblock}
 \t\t\t\t\t\t<control type="label">
 \t\t\t\t\t\t\t<left>{left}</left>
 \t\t\t\t\t\t\t<top>10</top>
@@ -283,7 +309,7 @@ write("DialogSelect.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>40</right>
 \t\t\t\t<top>640</top>
 \t\t\t\t<width>300</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>76</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -295,7 +321,7 @@ write("DialogSelect.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>360</right>
 \t\t\t\t<top>640</top>
 \t\t\t\t<width>300</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>76</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -307,7 +333,7 @@ write("DialogSelect.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>640</top>
 \t\t\t\t<width>300</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>76</height>
 \t\t\t\t<font>vesper_small_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -362,7 +388,7 @@ write("DialogContextMenu.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t</control>
 \t\t\t<control type="button" id="1000">
 \t\t\t\t<width>480</width>
-\t\t\t\t<height>62</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -730,7 +756,7 @@ write("DialogButtonMenu.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<orientation>vertical</orientation>
 \t\t\t\t<onup>9000</onup>
 \t\t\t\t<ondown>9000</ondown>
-\t\t\t\t<itemlayout width="592" height="62">
+\t\t\t\t<itemlayout width="592" height="72">
 \t\t\t\t\t<control type="label">
 \t\t\t\t\t\t<left>24</left>
 \t\t\t\t\t\t<top>0</top>
@@ -742,7 +768,7 @@ write("DialogButtonMenu.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t\t\t<label>$INFO[ListItem.Label]</label>
 \t\t\t\t\t</control>
 \t\t\t\t</itemlayout>
-\t\t\t\t<focusedlayout width="592" height="62">
+\t\t\t\t<focusedlayout width="592" height="72">
 \t\t\t\t\t<control type="image">
 \t\t\t\t\t\t<left>0</left>
 \t\t\t\t\t\t<top>2</top>
@@ -805,7 +831,7 @@ kb_footer = '''\t\t\t<control type="grouplist">
 \t\t\t\t\t<texturenofocus border="20">buttons/btn_nofocus.png</texturenofocus>
 \t\t\t\t\t<label>{l}</label>
 \t\t\t\t</control>
-''' for i, w, l in [(304, 110, "$LOCALIZE[31332]"), (303, 110, "ABC"), (302, 110, "SHIFT"), (32, 380, "Leerzeichen"), (305, 92, "&#9664;"), (306, 92, "&#9654;"), (8, 110, "$LOCALIZE[31312]")]) + '\t\t\t</control>\n'
+''' for i, w, l in [(304, 110, "$LOCALIZE[31332]"), (303, 110, "ABC"), (302, 110, "UMSCHALT"), (32, 380, "Leerzeichen"), (305, 92, "&#9664;"), (306, 92, "&#9654;"), (8, 110, "$LOCALIZE[31312]")]) + '\t\t\t</control>\n'
 write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 <window>
 \t<defaultcontrol>312</defaultcontrol>
@@ -835,7 +861,7 @@ write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>66</top>
 \t\t\t\t<width>900</width>
-\t\t\t\t<height>60</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_h2</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -847,7 +873,7 @@ write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>40</right>
 \t\t\t\t<top>66</top>
 \t\t\t\t<width>200</width>
-\t\t\t\t<height>60</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -860,7 +886,7 @@ write("DialogKeyboard.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<right>260</right>
 \t\t\t\t<top>66</top>
 \t\t\t\t<width>200</width>
-\t\t\t\t<height>60</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -1158,13 +1184,13 @@ write("DialogVideoInfo.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 				<control type="grouplist">
 					<orientation>horizontal</orientation>
 					<itemgap>10</itemgap>
-					<height>64</height>
+					<height>72</height>
 {btn(8, "$LOCALIZE[31273]", 230, 58)}{btn(9, "$LOCALIZE[31274]", 230, 58)}{btn(11, "$LOCALIZE[31268]", 230, 58)}
 				</control>
 				<control type="grouplist">
 					<orientation>horizontal</orientation>
 					<itemgap>10</itemgap>
-					<height>64</height>
+					<height>72</height>
 {btn(5, "$LOCALIZE[31269]", 230, 58)}{btn(7, "$LOCALIZE[31423]", 230, 58)}{btn(6, "$LOCALIZE[31424]", 230, 58)}
 				</control>
 			</control>
@@ -1249,7 +1275,7 @@ write("DialogSubtitles.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>40</left>
 \t\t\t\t<top>96</top>
 \t\t\t\t<width>640</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -1269,7 +1295,7 @@ write("DialogSubtitles.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<left>720</left>
 \t\t\t\t<top>96</top>
 \t\t\t\t<width>640</width>
-\t\t\t\t<height>64</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>{W}</focusedcolor>
@@ -1334,7 +1360,7 @@ write("DialogAddonInfo.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t\t<itemgap>10</itemgap>
 \t\t\t\t<control type="button" id="101">
 \t\t\t\t\t<width>420</width>
-\t\t\t\t\t<height>64</height>
+\t\t\t\t\t<height>72</height>
 \t\t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t\t<focusedcolor>{W}</focusedcolor>

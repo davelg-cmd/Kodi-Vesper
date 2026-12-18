@@ -21,7 +21,7 @@ def radio(i, label, onclick, selected, vis="true"):
     click = "".join(f"\n\t\t\t\t<onclick>{c}</onclick>" for c in onclick)
     return f'''\t\t\t<control type="radiobutton" id="{i}">
 \t\t\t\t<width>1180</width>
-\t\t\t\t<height>62</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
@@ -46,7 +46,7 @@ def button(i, label, onclick, vis="true"):
     click = "".join(f"\n\t\t\t\t<onclick>{c}</onclick>" for c in onclick)
     return f'''\t\t\t<control type="button" id="{i}">
 \t\t\t\t<width>1180</width>
-\t\t\t\t<height>66</height>
+\t\t\t\t<height>72</height>
 \t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t<textcolor>{W}</textcolor>
 \t\t\t\t<focusedcolor>FFFFFFFF</focusedcolor>
@@ -190,7 +190,7 @@ def cat_list():
 \t\t\t<onright>8100</onright>
 {''.join(nav)}\t\t\t<onup>8000</onup>
 \t\t\t<ondown>8000</ondown>
-\t\t\t<itemlayout width="300" height="66">
+\t\t\t<itemlayout width="300" height="76">
 \t\t\t\t<control type="icon">
 \t\t\t\t\t<left>0</left>
 \t\t\t\t\t<top>12</top>
@@ -203,14 +203,14 @@ def cat_list():
 \t\t\t\t\t<left>24</left>
 \t\t\t\t\t<top>0</top>
 \t\t\t\t\t<width>276</width>
-\t\t\t\t\t<height>66</height>
+\t\t\t\t\t<height>76</height>
 \t\t\t\t\t<font>vesper_body</font>
 \t\t\t\t\t<textcolor>{DIM}</textcolor>
 \t\t\t\t\t<aligny>center</aligny>
 \t\t\t\t\t<label>$INFO[ListItem.Label]</label>
 \t\t\t\t</control>
 \t\t\t</itemlayout>
-\t\t\t<focusedlayout width="300" height="66">
+\t\t\t<focusedlayout width="300" height="76">
 \t\t\t\t<control type="image">
 \t\t\t\t\t<left>0</left>
 \t\t\t\t\t<top>4</top>
@@ -231,7 +231,7 @@ def cat_list():
 \t\t\t\t\t<left>24</left>
 \t\t\t\t\t<top>0</top>
 \t\t\t\t\t<width>276</width>
-\t\t\t\t\t<height>66</height>
+\t\t\t\t\t<height>76</height>
 \t\t\t\t\t<font>vesper_body_medium</font>
 \t\t\t\t\t<textcolor>FFFFFFFF</textcolor>
 \t\t\t\t\t<aligny>center</aligny>
@@ -242,7 +242,7 @@ def cat_list():
 \t\t\t\t\t<left>24</left>
 \t\t\t\t\t<top>0</top>
 \t\t\t\t\t<width>276</width>
-\t\t\t\t\t<height>66</height>
+\t\t\t\t\t<height>76</height>
 \t\t\t\t\t<font>vesper_body</font>
 \t\t\t\t\t<textcolor>{DIM}</textcolor>
 \t\t\t\t\t<aligny>center</aligny>
@@ -522,7 +522,13 @@ def settings_body():
 \t\t\t\t<label>$LOCALIZE[31128]</label>
 \t\t\t</control>
 ''')
-    r.append(button(8804, "$LOCALIZE[31248]", ["Skin.ResetSettings"]))
+    r.append(note(8804, "$LOCALIZE[31428]"))
+    r.append(button(8805, "$LOCALIZE[31427]", [
+        "UpdateAddonRepos",
+        "UpdateLocalAddons",
+        "ActivateWindow(AddonBrowser,addons://updates/)"
+    ]))
+    r.append(button(8806, "$LOCALIZE[31248]", ["Skin.ResetSettings"]))
     cats[8800] = group(8800, "about", r)
 
     out.append("".join(cats[g] for _, g, _l in CATS))

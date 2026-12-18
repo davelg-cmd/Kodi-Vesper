@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.vesper" version="2.0.0" name="VESPER" provider-name="VESPER Project">
+<addon id="skin.vesper" version="2.0.1" name="VESPER" provider-name="VESPER Project">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 	</requires>
@@ -9,14 +9,14 @@
 	<extension point="xbmc.addon.metadata">
 		<platform>all</platform>
 		<license>GPL-2.0-or-later (Code), CC-BY-SA-4.0 (eigene Grafiken)</license>
-		<source>https://github.com/jurialmunkey/plugin.video.themoviedb.helper</source>
+		<source>https://github.com/davelg-cmd/Kodi-Vesper</source>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
 		</assets>
-		<summary lang="de_DE">VESPER 2.0 – Netflix-nahes Layout, Neon-Design, maximale Anpassung</summary>
-		<summary lang="en_GB">VESPER 2.0 – Netflix-style layout, neon design, extensive customisation</summary>
-		<description lang="de_DE">Eigenständiger, fernsehoptimierter Skin für Kodi 21 Omega (xbmc.gui 5.17.0). Netflix-nahes Standardlayout mit großem Hero-Bereich, Titel, Meta-Zeile und klaren Aktionen sowie horizontalen Querformat-Reihen. Futuristisches Neon-Design mit Farbstilen (Futuristisch/Graphit), frei wählbaren Akzenten (Cyan, Violett, Magenta, Azurblau, Bernstein, Kupfer, Salbei, Eisblau, Lavendel), fokussicherer Kontur und Leuchtkanten. Detailseite mit großem Hintergrundbild und Aktionen. Layout-Presets (Netflix, Kino, Kompakt, Nur Poster, Hero + Poster), Kartenformat, Dichte, Reihenanzahl, Menü/Reihen ein-/ausblenden, umbenennen und sortieren, Quellen pro Reihe, Hintergrundintensität und Animation. Katalogreihen über TheMovieDb Helper (optional), persönliche Reihen über Trakt (optional). Ohne Erweiterungen voll bedienbar.</description>
-		<description lang="en_GB">Standalone, TV-first skin for Kodi 21 Omega (xbmc.gui 5.17.0). Netflix-style default layout with a large hero area (background, title, meta line, clear action chips) and horizontal 16:9 rows. Futuristic neon design with colour styles (Futuristic/Graphite), freely selectable accents (cyan, violet, magenta, azure, amber, copper, sage, ice blue, lavender), colour-independent focus contour and subtle glow edges. Detail page with full backdrop and actions. Layout presets (Netflix, Cinema, Compact, Posters only, Hero + poster), card format, density, row count, menu/row hide, rename and sorting, per-row sources, background intensity and animation. Catalogue rows via TheMovieDb Helper (optional), personal rows via Trakt (optional). Fully usable without either add-on.</description>
+		<summary lang="de_DE">VESPER – Lumen Cinema Interface mit ausfahrender Navigation und umfassender Anpassung</summary>
+		<summary lang="en_GB">VESPER – Lumen-Kinoberfläche mit ausfahrbarer Navigation und umfangreichen Anpassungsmöglichkeiten</summary>
+		<description lang="de_DE">Eigenständiger Kodi-21-Omega-Skin mit Bedienkonzept für Android TV (Fernbedienung) sowie Tablets und Smartphones (Touch) (xbmc.gui 5.17.0). Netflix-nahes Standardlayout mit großem Hero-Bereich, Titel, Meta-Zeile und klaren Aktionen sowie horizontalen Querformat-Reihen. Lumen-Design mit Farbstilen (Lumen/Graphit), frei wählbaren Akzenten (Lumen, Violett, Magenta, Azurblau, Bernstein, Kupfer, Salbei, Eisblau, Lavendel), fokussicherer Kontur und Leuchtkanten. Detailseite mit großem Hintergrundbild und Aktionen. Layout-Presets (Netflix, Kino, Kompakt, Nur Poster, Hero + Poster), Kartenformat, Dichte, Reihenanzahl, Menü/Reihen ein-/ausblenden, umbenennen und sortieren, Quellen pro Reihe, Hintergrundintensität und Animation. Katalogreihen über TheMovieDb Helper (optional), persönliche Reihen über Trakt (optional). Ohne Erweiterungen voll bedienbar.</description>
+		<description lang="en_GB">Eigenständiger Skin für Kodi 21 Omega mit Bedienung per Fernbedienung auf Android TV sowie per Touch auf Tablets und Smartphones (xbmc.gui 5.17.0). Netflix-ähnliche Startansicht mit großem Titelbildbereich und horizontalen Film- und Serienbereichen. Lumen-Design mit den Farbstilen Lumen und Graphit sowie frei wählbaren Akzentfarben. Detailseiten mit Hintergrundbildern und Aktionen. Umfangreiche Anpassung von Anordnungsvorlagen, Kartenformat, Abständen, Bereichsanzahl, Menü, Quellen, Hintergrund und Animationen. Katalogbereiche über TMDb Helper (optional), persönliche Bereiche über Trakt (optional). Auch ohne diese Erweiterungen nutzbar.</description>
 	</extension>
 </addon>

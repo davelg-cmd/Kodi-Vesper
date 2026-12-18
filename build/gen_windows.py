@@ -785,7 +785,7 @@ write("SettingsCategory.xml", f'''<?xml version="1.0" encoding="UTF-8"?>
 \t\t\t<left>60</left>
 \t\t\t<bottom>60</bottom>
 \t\t\t<width>380</width>
-\t\t\t<height>64</height>
+\t\t\t<height>72</height>
 \t\t\t<font>vesper_small_medium</font>
 \t\t\t<textcolor>$VAR[ColorPrimary]</textcolor>
 \t\t\t<focusedcolor>$VAR[ColorPrimary]</focusedcolor>

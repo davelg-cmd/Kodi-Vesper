@@ -43,12 +43,20 @@
 				<ondown>3</ondown>
 				<pagecontrol>50600</pagecontrol>
 				<orientation>vertical</orientation>
-				<itemlayout height="64">
+				<itemlayout height="76">
 					<control type="group">
+						<control type="image">
+							<left>12</left>
+							<top>9</top>
+							<width>40</width>
+							<height>58</height>
+							<aspectratio>keep</aspectratio>
+							<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
 						<control type="label">
-							<left>24</left>
+							<left>68</left>
 							<top>10</top>
-							<width>1180</width>
+							<width>1130</width>
 							<height>38</height>
 							<font>vesper_body</font>
 							<textcolor>$VAR[ColorPrimary]</textcolor>
@@ -56,8 +64,18 @@
 						</control>
 					</control>
 				</itemlayout>
-				<focusedlayout height="64">
+				<focusedlayout height="76">
 					<control type="group">
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>1340</width>
+							<height>76</height>
+							<aspectratio>scale</aspectratio>
+							<texture>$INFO[ListItem.Art(fanart)]</texture>
+							<colordiffuse>44FFFFFF</colordiffuse>
+							<visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
+						</control>
 						<control type="image">
 							<left>0</left>
 							<top>2</top>
@@ -65,10 +83,25 @@
 							<bottom>2</bottom>
 							<texture border="20" colordiffuse="$VAR[AccentColor]">buttons/btn_focus.png</texture>
 						</control>
+						<control type="image">
+							<left>0</left>
+							<top>12</top>
+							<width>8</width>
+							<height>40</height>
+							<texture colordiffuse="$VAR[AccentColor]">focus/focus_line.png</texture>
+						</control>
+						<control type="image">
+							<left>12</left>
+							<top>9</top>
+							<width>40</width>
+							<height>58</height>
+							<aspectratio>keep</aspectratio>
+							<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
+						</control>
 						<control type="label">
-							<left>24</left>
+							<left>68</left>
 							<top>10</top>
-							<width>1180</width>
+							<width>1130</width>
 							<height>38</height>
 							<font>vesper_body_medium</font>
 							<textcolor>$VAR[ColorPrimary]</textcolor>
@@ -97,7 +130,7 @@
 								<width>56</width>
 								<height>56</height>
 								<aspectratio>keep</aspectratio>
-								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
 							</control>
 						<control type="label">
 							<left>90</left>
@@ -134,7 +167,7 @@
 								<width>56</width>
 								<height>56</height>
 								<aspectratio>keep</aspectratio>
-								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Thumb]</texture>
+								<texture fallback="placeholder/poster_light.png">$INFO[ListItem.Art(poster)]</texture>
 							</control>
 						<control type="label">
 							<left>90</left>
@@ -162,7 +195,7 @@
 				<right>40</right>
 				<top>640</top>
 				<width>300</width>
-				<height>64</height>
+				<height>76</height>
 				<font>vesper_small_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
@@ -174,7 +207,7 @@
 				<right>360</right>
 				<top>640</top>
 				<width>300</width>
-				<height>64</height>
+				<height>76</height>
 				<font>vesper_small_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>
@@ -186,7 +219,7 @@
 				<left>40</left>
 				<top>640</top>
 				<width>300</width>
-				<height>64</height>
+				<height>76</height>
 				<font>vesper_small_medium</font>
 				<textcolor>$VAR[ColorPrimary]</textcolor>
 				<focusedcolor>$VAR[ColorPrimary]</focusedcolor>

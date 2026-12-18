@@ -46,7 +46,7 @@
 			</control>
 			<control type="image">
 				<left>110</left>
-				<top>690</top>
+				<top>214</top>
 				<width>300</width>
 				<height>450</height>
 				<texture border="24">frames/poster_frame.png</texture>
@@ -85,6 +85,13 @@
 				<font>vesper_small_medium</font>
 				<textcolor>$VAR[ColorDim]</textcolor>
 				<label>$INFO[ListItem.Year,,  ·  ]$INFO[ListItem.Genre,,  ·  ]$INFO[ListItem.Duration,,  ·  ]$INFO[ListItem.Rating]</label>
+			</control>
+			<control type="image">
+				<left>462</left>
+				<top>324</top>
+				<width>1240</width>
+				<height>2</height>
+				<texture colordiffuse="$VAR[ColorLine]">colors/white.png</texture>
 			</control>
 			<control type="grouplist" id="5000">
 				<left>460</left>
@@ -180,9 +187,9 @@
 			</control>
 			<control type="textbox" id="4">
 				<left>460</left>
-				<top>530</top>
+				<top>540</top>
 				<width>1300</width>
-				<height>300</height>
+				<height>290</height>
 				<font>vesper_body</font>
 				<textcolor>$VAR[ColorBody]</textcolor>
 				<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="repository.vesper" name="VESPER Add-on Repository" version="1.0.0" provider-name="VESPER Project">
+  <requires>
+    <import addon="xbmc.addon" version="2.0.0"/>
+  </requires>
+  <extension point="xbmc.addon.repository" name="VESPER Add-on Repository">
+    <dir>
+      <info compressed="false">https://raw.githubusercontent.com/davelg-cmd/Kodi-Vesper/task/vesper-3.0/repository/addons.xml</info>
+      <checksum>https://raw.githubusercontent.com/davelg-cmd/Kodi-Vesper/task/vesper-3.0/repository/addons.xml.md5</checksum>
+      <datadir zip="true">https://raw.githubusercontent.com/davelg-cmd/Kodi-Vesper/task/vesper-3.0/repository/</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="de_DE">Offizielle Erweiterungsquelle für den VESPER-Kodi-Skin</summary>
+    <description lang="de_DE">Stellt VESPER-Skin-Updates direkt über den Kodi-Erweiterungsmanager bereit.</description>
+    <summary lang="en_GB">Official add-on source for the VESPER Kodi skin</summary>
+    <description lang="en_GB">Provides VESPER skin updates through Kodi's add-on manager.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>
